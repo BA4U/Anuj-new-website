@@ -28,6 +28,12 @@ export const LONG_FORM: Vid[] = [
   { id: "pMU8C1H1nHo", title: "Payroll and Commission Structures for Technicians", client: "Simply Prime CRM", niche: "Demo & Product Launch", tag: "Feature Deep-Dive" },
   { id: "aWR04f1eYrw", title: "Big Picture Medicare", client: "Medicare-You", niche: "Educational & Tutorials", tag: "Healthcare Explainer" },
   { id: "ciwbmggLd4Y", title: "New PreChallenge", client: "Medicare-You", niche: "Educational & Tutorials", tag: "Course Intro" },
+  { id: "S0_avIHBPMQ", title: "Avoiding Probate, Creating Problems: The Real Cost of Joint Ownership", client: "Bayswater Wealth Management", niche: "Podcasts & Interviews", tag: "Wealth & Retirement" },
+  { id: "tPYvqjNZYFs", title: "The Gift Trap: The Rule of 72 and Its Impact on Your Retirement", client: "Bayswater Wealth Management", niche: "Podcasts & Interviews", tag: "Financial Planning" },
+  { id: "bq7SuBjjDwQ", title: "Rare Disease Research: VEXAS, Familial Mediterranean Fever & Still's Disease", client: "AiArthritis", niche: "Podcasts & Interviews", tag: "Medical Podcast" },
+  { id: "wma-nOJZCV4", title: "Better Conversations with Your Healthcare Team (Tiffany, Leila, and Roger)", client: "AiArthritis", niche: "Podcasts & Interviews", tag: "Patient Advocacy" },
+  { id: "gnGOXdqNk3Y", title: "How to Build an AI Governance Framework for Free (Step-by-Step)", client: "AI Operator", niche: "Demo & Product Launch", tag: "AI Framework" },
+  { id: "en4d7bBsduQ", title: "Is Your AI Strategy Stalled? Try This 90-Day Roadmap", client: "AI Operator", niche: "Demo & Product Launch", tag: "AI Strategy" },
 ];
 
 /** Dedicated Product Launch and SaaS Demo Videos */
@@ -68,6 +74,22 @@ export const DEMO_LAUNCH_VIDEOS: Vid[] = [
     duration: "8:05",
     format: "horizontal",
   },
+  {
+    id: "gnGOXdqNk3Y",
+    title: "How to Build an AI Governance Framework for Free (Step-by-Step)",
+    client: "AI Operator",
+    niche: "AI System Walkthrough",
+    tag: "Step-by-Step Demo",
+    format: "horizontal",
+  },
+  {
+    id: "en4d7bBsduQ",
+    title: "Is Your AI Strategy Stalled? Try This 90-Day Roadmap",
+    client: "AI Operator",
+    niche: "AI Strategy & Playbook",
+    tag: "Roadmap Breakdown",
+    format: "horizontal",
+  },
 ];
 
 /** Long-form videos grouped by category and niche */
@@ -76,13 +98,13 @@ export const CONTENT_TYPES: { key: string; title: string; blurb: string; ids: st
     key: "podcast",
     title: "Podcast & Interview Videos",
     blurb: "Full studio episodes, remote multi-cam interviews, and creator dialogues with crisp audio, custom lower thirds, and chapter bookmarks.",
-    ids: ["-SYqXdaZXl8", "izidLZclYZs", "TW3omRuTQA8", "WTD8GMUO_4w"],
+    ids: ["-SYqXdaZXl8", "izidLZclYZs", "TW3omRuTQA8", "WTD8GMUO_4w", "S0_avIHBPMQ", "tPYvqjNZYFs", "bq7SuBjjDwQ", "wma-nOJZCV4"],
   },
   {
     key: "demo-launch",
     title: "Demo & Product Launch Videos",
     blurb: "SaaS walkthroughs, interactive feature demos, and product launch assets engineered to turn viewers into active users and paid subscribers.",
-    ids: ["1nT4g9VeJDk", "pMU8C1H1nHo", "mHOLzwe4sMQ", "bejvX2uUTDo"],
+    ids: ["1nT4g9VeJDk", "pMU8C1H1nHo", "mHOLzwe4sMQ", "bejvX2uUTDo", "gnGOXdqNk3Y", "en4d7bBsduQ"],
   },
   {
     key: "tech",

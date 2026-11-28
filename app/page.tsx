@@ -208,8 +208,36 @@ const CLIENT_CARDS = [
 ];
 
 
-/* ─── Client Video Showcase (horizontal scroll, client work only) ─── */
-const CLIENT_VIDEOS = [
+/* ─── Client Video Showcase (2 rows, 1 video per channel per row, zero duplicates) ─── */
+const CLIENT_VIDEOS: ClientVideo[] = [
+  {
+    id: "mHOLzwe4sMQ",
+    title: "ChatGPT Connectors EXPLAINED: 5 Best Use Cases and Limitations Revealed!",
+    channel: "Tim Cakir",
+    channelAvatar: "/avatars/tim-cakir.jpg",
+    channelUrl: "https://www.youtube.com/@timcakir",
+  },
+  {
+    id: "S0_avIHBPMQ",
+    title: "Avoiding Probate, Creating Problems: The Real Cost of Joint Ownership",
+    channel: "Bayswater Wealth Management",
+    channelAvatar: "/avatars/bayswater-wealth.jpg",
+    channelUrl: "https://www.youtube.com/@bayswaterwealth",
+  },
+  {
+    id: "bq7SuBjjDwQ",
+    title: "Rare Disease Research: VEXAS, Familial Mediterranean Fever & Still's Disease",
+    channel: "AiArthritis",
+    channelAvatar: "/avatars/aiarthritis.jpg",
+    channelUrl: "https://www.youtube.com/@IFAiArthritis",
+  },
+  {
+    id: "gnGOXdqNk3Y",
+    title: "How to Build an AI Governance Framework for Free (Step-by-Step)",
+    channel: "AI Operator",
+    channelAvatar: "/avatars/ai-operator.jpg",
+    channelUrl: "https://www.youtube.com/@AIxOperator",
+  },
   {
     id: "-DB8-7eLsTY",
     title: "Can AI Video Avatars REALLY Replace Human Presenters?",
@@ -223,13 +251,6 @@ const CLIENT_VIDEOS = [
     channel: "Circle",
     channelAvatar: "/avatars/circle.jpg",
     channelUrl: "https://www.youtube.com/@circleapp",
-  },
-  {
-    id: "mHOLzwe4sMQ",
-    title: "ChatGPT Connectors EXPLAINED: 5 Best Use Cases and Limitations Revealed!",
-    channel: "Tim Cakir",
-    channelAvatar: "/avatars/tim-cakir.jpg",
-    channelUrl: "https://www.youtube.com/@timcakir",
   },
   {
     id: "pcfFzxnhwUE",
@@ -253,18 +274,11 @@ const CLIENT_VIDEOS = [
     channelUrl: "https://www.youtube.com/@harjeetd111",
   },
   {
-    id: "izidLZclYZs",
-    title: "From Broke to YouTube Millionaire: The Making of Sean Cannell",
-    channel: "Circle",
-    channelAvatar: "/avatars/circle.jpg",
-    channelUrl: "https://www.youtube.com/@circleapp",
-  },
-  {
-    id: "68lgEUQDiDQ",
-    title: "Copy My SECRET AI Prompt to Rank on YouTube & AI Search",
-    channel: "Eric Presnall - VideoRep",
-    channelAvatar: "/avatars/eric-presnall.jpg",
-    channelUrl: "https://www.youtube.com/@VideoRepMarketing",
+    id: "1nT4g9VeJDk",
+    title: "Simply Prime CRM: Mobile App Overview & Live Demo",
+    channel: "Simply Prime CRM",
+    channelAvatar: "/avatars/simply-prime-crm.jpg",
+    channelUrl: "https://www.youtube.com/watch?v=1nT4g9VeJDk",
   },
 ];
 
@@ -277,11 +291,39 @@ const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
     channelUrl: "https://www.youtube.com/@timcakir",
   },
   {
-    id: "1nT4g9VeJDk",
-    title: "Simply Prime CRM: Mobile App Overview & Live Demo",
-    channel: "Simply Prime CRM",
-    channelAvatar: "/avatars/simply-prime-crm.jpg",
-    channelUrl: "https://www.youtube.com/watch?v=1nT4g9VeJDk",
+    id: "tPYvqjNZYFs",
+    title: "The Gift Trap: The Rule of 72 and Its Impact on Your Retirement",
+    channel: "Bayswater Wealth Management",
+    channelAvatar: "/avatars/bayswater-wealth.jpg",
+    channelUrl: "https://www.youtube.com/@bayswaterwealth",
+  },
+  {
+    id: "wma-nOJZCV4",
+    title: "Better Conversations with Your Healthcare Team (Tiffany, Leila, and Roger)",
+    channel: "AiArthritis",
+    channelAvatar: "/avatars/aiarthritis.jpg",
+    channelUrl: "https://www.youtube.com/@IFAiArthritis",
+  },
+  {
+    id: "en4d7bBsduQ",
+    title: "Is Your AI Strategy Stalled? Try This 90-Day Roadmap",
+    channel: "AI Operator",
+    channelAvatar: "/avatars/ai-operator.jpg",
+    channelUrl: "https://www.youtube.com/@AIxOperator",
+  },
+  {
+    id: "68lgEUQDiDQ",
+    title: "Copy My SECRET AI Prompt to Rank on YouTube & AI Search",
+    channel: "Eric Presnall - VideoRep",
+    channelAvatar: "/avatars/eric-presnall.jpg",
+    channelUrl: "https://www.youtube.com/@VideoRepMarketing",
+  },
+  {
+    id: "izidLZclYZs",
+    title: "From Broke to YouTube Millionaire: The Making of Sean Cannell",
+    channel: "Circle",
+    channelAvatar: "/avatars/circle.jpg",
+    channelUrl: "https://www.youtube.com/@circleapp",
   },
   {
     id: "SFn5Vf38f8I",
@@ -311,20 +353,6 @@ const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
     channelAvatar: "/avatars/simply-prime-crm.jpg",
     channelUrl: "https://www.youtube.com/watch?v=pMU8C1H1nHo",
   },
-  {
-    id: "izidLZclYZs",
-    title: "From Broke to YouTube Millionaire: The Making of Sean Cannell",
-    channel: "Circle",
-    channelAvatar: "/avatars/circle.jpg",
-    channelUrl: "https://www.youtube.com/@circleapp",
-  },
-  {
-    id: "68lgEUQDiDQ",
-    title: "Copy My SECRET AI Prompt to Rank on YouTube & AI Search",
-    channel: "Eric Presnall - VideoRep",
-    channelAvatar: "/avatars/eric-presnall.jpg",
-    channelUrl: "https://www.youtube.com/@VideoRepMarketing",
-  },
 ];
 
 const HANDLES = [
@@ -346,7 +374,7 @@ const PROOF = [
 ];
 
 const FORMATS = [
-  { title: "Long-form YouTube Videos", desc: "Tutorials, interviews and explainers edited for retention.", href: "/work/long-form", count: "16 videos", img: { type: "yt", id: "mHOLzwe4sMQ" } },
+  { title: "Long-form YouTube Videos", desc: "Tutorials, interviews and explainers edited for retention.", href: "/work/long-form", count: "22 videos", img: { type: "yt", id: "mHOLzwe4sMQ" } },
   { title: "Demo & Product Launch", desc: "SaaS walkthroughs, feature tours and product launch videos.", href: "/work/demo-videos", count: "Launch Videos", img: { type: "yt", id: "1nT4g9VeJDk" } },
   { title: "Short-form Clips", desc: "Shorts and Reels cut to hook in the first second.", href: "/work/short-form", count: "12 Shorts", img: { type: "yt-v", id: "dD3jLdx2k7A" } },
   { title: "Podcast Editing", desc: "Full episodes with clean audio, layouts and chapters.", href: "/work/long-form#podcast", count: "Video podcasts", img: { type: "file", src: "/brand/podcast-editing-showcase.jpg" } },
