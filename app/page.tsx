@@ -88,15 +88,22 @@ type ClientVideo = {
 };
 
 function VideoCard({ video }: { video: ClientVideo }) {
-  const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [clicked, setClicked] = useState(false);
+  const playing = hovered || clicked;
+
   return (
     <div className="shrink-0 w-[82vw] sm:w-[340px] md:w-[380px] snap-center group">
-      {/* Thumbnail / Player */}
-      <div className="glass-card rounded-[18px] p-1 shadow-[0_12px_40px_-16px_rgba(73,54,230,0.22)] overflow-hidden">
+      {/* Thumbnail / Auto-play on Hover */}
+      <div
+        className="glass-card rounded-[18px] p-1 shadow-[0_12px_40px_-16px_rgba(73,54,230,0.22)] overflow-hidden"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         <div className="relative aspect-video rounded-[13px] overflow-hidden bg-neutral-950">
           {playing ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&mute=${clicked ? 0 : 1}`}
               title={video.title}
               className="absolute inset-0 w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -105,8 +112,8 @@ function VideoCard({ video }: { video: ClientVideo }) {
           ) : (
             <button
               type="button"
-              onClick={() => setPlaying(true)}
-              className="group/btn relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none"
+              onClick={() => setClicked(true)}
+              className="group/btn relative w-full h-full block cursor-pointer focus:outline-none"
               aria-label={`Play ${video.title}`}
             >
               <YtThumb
@@ -114,12 +121,6 @@ function VideoCard({ video }: { video: ClientVideo }) {
                 alt={video.title}
                 className="group-hover/btn:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-black/25 group-hover/btn:bg-black/15 transition-colors" />
-              <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/20 backdrop-blur-xl border border-white/50 flex items-center justify-center text-white shadow-xl group-hover/btn:scale-110 group-hover/btn:bg-white group-hover/btn:text-black transition-all">
-                <span className="material-symbols-outlined text-[26px] sm:text-[30px] translate-x-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
-                  play_arrow
-                </span>
-              </div>
             </button>
           )}
         </div>
@@ -312,15 +313,15 @@ const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
     channelUrl: "https://www.youtube.com/@AIxOperator",
   },
   {
-    id: "68lgEUQDiDQ",
-    title: "Copy My SECRET AI Prompt to Rank on YouTube & AI Search",
+    id: "kS5-bDP88q0",
+    title: "SEO in 2026 Has Changed Forever (Here's What Works Now)",
     channel: "Eric Presnall - VideoRep",
     channelAvatar: "/avatars/eric-presnall.jpg",
     channelUrl: "https://www.youtube.com/@VideoRepMarketing",
   },
   {
-    id: "izidLZclYZs",
-    title: "From Broke to YouTube Millionaire: The Making of Sean Cannell",
+    id: "5xgj48-4q7M",
+    title: "The Funnel Chris Donnelly Used to Build a $10M Cohort Business",
     channel: "Circle",
     channelAvatar: "/avatars/circle.jpg",
     channelUrl: "https://www.youtube.com/@circleapp",
@@ -340,18 +341,11 @@ const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
     channelUrl: "https://www.youtube.com/@TrainingScientists",
   },
   {
-    id: "WTD8GMUO_4w",
-    title: "The Surprising Truth About Your Giving Habits",
+    id: "up0xwMs_Haw",
+    title: "What's Stopping Us From Loving? | Motherhood, Humanity & AI",
     channel: "Harjeet Dhillon",
     channelAvatar: "/avatars/harjeet-dhillon.jpg",
     channelUrl: "https://www.youtube.com/@harjeetd111",
-  },
-  {
-    id: "pMU8C1H1nHo",
-    title: "Payroll and Commission Automation Workflow",
-    channel: "Simply Prime CRM",
-    channelAvatar: "/avatars/simply-prime-crm.jpg",
-    channelUrl: "https://www.youtube.com/watch?v=pMU8C1H1nHo",
   },
 ];
 
