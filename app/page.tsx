@@ -6,7 +6,6 @@ import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
 import VideoTestimonial from "@/components/VideoTestimonial";
 import YtThumb from "@/components/YtThumb";
-import CountUp from "@/components/CountUp";
 
 /* ─── Rotating Platform Data (Official Brand Marks) ─────────────── */
 type PlatformItem = {
@@ -269,11 +268,63 @@ const CLIENT_VIDEOS = [
   },
 ];
 
-const STATS = [
-  { value: "540+", label: "Videos edited" },
-  { value: "125M+", label: "Reach generated" },
-  { value: "50+", label: "Channels served" },
-  { value: "5+", label: "Years in content" },
+const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
+  {
+    id: "bejvX2uUTDo",
+    title: "Gemini 3, AI Studio and Antigravity — Full Developer Tour",
+    channel: "Tim Cakir",
+    channelAvatar: "/avatars/tim-cakir.jpg",
+    channelUrl: "https://www.youtube.com/@timcakir",
+  },
+  {
+    id: "1nT4g9VeJDk",
+    title: "Simply Prime CRM: Mobile App Overview & Live Demo",
+    channel: "Simply Prime CRM",
+    channelAvatar: "/avatars/simply-prime-crm.jpg",
+    channelUrl: "https://www.youtube.com/watch?v=1nT4g9VeJDk",
+  },
+  {
+    id: "SFn5Vf38f8I",
+    title: "How Smart Excel Users Delete Data But Keep Formulas",
+    channel: "Victor Chan",
+    channelAvatar: "/avatars/victor-chan.jpg",
+    channelUrl: "https://www.youtube.com/@launchexcel",
+  },
+  {
+    id: "TZvt_fD8VP4",
+    title: "Transform 2D Irregular Grid Data into Visualizations",
+    channel: "Training Scientists",
+    channelAvatar: "/avatars/training-scientists.jpg",
+    channelUrl: "https://www.youtube.com/@TrainingScientists",
+  },
+  {
+    id: "WTD8GMUO_4w",
+    title: "The Surprising Truth About Your Giving Habits",
+    channel: "Harjeet Dhillon",
+    channelAvatar: "/avatars/harjeet-dhillon.jpg",
+    channelUrl: "https://www.youtube.com/@harjeetd111",
+  },
+  {
+    id: "pMU8C1H1nHo",
+    title: "Payroll and Commission Automation Workflow",
+    channel: "Simply Prime CRM",
+    channelAvatar: "/avatars/simply-prime-crm.jpg",
+    channelUrl: "https://www.youtube.com/watch?v=pMU8C1H1nHo",
+  },
+  {
+    id: "izidLZclYZs",
+    title: "From Broke to YouTube Millionaire: The Making of Sean Cannell",
+    channel: "Circle",
+    channelAvatar: "/avatars/circle.jpg",
+    channelUrl: "https://www.youtube.com/@circleapp",
+  },
+  {
+    id: "68lgEUQDiDQ",
+    title: "Copy My SECRET AI Prompt to Rank on YouTube & AI Search",
+    channel: "Eric Presnall - VideoRep",
+    channelAvatar: "/avatars/eric-presnall.jpg",
+    channelUrl: "https://www.youtube.com/@VideoRepMarketing",
+  },
 ];
 
 const HANDLES = [
@@ -573,25 +624,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2b · WORK SHOWCASE: Horizontal Scrollable Video Rail */}
-      <section className="pb-10 md:pb-14 overflow-hidden">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-6">
-          <p className="eyebrow">Work Showcase</p>
+      {/* 2b · WORK SHOWCASE: Dual Opposite-Scrolling Video Rails */}
+      <section className="py-10 md:py-14 overflow-hidden">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-8 text-center">
+          <p className="eyebrow mb-2">Portfolio Highlights</p>
+          <h2 className="text-[30px] md:text-[44px] display text-on-surface">
+            Videos Engineered to <span className="gradient-text">Keep Watchers Hooked</span>
+          </h2>
         </div>
+
         <div
-          className="relative"
+          className="relative space-y-6"
           style={{
-            maskImage: "linear-gradient(to right, transparent, black 60px, black calc(100% - 60px), transparent)",
-            WebkitMaskImage: "linear-gradient(to right, transparent, black 60px, black calc(100% - 60px), transparent)",
+            maskImage: "linear-gradient(to right, transparent, black 72px, black calc(100% - 72px), transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, black 72px, black calc(100% - 72px), transparent)",
           }}
         >
-          <div className="flex gap-4 marquee-track pl-[max(20px,calc((100vw-1140px)/2+20px))]">
+          {/* Row 1: Scrolls Left */}
+          <div className="flex gap-5 marquee-track py-2">
             {CLIENT_VIDEOS.map((v, i) => (
-              <VideoCard key={`${v.id}-${i}`} video={v} />
+              <VideoCard key={`r1-${v.id}-${i}`} video={v} />
             ))}
-            {/* Duplicate set for seamless marquee loop */}
             {CLIENT_VIDEOS.map((v, i) => (
-              <VideoCard key={`${v.id}-dup-${i}`} video={v} />
+              <VideoCard key={`r1-dup-${v.id}-${i}`} video={v} />
+            ))}
+          </div>
+
+          {/* Row 2: Scrolls Right */}
+          <div className="flex gap-5 marquee-track-reverse py-2">
+            {CLIENT_VIDEOS_ROW2.map((v, i) => (
+              <VideoCard key={`r2-${v.id}-${i}`} video={v} />
+            ))}
+            {CLIENT_VIDEOS_ROW2.map((v, i) => (
+              <VideoCard key={`r2-dup-${v.id}-${i}`} video={v} />
             ))}
           </div>
         </div>
@@ -602,12 +667,11 @@ export default function Home() {
       <section className="py-12 md:py-16">
         <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10">
-                <p className="eyebrow mb-2">Clients</p>
-                <h2 className="text-[30px] md:text-[44px] display text-on-surface">
-                  Worked With <span className="gradient-text">50+ Creators</span> and Brands
-                </h2>
-
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <p className="eyebrow mb-2">Client Trust</p>
+              <h2 className="text-[30px] md:text-[44px] display text-on-surface">
+                Trusted by Creators, Founders <span className="gradient-text">&amp; Growing Brands</span>
+              </h2>
             </div>
           </ScrollReveal>
 
@@ -615,7 +679,7 @@ export default function Home() {
             className="relative"
             style={{ maskImage: "linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)" }}
           >
-            <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+            <div className="flex gap-5 overflow-x-auto py-6 -my-2 px-4 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
             {CLIENT_CARDS.map((c) => (
               <article key={c.name} className="card-glow spotlight rounded-[24px] p-6 sm:p-7 flex flex-col justify-between gap-5 shrink-0 w-[85vw] sm:w-[420px] snap-center">
                 <p className="text-[15px] text-on-surface-variant leading-relaxed">
@@ -702,24 +766,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5 · STATS BAR */}
-      <section className="pb-12 md:pb-16">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10">
-          <ScrollReveal>
-            <div className="card-glow spotlight grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-primary/10">
-              {STATS.map((stat) => (
-                <div key={stat.label} className="px-6 py-6 md:py-8 text-center">
-                  <div className="text-[34px] md:text-[44px] font-extrabold tracking-[-0.03em] gradient-text leading-none">
-                    <CountUp value={stat.value} />
-                  </div>
-                  <div className="text-[13px] text-on-surface-variant mt-2">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
       {/* 6 · HOW I WORK */}
       <section className="relative py-16 md:py-24">
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
@@ -752,11 +798,12 @@ export default function Home() {
             ))}
           </ScrollReveal>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-9">
+            <Link href={BOOKING_URL} className="btn btn-glow inline-flex items-center gap-2">
+              Book Free Strategy Call
+              <Arrow />
+            </Link>
             <Link href="/services" className="btn btn-secondary">
               See services
-            </Link>
-            <Link href={BOOKING_URL} className="btn btn-dark">
-              Book a call
             </Link>
           </div>
         </div>
@@ -778,9 +825,9 @@ export default function Home() {
       </section>
 
       {/* 8 · REAL RESULTS: YOUTUBE STUDIO SCREENSHOTS */}
-      <section id="proof" className="relative overflow-hidden py-20 md:py-28 scroll-mt-[68px] bg-gradient-to-b from-[#f4f0ff] via-[#ebe5ff] to-[#f6f3ff] border-y border-primary/10">
-        <div className="aurora aurora-a w-[640px] h-[640px] -top-56 left-[-160px]" />
-        <div className="aurora aurora-b w-[600px] h-[600px] bottom-[-240px] right-[-140px]" />
+      <section id="proof" className="relative py-20 md:py-28 scroll-mt-[68px] bg-gradient-to-b from-transparent via-[#efeaff]/75 to-transparent">
+        <div className="aurora aurora-a w-[580px] h-[580px] -top-24 left-[-160px] opacity-40" />
+        <div className="aurora aurora-b w-[540px] h-[540px] -bottom-24 right-[-140px] opacity-35" />
 
         <div
           className="relative max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-10"
@@ -794,7 +841,7 @@ export default function Home() {
               <p className="eyebrow mb-2">Real results</p>
               <div className="pinned-callout mb-6">$50,000 worth of clients from just YouTube in three months.</div>
               <h2 className="text-[34px] md:text-[54px] display text-on-surface">
-                Real results that convert:<span className="gradient-text-animated"> see.</span>
+                Real Results That <span className="gradient-text-animated">Convert.</span>
               </h2>
               <p className="text-[17px] md:text-[19px] text-on-surface-variant leading-relaxed mt-4">
                 Views, clicks and the right audience, straight from YouTube Studio.
