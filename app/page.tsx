@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
-import VideoTestimonial from "@/components/VideoTestimonial";
 import YtThumb from "@/components/YtThumb";
 
 /* ─── Rotating Platform Data (Official Brand Marks) ─────────────── */
@@ -88,22 +87,20 @@ type ClientVideo = {
 };
 
 function VideoCard({ video }: { video: ClientVideo }) {
-  const [hovered, setHovered] = useState(false);
-  const [clicked, setClicked] = useState(false);
-  const playing = hovered || clicked;
+  const [playing, setPlaying] = useState(false);
 
   return (
     <div className="shrink-0 w-[82vw] sm:w-[340px] md:w-[380px] snap-center group">
-      {/* Thumbnail / Auto-play on Hover */}
+      {/* Thumbnail / Auto-play with sound on Hover */}
       <div
         className="glass-card rounded-[18px] p-1 shadow-[0_12px_40px_-16px_rgba(73,54,230,0.22)] overflow-hidden"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        onMouseEnter={() => setPlaying(true)}
+        onMouseLeave={() => setPlaying(false)}
       >
         <div className="relative aspect-video rounded-[13px] overflow-hidden bg-neutral-950">
           {playing ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&mute=${clicked ? 0 : 1}`}
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
               title={video.title}
               className="absolute inset-0 w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -112,7 +109,7 @@ function VideoCard({ video }: { video: ClientVideo }) {
           ) : (
             <button
               type="button"
-              onClick={() => setClicked(true)}
+              onClick={() => setPlaying(true)}
               className="group/btn relative w-full h-full block cursor-pointer focus:outline-none"
               aria-label={`Play ${video.title}`}
             >
@@ -367,15 +364,6 @@ const PROOF = [
   { src: "/proof/google-ads-growth.png", label: "Google Ads", headline: "Paid reach that pays off", stat: "$0.23", statLabel: "average cost per click", note: "A $600 YouTube campaign at a 1.86% view rate." },
 ];
 
-const FORMATS = [
-  { title: "Long-form YouTube Videos", desc: "Tutorials, interviews and explainers edited for retention.", href: "/work/long-form", count: "22 videos", img: { type: "yt", id: "mHOLzwe4sMQ" } },
-  { title: "Demo & Product Launch", desc: "SaaS walkthroughs, feature tours and product launch videos.", href: "/work/demo-videos", count: "Launch Videos", img: { type: "yt", id: "1nT4g9VeJDk" } },
-  { title: "Short-form Clips", desc: "Shorts and Reels cut to hook in the first second.", href: "/work/short-form", count: "12 Shorts", img: { type: "yt-v", id: "dD3jLdx2k7A" } },
-  { title: "Podcast Editing", desc: "Full episodes with clean audio, layouts and chapters.", href: "/work/long-form#podcast", count: "Video podcasts", img: { type: "file", src: "/brand/podcast-editing-showcase.jpg" } },
-  { title: "Thumbnails & Graphics", desc: "Packaging designed to win the click.", href: "/work/thumbnails", count: "25 thumbnails", img: { type: "file", src: "/thumbnails/chatgpt-connectors-explained.webp" } },
-  { title: "Channel Growth", desc: "Case studies with real YouTube Studio numbers.", href: "/work/case-studies", count: "Case studies", img: { type: "file", src: "/proof/thumbnail-ctr.png" } },
-] as const;
-
 const FAQS = [
   { q: "How fast is turnaround?", a: "Most long-form edits land in 3 to 5 business days. Shorts and Reels take 24 to 48 hours. Retainer clients get priority slots." },
   { q: "What does a revision look like?", a: "Two rounds come with every deliverable. Leave timestamped comments on the cut and I turn them around in 24 to 48 hours." },
@@ -605,9 +593,6 @@ export default function Home() {
       {/* 2 · TIM CAKIR TESTIMONIAL VIDEO (Thin Apple-glass border) */}
       <section className="pb-12 md:pb-16">
         <div className="max-w-[920px] mx-auto px-5 sm:px-6 lg:px-10">
-          <div className="text-center mb-4">
-            <p className="eyebrow">Client Feedback</p>
-          </div>
           <div className="glass-card rounded-[22px] p-1.5 shadow-[0_24px_60px_-24px_rgba(73,54,230,0.22)]">
             <div className="relative aspect-video rounded-[16px] overflow-hidden bg-neutral-950 flex items-center justify-center">
               {timPlaying ? (
@@ -649,9 +634,8 @@ export default function Home() {
       {/* 2b · WORK SHOWCASE: Dual Opposite-Scrolling Video Rails */}
       <section className="py-10 md:py-14 overflow-hidden">
         <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-8 text-center">
-          <p className="eyebrow mb-2">Portfolio Highlights</p>
           <h2 className="text-[30px] md:text-[44px] display text-on-surface">
-            Videos Engineered to <span className="gradient-text">Keep Watchers Hooked</span>
+            500+ Videos Edited for <span className="gradient-text">Creators &amp; Brands</span>
           </h2>
         </div>
 
@@ -685,168 +669,78 @@ export default function Home() {
       </section>
 
 
-      {/* 3 · CLIENTS I WORK WITH (Real circular photos, quotes, channel links; no subscriber counts or arrows) */}
+      {/* 3 · CLIENT STORIES (Clean Bento Grid) */}
       <section className="py-12 md:py-16">
         <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <p className="eyebrow mb-2">Client Trust</p>
+            <div className="text-center max-w-2xl mx-auto mb-10">
               <h2 className="text-[30px] md:text-[44px] display text-on-surface">
-                Trusted by Creators, Founders <span className="gradient-text">&amp; Growing Brands</span>
+                What Clients <span className="gradient-text">Say</span>
               </h2>
             </div>
           </ScrollReveal>
 
-          <div
-            className="relative"
-            style={{ maskImage: "linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent)" }}
-          >
-            <div className="flex gap-5 overflow-x-auto py-6 -my-2 px-4 snap-x snap-mandatory scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
-            {CLIENT_CARDS.map((c) => (
-              <article key={c.name} className="card-glow spotlight rounded-[24px] p-6 sm:p-7 flex flex-col justify-between gap-5 shrink-0 w-[85vw] sm:w-[420px] snap-center">
-                <p className="text-[15px] text-on-surface-variant leading-relaxed">
-                  &ldquo;{c.quote}&rdquo;
-                </p>
-                <div className="flex items-center justify-between gap-3 pt-4 border-t border-black/[0.06]">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Image
-                      src={c.photo}
-                      alt={c.name}
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover shadow-sm ring-2 ring-white shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <h3 className="text-[15px] font-bold text-on-surface truncate">{c.name}</h3>
-                      <p className="text-xs text-on-surface-variant truncate">{c.role}</p>
-                      {c.channelUrl && (
-                        <a
-                          href={c.channelUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[12px] font-semibold text-primary hover:underline mt-0.5 inline-block"
-                        >
-                          {c.handle}
-                        </a>
-                      )}
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
+            {CLIENT_CARDS.map((c, idx) => (
+              <article
+                key={c.name}
+                className={`glass-card rounded-[24px] p-6 sm:p-7 border border-white/80 flex flex-col justify-between gap-5 hover:shadow-[0_20px_50px_-20px_rgba(73,54,230,0.2)] transition-all duration-300 ${
+                  idx < 3 ? "md:col-span-2" : "md:col-span-3"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-0.5 text-amber-400 mb-3" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, s) => (
+                      <span
+                        key={s}
+                        className="material-symbols-outlined text-[16px]"
+                        style={{ fontVariationSettings: "'FILL' 1" }}
+                      >
+                        star
+                      </span>
+                    ))}
                   </div>
-                  {c.badge && (
-                    <span className="shrink-0 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">
-                      {c.badge}
-                    </span>
-                  )}
+                  <p className="text-[14.5px] text-on-surface leading-relaxed">
+                    &ldquo;{c.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 pt-4 border-t border-black/[0.06]">
+                  <Image
+                    src={c.photo}
+                    alt={c.name}
+                    width={44}
+                    height={44}
+                    className="w-11 h-11 rounded-full object-cover shadow-sm ring-2 ring-white shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="text-[14.5px] font-bold text-on-surface truncate">{c.name}</h3>
+                    <p className="text-xs text-on-surface-variant truncate">{c.role}</p>
+                    {c.channelUrl && (
+                      <a
+                        href={c.channelUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[12px] font-semibold text-primary hover:underline mt-0.5 inline-block"
+                      >
+                        {c.handle}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
-            </div>
           </div>
-        </div>
-      </section>
 
-      {/* 4 · PROBLEM / SOLUTION (Apple-Glass Comparison) */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-              <p className="eyebrow mb-2">Problem / Solution</p>
-              <h2 className="text-[30px] md:text-[44px] display text-on-surface">
-                The Difference Between Guessing And <span className="gradient-text">Growing On YouTube</span>
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="glass-card rounded-[26px] p-7 sm:p-8 space-y-5">
-              <div className="flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center text-xs font-bold">✕</span>
-                <h3 className="text-lg font-bold text-on-surface">Doing Everything Yourself</h3>
-              </div>
-              <ul className="space-y-3 text-[15px] text-on-surface-variant">
-                <li className="flex items-start gap-2.5"><span className="text-rose-400 mt-0.5">•</span> No clear YouTube content strategy behind your uploads</li>
-                <li className="flex items-start gap-2.5"><span className="text-rose-400 mt-0.5">•</span> Inconsistent posting without a structured content plan</li>
-                <li className="flex items-start gap-2.5"><span className="text-rose-400 mt-0.5">•</span> Low click-through rates due to weak titles and thumbnails</li>
-                <li className="flex items-start gap-2.5"><span className="text-rose-400 mt-0.5">•</span> Poor audience retention caused by unoptimized video structure</li>
-                <li className="flex items-start gap-2.5"><span className="text-rose-400 mt-0.5">•</span> Time-consuming editing, uploads, and channel management</li>
-              </ul>
-            </div>
-
-            <div className="card-glow spotlight rounded-[26px] p-7 sm:p-8 space-y-5 border border-primary/25 relative overflow-hidden">
-              <div className="flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</span>
-                <h3 className="text-lg font-bold text-on-surface">My System Built For Growth</h3>
-              </div>
-              <ul className="space-y-3 text-[15px] text-on-surface">
-                <li className="flex items-start gap-2.5"><span className="text-emerald-600 mt-0.5 font-bold">✓</span> Data-driven YouTube strategy built with proven growth patterns</li>
-                <li className="flex items-start gap-2.5"><span className="text-emerald-600 mt-0.5 font-bold">✓</span> Structured content planning designed for consistency</li>
-                <li className="flex items-start gap-2.5"><span className="text-emerald-600 mt-0.5 font-bold">✓</span> High-converting thumbnails and titles built just for you</li>
-                <li className="flex items-start gap-2.5"><span className="text-emerald-600 mt-0.5 font-bold">✓</span> Retention-focused video editing to keep viewers engaged longer</li>
-                <li className="flex items-start gap-2.5"><span className="text-emerald-600 mt-0.5 font-bold">✓</span> Full management, optimization, and clear monthly reporting</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6 · HOW I WORK */}
-      <section className="relative py-16 md:py-24">
-        <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
-          <ScrollReveal>
-            <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
-              <p className="eyebrow mb-2">How I work</p>
-              <h2 className="text-[30px] md:text-[48px] display text-on-surface md:whitespace-nowrap">
-                The whole channel, <span className="gradient-text">start to finish.</span>
-              </h2>
-              <p className="text-[17px] text-on-surface-variant leading-relaxed mt-4">
-                Audit, script, edit, package, publish, report. Hand me one video or the full pipeline.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {HANDLES.map((h, i) => (
-              <div key={h.title} className="reveal card-glow spotlight p-6 text-center flex flex-col items-center relative">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-purple-500 text-white flex items-center justify-center mb-4 shadow-[0_14px_30px_-12px_rgba(124,77,240,0.8)]">
-                  <span className="material-symbols-outlined text-[22px]">{h.icon}</span>
-                </div>
-                <span className="absolute top-4 right-4 text-[12px] font-bold tracking-[0.14em] text-primary/50">{h.n}</span>
-                <h3 className="text-[18px] font-semibold text-on-surface mb-1.5">{h.title}</h3>
-                <p className="text-[14.5px] text-on-surface-variant leading-relaxed">{h.body}</p>
-                {i < HANDLES.length - 1 && (i + 1) % 3 !== 0 && (
-                  <span className="material-symbols-outlined hidden lg:flex absolute -right-[13px] top-1/2 -translate-y-1/2 text-[22px] text-primary/40 bg-[#f7f5ff] w-6 justify-center">
-                    arrow_forward
-                  </span>
-                )}
-              </div>
-            ))}
-          </ScrollReveal>
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-9">
-            <Link href={BOOKING_URL} className="btn btn-glow inline-flex items-center gap-2">
-              Book Free Strategy Call
-              <Arrow />
-            </Link>
-            <Link href="/services" className="btn btn-secondary">
-              See services
+          <div className="text-center mt-8">
+            <Link href="/case-studies" className="text-[14px] font-semibold text-primary hover:underline inline-flex items-center gap-1">
+              View all case studies &amp; testimonials
+              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 7 · COSMO TAYLOR VIDEO TESTIMONIAL */}
-      <section className="pb-16 md:pb-24">
-        <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-10">
-          <ScrollReveal>
-            <VideoTestimonial
-              videoId="IYphbtdwb5M"
-              clientName="Cosmo Taylor"
-              clientRole="Business Owner & Author"
-              headline="Cosmo Taylor: Podcast Production"
-              quote="Anuj manages the entire podcast pipeline, from full-episode editing and Spotify publishing to Instagram, Facebook & LinkedIn clips, carousels, and my book release video funnel."
-            />
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* 8 · REAL RESULTS: YOUTUBE STUDIO SCREENSHOTS */}
+      {/* 4 · REAL RESULTS: YOUTUBE STUDIO SCREENSHOTS */}
       <section id="proof" className="relative py-20 md:py-28 scroll-mt-[68px] bg-gradient-to-b from-transparent via-[#efeaff]/75 to-transparent">
         <div className="aurora aurora-a w-[580px] h-[580px] -top-24 left-[-160px] opacity-40" />
         <div className="aurora aurora-b w-[540px] h-[540px] -bottom-24 right-[-140px] opacity-35" />
@@ -947,50 +841,46 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9 · PORTFOLIO FORMATS */}
-      <section id="work" className="relative py-16 md:py-24 bg-surface-container-low/70 border-b border-black/[0.06] scroll-mt-[68px]">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-6 lg:px-10 xl:px-14">
+      {/* 5 · HOW I WORK */}
+      <section className="relative py-16 md:py-24">
+        <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-              <p className="eyebrow mb-2">Portfolio</p>
-              <h2 className="text-[32px] md:text-[52px] display text-on-surface">
-                Every format, <span className="gradient-text">one editor.</span>
+            <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
+              <p className="eyebrow mb-2">How I work</p>
+              <h2 className="text-[30px] md:text-[48px] display text-on-surface md:whitespace-nowrap">
+                The whole channel, <span className="gradient-text">start to finish.</span>
               </h2>
               <p className="text-[17px] text-on-surface-variant leading-relaxed mt-4">
-                Pick a format to see real examples.
+                Audit, script, edit, package, publish, report. Hand me one video or the full pipeline.
               </p>
             </div>
           </ScrollReveal>
-
-          <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 md:gap-6">
-            {FORMATS.map((f) => (
-              <Link key={f.title} href={f.href} className="reveal group card-glow spotlight p-0 text-center lg:col-span-2">
-                <div className="relative aspect-[16/9] overflow-hidden bg-surface-container">
-                  {f.img.type === "yt" && (
-                    <YtThumb id={f.img.id} alt={f.title} className="transition-transform duration-700 group-hover:scale-[1.05]" />
-                  )}
-                  {f.img.type === "yt-v" && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#2b1a6b] to-[#6d3fe0]">
-                      <div className="relative h-[86%] aspect-[9/16] rounded-lg overflow-hidden shadow-lg bg-surface-container">
-                        <YtThumb id={f.img.id} alt={f.title} vertical className="transition-transform duration-700 group-hover:scale-[1.06]" />
-                      </div>
-                    </div>
-                  )}
-                  {f.img.type === "file" && (
-                    <Image src={f.img.src} alt={f.title} fill sizes="520px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                  )}
+          <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {HANDLES.map((h, i) => (
+              <div key={h.title} className="reveal card-glow spotlight p-6 text-center flex flex-col items-center relative">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-purple-500 text-white flex items-center justify-center mb-4 shadow-[0_14px_30px_-12px_rgba(124,77,240,0.8)]">
+                  <span className="material-symbols-outlined text-[22px]">{h.icon}</span>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-[19px] font-semibold text-on-surface mb-1.5 group-hover:text-primary transition-colors">{f.title}</h3>
-                  <p className="text-[14.5px] text-on-surface-variant leading-relaxed mb-3">{f.desc}</p>
-                  <span className="text-[13px] font-medium text-primary inline-flex items-center gap-1">
-                    {f.count}
-                    <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                <span className="absolute top-4 right-4 text-[12px] font-bold tracking-[0.14em] text-primary/50">{h.n}</span>
+                <h3 className="text-[18px] font-semibold text-on-surface mb-1.5">{h.title}</h3>
+                <p className="text-[14.5px] text-on-surface-variant leading-relaxed">{h.body}</p>
+                {i < HANDLES.length - 1 && (i + 1) % 3 !== 0 && (
+                  <span className="material-symbols-outlined hidden lg:flex absolute -right-[13px] top-1/2 -translate-y-1/2 text-[22px] text-primary/40 bg-[#f7f5ff] w-6 justify-center">
+                    arrow_forward
                   </span>
-                </div>
-              </Link>
+                )}
+              </div>
             ))}
           </ScrollReveal>
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-9">
+            <Link href={BOOKING_URL} className="btn btn-glow inline-flex items-center gap-2">
+              Book Free Strategy Call
+              <Arrow />
+            </Link>
+            <Link href="/services" className="btn btn-secondary">
+              See services
+            </Link>
+          </div>
         </div>
       </section>
 
