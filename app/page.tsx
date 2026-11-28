@@ -317,8 +317,8 @@ const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
     channelUrl: "https://www.youtube.com/@VideoRepMarketing",
   },
   {
-    id: "5xgj48-4q7M",
-    title: "The Funnel Chris Donnelly Used to Build a $10M Cohort Business",
+    id: "YNKI5A1x7Xk",
+    title: "He Realized He Was Unemployable (Here's What He Did Next)",
     channel: "Circle",
     channelAvatar: "/avatars/circle.jpg",
     channelUrl: "https://www.youtube.com/@circleapp",
