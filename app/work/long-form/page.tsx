@@ -42,7 +42,7 @@ export default function LongFormPage() {
                 <h2 className="text-[26px] md:text-[34px] display text-on-surface mb-2">{group.title}</h2>
                 <p className="text-[16px] text-on-surface-variant leading-relaxed">{group.blurb}</p>
               </div>
-              <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+              <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {group.ids.map((id) => {
                   const v = LONG_FORM.find((x) => x.id === id);
                   return v ? <VideoTile key={v.id} {...v} /> : null;

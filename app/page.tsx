@@ -474,7 +474,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       {/* 1 · CENTER-ALIGNED LIGHT APPLE-GLASS HERO */}
-      <section className="relative pt-12 md:pt-20 pb-12 md:pb-16">
+      <section className="relative pt-10 md:pt-16 pb-8 md:pb-12">
         <div className="aurora aurora-a w-[520px] h-[520px] -top-40 -left-40 opacity-50" />
         <div className="aurora aurora-b w-[480px] h-[480px] top-10 right-[-140px] opacity-40" />
 
@@ -591,7 +591,7 @@ export default function Home() {
       </section>
 
       {/* 2 · TIM CAKIR TESTIMONIAL VIDEO (Thin Apple-glass border) */}
-      <section className="pb-12 md:pb-16">
+      <section className="pb-8 md:pb-12">
         <div className="max-w-[920px] mx-auto px-5 sm:px-6 lg:px-10">
           <div className="glass-card rounded-[22px] p-1.5 shadow-[0_24px_60px_-24px_rgba(73,54,230,0.22)]">
             <div className="relative aspect-video rounded-[16px] overflow-hidden bg-neutral-950 flex items-center justify-center">
@@ -632,8 +632,9 @@ export default function Home() {
       </section>
 
       {/* 2b · WORK SHOWCASE: Dual Opposite-Scrolling Video Rails */}
-      <section className="py-10 md:py-14 overflow-hidden">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-8 text-center">
+      <section className="py-8 md:py-12 overflow-hidden">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-7 text-center">
+          <p className="eyebrow mb-2">My Work</p>
           <h2 className="text-[30px] md:text-[44px] display text-on-surface">
             500+ Videos Edited for <span className="gradient-text">Creators &amp; Brands</span>
           </h2>
@@ -669,79 +670,8 @@ export default function Home() {
       </section>
 
 
-      {/* 3 · CLIENT STORIES (Clean Bento Grid) */}
-      <section className="py-12 md:py-16">
-        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-[30px] md:text-[44px] display text-on-surface">
-                What Clients <span className="gradient-text">Say</span>
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
-            {CLIENT_CARDS.map((c, idx) => (
-              <article
-                key={c.name}
-                className={`glass-card rounded-[24px] p-6 sm:p-7 border border-white/80 flex flex-col justify-between gap-5 hover:shadow-[0_20px_50px_-20px_rgba(73,54,230,0.2)] transition-all duration-300 ${
-                  idx < 3 ? "md:col-span-2" : "md:col-span-3"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center gap-0.5 text-amber-400 mb-3" aria-label="5 out of 5 stars">
-                    {Array.from({ length: 5 }).map((_, s) => (
-                      <span
-                        key={s}
-                        className="material-symbols-outlined text-[16px]"
-                        style={{ fontVariationSettings: "'FILL' 1" }}
-                      >
-                        star
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-[14.5px] text-on-surface leading-relaxed">
-                    &ldquo;{c.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 pt-4 border-t border-black/[0.06]">
-                  <Image
-                    src={c.photo}
-                    alt={c.name}
-                    width={44}
-                    height={44}
-                    className="w-11 h-11 rounded-full object-cover shadow-sm ring-2 ring-white shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <h3 className="text-[14.5px] font-bold text-on-surface truncate">{c.name}</h3>
-                    <p className="text-xs text-on-surface-variant truncate">{c.role}</p>
-                    {c.channelUrl && (
-                      <a
-                        href={c.channelUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[12px] font-semibold text-primary hover:underline mt-0.5 inline-block"
-                      >
-                        {c.handle}
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Link href="/case-studies" className="text-[14px] font-semibold text-primary hover:underline inline-flex items-center gap-1">
-              View all case studies &amp; testimonials
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4 · REAL RESULTS: YOUTUBE STUDIO SCREENSHOTS */}
-      <section id="proof" className="relative py-20 md:py-28 scroll-mt-[68px] bg-gradient-to-b from-transparent via-[#efeaff]/75 to-transparent">
+      {/* 3 · REAL RESULTS: YOUTUBE STUDIO SCREENSHOTS */}
+      <section id="proof" className="relative py-12 md:py-16 scroll-mt-[68px] bg-gradient-to-b from-transparent via-[#efeaff]/75 to-transparent">
         <div className="aurora aurora-a w-[580px] h-[580px] -top-24 left-[-160px] opacity-40" />
         <div className="aurora aurora-b w-[540px] h-[540px] -bottom-24 right-[-140px] opacity-35" />
 
@@ -842,7 +772,7 @@ export default function Home() {
       </section>
 
       {/* 5 · HOW I WORK */}
-      <section className="relative py-16 md:py-24">
+      <section className="relative py-10 md:py-14">
         <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10">
           <ScrollReveal>
             <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">
@@ -884,8 +814,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 10 · FAQ */}
-      <section className="py-16 md:py-24">
+      {/* 6 · FAQ */}
+      <section className="py-10 md:py-14">
         <div className="max-w-[820px] mx-auto px-5 sm:px-6">
           <ScrollReveal>
             <div className="text-center mb-10">
@@ -924,8 +854,71 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 11 · CLOSING CTA */}
-      <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-b from-transparent via-primary/[0.04] to-transparent">
+      {/* 7 · WHAT CLIENTS SAY (Single Horizontal Rectangular Scrolling Row) */}
+      <section className="py-10 md:py-14 overflow-hidden">
+        <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-6 text-center">
+          <h2 className="text-[28px] md:text-[40px] display text-on-surface">
+            What Clients <span className="gradient-text">Say</span>
+          </h2>
+        </div>
+
+        <div
+          className="relative"
+          style={{
+            maskImage: "linear-gradient(to right, transparent, black 64px, black calc(100% - 64px), transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, black 64px, black calc(100% - 64px), transparent)",
+          }}
+        >
+          <div className="flex gap-5 marquee-track py-2">
+            {[...CLIENT_CARDS, ...CLIENT_CARDS].map((c, idx) => (
+              <article
+                key={`${c.name}-${idx}`}
+                className="glass-card rounded-[20px] px-6 py-5 border border-white/80 shrink-0 w-[86vw] sm:w-[460px] md:w-[500px] flex flex-col justify-between gap-3.5"
+              >
+                <p className="text-[14px] text-on-surface leading-relaxed line-clamp-3">
+                  &ldquo;{c.quote}&rdquo;
+                </p>
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-black/[0.06]">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Image
+                      src={c.photo}
+                      alt={c.name}
+                      width={38}
+                      height={38}
+                      className="w-9.5 h-9.5 rounded-full object-cover shadow-sm ring-2 ring-white shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-[13.5px] font-bold text-on-surface truncate">{c.name}</h3>
+                      <p className="text-[11.5px] text-on-surface-variant truncate">{c.role}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-0.5 text-amber-400 shrink-0" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, s) => (
+                      <span
+                        key={s}
+                        className="material-symbols-outlined text-[14px]"
+                        style={{ fontVariationSettings: "'FILL' 1" }}
+                      >
+                        star
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="text-center mt-6">
+          <Link href="/case-studies" className="text-[13.5px] font-semibold text-primary hover:underline inline-flex items-center gap-1">
+            Read all case studies &amp; testimonials
+            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 8 · CLOSING CTA */}
+      <section className="relative overflow-hidden py-12 md:py-16 bg-gradient-to-b from-transparent via-primary/[0.04] to-transparent">
         <div className="max-w-[860px] mx-auto px-5 sm:px-6 text-center">
           <p className="eyebrow mb-3">Ready when you are</p>
           <h2 className="text-[34px] md:text-[54px] display text-on-surface mb-5">

@@ -1,141 +1,164 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
-import YtThumb from "@/components/YtThumb";
-import OwnChannel from "@/components/OwnChannel";
-import { CONTENT_TYPES, LONG_FORM } from "@/lib/work-data";
+import VideoTile from "@/components/VideoTile";
+import { LONG_FORM, DEMO_LAUNCH_VIDEOS, SHORT_FORM, THUMBNAILS } from "@/lib/work-data";
 
 export const metadata: Metadata = {
   title: "Portfolio | Anuj Mishra",
-  description: "Long-form edits, short-form reels, thumbnails, and channel case studies by Anuj Mishra.",
+  description: "Real long-form edits, SaaS product demos, short-form reels, and thumbnails by Anuj Mishra.",
   alternates: { canonical: "/work" },
   openGraph: {
     title: "Portfolio | Anuj Mishra",
-    description: "Long-form edits, short-form reels, thumbnails, and channel case studies.",
+    description: "Real videos, thumbnails, and channel results by Anuj Mishra.",
     url: "https://anuj4u.in/work",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Work | Anuj Mishra",
-    description: "Long-form edits, short-form reels, thumbnails, and channel case studies.",
-  },
 };
 
-const categories = [
-  { href: "/work/long-form", label: "Long-form edits", desc: "Podcasts, tutorials, tech and explainer videos.", count: "16 videos", kind: "long" },
-  { href: "/work/demo-videos", label: "Demo & Product Launch", desc: "SaaS walkthroughs, feature demos and launch videos.", count: "SaaS Demos", kind: "demo" },
-  { href: "/work/short-form", label: "Shorts and Reels", desc: "Vertical clips with a hook in the first second.", count: "12 Shorts", kind: "short" },
-  { href: "/work/thumbnails", label: "Thumbnails and graphics", desc: "Thumbnails designed for the click.", count: "25 thumbnails", kind: "thumb" },
-  { href: "/work/case-studies", label: "Case study", desc: "One channel, real YouTube Studio numbers and a $50,000 client.", count: "Tim Cakir", kind: "case" },
-] as const;
-
-function Preview({ kind }: { kind: (typeof categories)[number]["kind"] }) {
-  if (kind === "long")
-    return (
-      <div className="absolute inset-0 bg-surface-container">
-        <YtThumb id="-SYqXdaZXl8" alt="Circle podcast episode" className="transition-transform duration-700 group-hover:scale-[1.05]" />
-      </div>
-    );
-  if (kind === "demo")
-    return (
-      <div className="absolute inset-0 bg-surface-container">
-        <YtThumb id="1nT4g9VeJDk" alt="Simply Prime CRM App Demo" className="transition-transform duration-700 group-hover:scale-[1.05]" />
-      </div>
-    );
-  if (kind === "short")
-    return (
-      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#2b1a6b] to-[#6d3fe0]">
-        <div className="relative h-[86%] aspect-[9/16] rounded-lg overflow-hidden shadow-lg bg-surface-container">
-          <YtThumb id="dD3jLdx2k7A" alt="" vertical className="transition-transform duration-700 group-hover:scale-[1.06]" />
-        </div>
-      </div>
-    );
-  if (kind === "thumb")
-    return (
-      <div className="absolute inset-0 bg-surface-container">
-        <Image src="/thumbnails/chatgpt-connectors-explained.webp" alt="" fill sizes="520px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-      </div>
-    );
-  return (
-    <div className="absolute inset-0 bg-[#0c0c14]">
-      <Image src="/proof/365-day-analytics.png" alt="" fill sizes="520px" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
-    </div>
-  );
-}
-
 export default function WorkPage() {
+  const longFormRow = [
+    LONG_FORM.find((v) => v.id === "mHOLzwe4sMQ"),
+    LONG_FORM.find((v) => v.id === "-SYqXdaZXl8"),
+    LONG_FORM.find((v) => v.id === "S0_avIHBPMQ"),
+  ].filter(Boolean) as typeof LONG_FORM;
+
+  const demoRow = [
+    DEMO_LAUNCH_VIDEOS.find((v) => v.id === "1nT4g9VeJDk"),
+    DEMO_LAUNCH_VIDEOS.find((v) => v.id === "gnGOXdqNk3Y"),
+    DEMO_LAUNCH_VIDEOS.find((v) => v.id === "en4d7bBsduQ"),
+  ].filter(Boolean) as typeof DEMO_LAUNCH_VIDEOS;
+
+  const shortRow = SHORT_FORM.slice(0, 3);
+  const thumbRow = THUMBNAILS.slice(0, 3);
+
   return (
     <div className="relative overflow-hidden">
-      <div className="aurora aurora-a w-[480px] h-[480px] -top-40 -left-40 opacity-50" />
-      <div className="max-w-[1100px] mx-auto px-5 sm:px-6 lg:px-10 pt-12 md:pt-20 pb-16 md:pb-24 relative">
-        <header className="text-center max-w-2xl mx-auto mb-10 md:mb-14 flex flex-col items-center">
+      <div className="aurora aurora-a w-[480px] h-[480px] -top-40 -left-40 opacity-45" />
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14 pb-14 md:pb-20 relative">
+        <header className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
           <p className="eyebrow mb-2">Portfolio</p>
-          <h1 className="text-[38px] sm:text-[52px] md:text-[64px] display text-on-surface mb-4">
-            Portfolio you can <span className="gradient-text">watch.</span>
+          <h1 className="text-[34px] sm:text-[48px] md:text-[56px] display text-on-surface mb-3">
+            Real Edits. <span className="gradient-text">Real Channels.</span>
           </h1>
-          <p className="text-[17px] md:text-[19px] text-on-surface-variant leading-relaxed">
-            Real videos, thumbnails and results from creators and teams I work with.
+          <p className="text-[16px] md:text-[17.5px] text-on-surface-variant leading-relaxed">
+            Long-form videos, SaaS demos, Shorts, and thumbnails produced for creators and brands.
           </p>
         </header>
 
-        <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-          {categories.map((c) => (
-            <Link key={c.href} href={c.href} className="reveal group card-glow spotlight p-0 text-center">
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <Preview kind={c.kind} />
-              </div>
-              <div className="p-6">
-                <h2 className="text-[21px] font-semibold text-on-surface mb-1.5 group-hover:text-primary transition-colors">{c.label}</h2>
-                <p className="text-[15px] text-on-surface-variant leading-relaxed mb-3">{c.desc}</p>
-                <span className="text-[13px] font-medium text-primary inline-flex items-center gap-1">
-                  {c.count}
-                  <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </ScrollReveal>
+        <div className="space-y-12 md:space-y-16">
+          {/* 1. Long-Form & Podcasts */}
+          <section>
+            <div className="flex items-end justify-between gap-4 mb-5">
+              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
+                Long-Form &amp; Podcasts
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {longFormRow.map((v) => (
+                <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
+              ))}
+            </div>
+            <div className="mt-5 text-center">
+              <Link href="/work/long-form" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
+                View more long-form videos
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+          </section>
 
-        {/* Content types: show the range of videos, podcast first */}
-        <section className="mt-16 md:mt-24">
-          <div className="text-center max-w-2xl mx-auto mb-8 flex flex-col items-center">
-            <p className="eyebrow mb-2">Range</p>
-            <h2 className="text-[26px] sm:text-[32px] md:text-[40px] display text-on-surface mb-3">
-              Edited across <span className="gradient-text">many kinds of content.</span>
-            </h2>
-            <p className="text-[16.5px] text-on-surface-variant leading-relaxed">
-              From podcasts to product explainers, each format gets its own pacing, layout and packaging.
-            </p>
-          </div>
-          <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CONTENT_TYPES.map((t, i) => {
-              const lead = LONG_FORM.find((v) => v.id === t.ids[0]);
-              return (
-                <Link key={t.key} href={`/work/long-form#${t.key}`} className="reveal group card-glow spotlight p-0 text-center">
+          {/* 2. Demo & Product Launch */}
+          <section>
+            <div className="flex items-end justify-between gap-4 mb-5">
+              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
+                Demo &amp; Product Launch
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {demoRow.map((v) => (
+                <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
+              ))}
+            </div>
+            <div className="mt-5 text-center">
+              <Link href="/work/demo-videos" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
+                View more demo videos
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+          </section>
+
+          {/* 3. Short-Form Reels & Shorts */}
+          <section>
+            <div className="flex items-end justify-between gap-4 mb-5">
+              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
+                Short-Form Reels &amp; Shorts
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {shortRow.map((v) => (
+                <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
+              ))}
+            </div>
+            <div className="mt-5 text-center">
+              <Link href="/work/short-form" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
+                View more Shorts &amp; Reels
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+          </section>
+
+          {/* 4. Thumbnails & Graphics */}
+          <section>
+            <div className="flex items-end justify-between gap-4 mb-5">
+              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
+                Thumbnails &amp; Graphics
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {thumbRow.map((t) => (
+                <Link
+                  key={t.slug}
+                  href="/work/thumbnails"
+                  className="group block card-glow spotlight p-0 overflow-hidden"
+                >
                   <div className="relative aspect-video overflow-hidden bg-surface-container">
-                    {lead && <YtThumb id={lead.id} alt={t.title} className="transition-transform duration-700 group-hover:scale-[1.05]" />}
-                    {i === 0 && (
-                      <span className="absolute top-3 left-3 text-[11px] font-semibold rounded-full bg-primary text-white px-2.5 py-1">Featured</span>
-                    )}
+                    <Image
+                      src={`/thumbnails/${t.slug}.webp`}
+                      alt={t.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
                   </div>
-                  <div className="p-5">
-                    <h3 className="text-[17px] font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">{t.title}</h3>
-                    <p className="text-[13.5px] text-on-surface-variant leading-relaxed">{t.blurb}</p>
+                  <div className="p-3.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant mb-0.5">
+                      {t.client}
+                    </p>
+                    <h3 className="text-[14.5px] font-semibold text-on-surface line-clamp-1">
+                      {t.title}
+                    </h3>
                   </div>
                 </Link>
-              );
-            })}
-          </ScrollReveal>
-        </section>
+              ))}
+            </div>
+            <div className="mt-5 text-center">
+              <Link href="/work/thumbnails" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
+                View all thumbnails
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+          </section>
+        </div>
 
-        <OwnChannel />
-
-        <div className="card-glow p-8 md:p-12 text-center max-w-3xl mx-auto mt-14 md:mt-20 flex flex-col items-center">
-          <h2 className="text-[26px] md:text-[36px] display text-on-surface mb-3">Want your channel here?</h2>
-          <p className="text-[16px] text-on-surface-variant leading-relaxed mb-7 max-w-lg">Start with an audit of your last 10 videos.</p>
+        {/* Bottom CTA */}
+        <div className="card-glow p-8 md:p-10 text-center max-w-2xl mx-auto mt-14 flex flex-col items-center">
+          <h2 className="text-[24px] md:text-[32px] display text-on-surface mb-2">
+            Want your channel here?
+          </h2>
+          <p className="text-[15.5px] text-on-surface-variant leading-relaxed mb-6 max-w-md">
+            Start with a free audit of your last 10 videos or book a strategy call.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/youtube-funnel" className="btn btn-glow">Audit my channel</Link>
             <Link href="/contact" className="btn btn-secondary">Book a call</Link>

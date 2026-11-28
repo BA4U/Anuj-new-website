@@ -29,20 +29,12 @@ export default function VideoTile({
         aria-label={`Play ${title}`}
       >
         <div className={`relative w-full overflow-hidden bg-surface-container ${vertical ? "aspect-[9/16]" : "aspect-video"}`}>
-          <YtThumb id={id} alt={title} vertical={vertical} className="transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1a1060]/55 via-transparent to-transparent" />
-          {(tag || niche) && (
-            <span className="absolute top-2.5 left-2.5 z-10 text-[10px] font-semibold bg-black/70 backdrop-blur-md text-white/95 px-2 py-0.5 rounded-full border border-white/15 shadow-sm">
-              {tag || niche}
-            </span>
-          )}
-          <span className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-white/90 text-on-surface flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-            <span className="material-symbols-outlined text-[26px] ml-0.5">play_arrow</span>
-          </span>
+          <YtThumb id={id} alt={title} vertical={vertical} className="transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
-        <div className="p-4 md:p-5">
-          <p className="label mb-1.5 !text-[10.5px]">{client}</p>
-          <h3 className="text-[15.5px] font-semibold text-on-surface leading-snug">{title}</h3>
+        <div className="p-3.5 text-left">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant mb-0.5">{client}</p>
+          <h3 className="text-[14.5px] font-semibold text-on-surface leading-snug line-clamp-2">{title}</h3>
         </div>
       </button>
       {open && <VideoModal id={id} vertical={vertical} title={title} onClose={() => setOpen(false)} />}
