@@ -334,8 +334,8 @@ const CLIENT_VIDEOS_ROW2: ClientVideo[] = [
     channelUrl: "https://www.youtube.com/@launchexcel",
   },
   {
-    id: "TZvt_fD8VP4",
-    title: "Transform 2D Irregular Grid Data into Visualizations",
+    id: "7mh0w_rLKUQ",
+    title: "Best Beginner Friendly Python & Jupyter IDE Comparison",
     channel: "Training Scientists",
     channelAvatar: "/avatars/training-scientists.jpg",
     channelUrl: "https://www.youtube.com/@TrainingScientists",
