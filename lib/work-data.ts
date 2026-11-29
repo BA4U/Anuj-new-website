@@ -34,6 +34,7 @@ export const LONG_FORM: Vid[] = [
   { id: "wma-nOJZCV4", title: "Better Conversations with Your Healthcare Team (Tiffany, Leila, and Roger)", client: "AiArthritis", niche: "Podcasts & Interviews", tag: "Patient Advocacy" },
   { id: "gnGOXdqNk3Y", title: "How to Build an AI Governance Framework for Free (Step-by-Step)", client: "AI Operator", niche: "Demo & Product Launch", tag: "AI Framework" },
   { id: "en4d7bBsduQ", title: "Is Your AI Strategy Stalled? Try This 90-Day Roadmap", client: "AI Operator", niche: "Demo & Product Launch", tag: "AI Strategy" },
+  { id: "IoeIgBRcWrA", title: "How to achieve your goals - Advanced Money Tracker", client: "Advanced Money Tracker", niche: "Demo & Product Launch", tag: "Product Demo" },
 ];
 
 /** Dedicated Product Launch and SaaS Demo Videos */
@@ -45,6 +46,14 @@ export const DEMO_LAUNCH_VIDEOS: Vid[] = [
     niche: "SaaS Product Demo",
     tag: "Mobile App Walkthrough",
     duration: "4:32",
+    format: "horizontal",
+  },
+  {
+    id: "IoeIgBRcWrA",
+    title: "How to achieve your goals - Advanced Money Tracker",
+    client: "Advanced Money Tracker",
+    niche: "SaaS & App Demo",
+    tag: "Product Walkthrough",
     format: "horizontal",
   },
   {
@@ -77,7 +86,7 @@ export const CONTENT_TYPES: { key: string; title: string; blurb: string; ids: st
     key: "demo-launch",
     title: "Demo & Product Launch Videos",
     blurb: "SaaS walkthroughs, interactive feature demos, and product launch assets engineered to turn viewers into active users and paid subscribers.",
-    ids: ["1nT4g9VeJDk", "gnGOXdqNk3Y", "en4d7bBsduQ"],
+    ids: ["1nT4g9VeJDk", "IoeIgBRcWrA", "gnGOXdqNk3Y", "en4d7bBsduQ"],
   },
   {
     key: "tech",
