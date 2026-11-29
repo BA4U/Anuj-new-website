@@ -50,40 +50,40 @@ interface TimelineEvent {
 
 const TIMELINE: TimelineEvent[] = [
   {
-    period: "2024 – Present",
-    role: "Video Producer & Content Growth Partner",
-    highlight: "Multi-Platform Channel Management & Retention Systems",
+    period: "Nov 2024 – Present",
+    role: "Tim Cakir (AI Operator) & Full-Time Freelancing",
+    highlight: "2 Years YouTube + 9 Months Full Social Media",
     description:
-      "Partnering directly with creators, founders, and brands to manage their presence across YouTube, Instagram, LinkedIn, and Podcasts. Handling script hook frameworks, retention-first editing, high-CTR thumbnail packaging, SaaS demo walkthroughs, and consistent publishing schedules.",
-    tags: ["YouTube & Shorts", "Instagram Reels", "LinkedIn Authority", "Podcast Production"],
+      "After leaving my full-time role to freelance, Tim Cakir reached out in November 2024. I worked closely with him for 2 years managing his YouTube channel, and also ran his LinkedIn and full social media presence for 9 months. Today, I partner with select creators and brands as an independent content and growth specialist.",
+    tags: ["YouTube Management", "LinkedIn Content", "Social Media", "Freelancing"],
     icon: "trending_up",
   },
   {
-    period: "2022 – 2024",
-    role: "High-Retention Video Editor & Podcast Producer",
-    highlight: "Automated Production Pipelines & Full Podcast Launches",
+    period: "Early 2024",
+    role: "Senior Video Editor · Indian Community",
+    highlight: "Scaled Channel to 24K Subscribers",
     description:
-      "Engineered full video podcast architectures and production workflows for international creators and professionals (including Harjeet Dhillon, Blake Reddy, and Tim Cakir). Designed custom multi-camera visual layouts, audio mastering chains, and retention-first pacing that reduced client production overhead by over 80%.",
-    tags: ["Video Podcasts", "DaVinci Resolve", "Descript", "Audio Engineering"],
+      "Joined Indian Community as a Senior Video Editor, where I edited YouTube podcasts featuring NRI guests in Descript, coordinated website updates with the team, and ran YouTube ad campaigns that helped grow the channel to 24K subscribers over 9 months.",
+    tags: ["Descript Podcasts", "YouTube Ads", "24K Subscribers", "Team Collaboration"],
     icon: "mic",
   },
   {
-    period: "2020 – 2022",
-    role: "Freelance Video Editor & Packaging Specialist",
-    highlight: "International Client Scaling & Format Testing",
+    period: "2022",
+    role: "Second YouTube Channel & First LinkedIn Client",
+    highlight: "Monetized Within Months",
     description:
-      "Transitioned from personal content experimentation into global freelance client work. Tested hundreds of video hooks, retention curves, title formulas, and graphic treatments. Produced educational tutorials, sales-page VSLs, and early short-form videos that reliably earned viewer watch time.",
-    tags: ["Client Growth", "Hook Psychology", "Graphic Design", "Educational Video"],
+      "After losing my first channel, I started fresh in 2022 and got my second channel monetized within just a few months. Soon after, I began offering video editing services and landed my first freelance offer on LinkedIn.",
+    tags: ["Fast Monetization", "Client Services", "LinkedIn Offer", "Freelance Launch"],
     icon: "play_circle",
   },
   {
-    period: "2019",
-    role: "Where It Started: First Personal YouTube Channel",
-    highlight: "The Groundwork: Scripting, Pacing & Algorithm Dynamics",
+    period: "2020",
+    role: "First Gaming Channel (Where It All Started)",
+    highlight: "11.1K Subs · 1,091,772 Views",
     description:
-      "Launched my first personal YouTube channel to learn the craft from scratch. Edited my own footage, tested titles, designed thumbnails, and studied retention drop-offs frame by frame. Established my core philosophy early: the YouTube Studio data doesn't lie, content either earns attention or it doesn't.",
-    tags: ["Channel Launch", "Self-Taught Craft", "YouTube Studio", "Data-First"],
-    icon: "lightbulb",
+      "Started my gaming YouTube channel in 2020 and got it monetized—growing it to 11.1K subscribers, 531 videos including livestreams, and 1,091,772 views. Although the channel was later hacked, it taught me everything about editing, pacing, thumbnails, and how YouTube audiences think.",
+    tags: ["11.1K Subscribers", "531 Videos & Streams", "1.09M+ Views", "Monetized"],
+    icon: "sports_esports",
   },
 ];
 
@@ -123,24 +123,6 @@ const TOOLKIT = [
     category: "Frictionless Client Workspace",
     desc: "Timestamped video reviews and editorial calendars so handoffs take minutes, not back-and-forth emails.",
     icon: "fact_check",
-  },
-];
-
-const PRINCIPLES = [
-  {
-    title: "Good Listener & Brand-First",
-    icon: "hearing",
-    desc: "I listen closely to your goals, tone, and feedback so every script, edit, and LinkedIn post sounds genuinely like you.",
-  },
-  {
-    title: "On-Time, Every Time",
-    icon: "schedule",
-    desc: "Predictable turnarounds and consistent publishing schedules—no chasing updates or missed deadlines.",
-  },
-  {
-    title: "Story & Retention Driven",
-    icon: "auto_stories",
-    desc: "From hook scripting and storytelling to thumbnail packaging, every piece is built to earn attention and hold viewers.",
   },
 ];
 
@@ -201,8 +183,11 @@ export default function AboutPage() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-5 leading-[1.15]">
               Hi, I&apos;m <span className="gradient-text">Anuj Mishra.</span>
             </h1>
-            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-5 max-w-xl">
-              I help creators, founders, and brands grow across YouTube, Instagram, LinkedIn, and Podcasts—handling everything from strategy to final publish.
+            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-3 max-w-xl">
+              Hi, I am 24 years old and I help creators, founders, and brands grow across YouTube, Instagram, LinkedIn, and Podcasts.
+            </p>
+            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-5 max-w-xl">
+              I&apos;m feeling really proud to have worked with some of the biggest brands and people in their space.
             </p>
             <ul className="space-y-2.5 text-sm sm:text-[15px] text-on-surface-variant mb-8 max-w-xl text-left">
               <li className="flex items-start gap-2.5">
@@ -215,11 +200,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
-                <span><strong className="text-on-surface">LinkedIn &amp; Social Management:</strong> Founder posts, carousels, and full channel publishing handled on schedule.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
-                <span><strong className="text-on-surface">Easy to Work With:</strong> Good listener, receptive to feedback, and always delivers on time.</span>
+                <span><strong className="text-on-surface">LinkedIn &amp; On-Time Execution:</strong> Founder content, carousels, and reliable, feedback-friendly delivery.</span>
               </li>
             </ul>
 
@@ -280,51 +261,34 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* VERIFIED CLIENT IMPACT SPOTLIGHT - UPGRADED TO CARD-GLOW SPOTLIGHT */}
-        <section className="mb-24">
-          <div className="card-glow spotlight rounded-[32px] p-8 md:p-12 relative overflow-hidden border border-primary/25 shadow-[0_25px_65px_-20px_rgba(73,54,230,0.3)]">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
-              <div className="max-w-xl">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full mb-3 inline-block">
-                  Verified Client Impact
-                </span>
-                <blockquote className="text-lg md:text-xl font-medium text-on-surface leading-snug mb-4">
-                  &ldquo;Twelve months of consistent editing, thumbnail packaging, and channel optimization scaled Tim&apos;s channel to 12.3K subscribers and 223K annual views.&rdquo;
-                </blockquote>
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/avatars/tim-cakir.jpg"
-                    alt="Tim Cakir"
-                    width={40}
-                    height={40}
-                    className="w-10 h-10 rounded-full object-cover shadow-md ring-2 ring-white"
-                  />
-                  <div>
-                    <p className="text-sm font-bold text-on-surface">Tim Cakir</p>
-                    <p className="text-xs text-on-surface-variant">Founder of AI Operator</p>
-                  </div>
-                </div>
-              </div>
+        {/* CREATIVE TOOLKIT & PRODUCTION STACK (Moved above My Journey) */}
+        <section className="mb-20">
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <p className="eyebrow mb-2">Production Toolkit</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
+              Tools I Build &amp; Edit In
+            </h2>
+            <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+              The software and workflows I use daily for editing, packaging, and channel growth.
+            </p>
+          </div>
 
-              <div className="grid grid-cols-2 gap-3.5 shrink-0 w-full md:w-auto">
-                <div className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl p-4 border border-black/[0.08] text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <p className="text-2xl font-bold gradient-text">12.3K</p>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">Channel subscribers</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {TOOLKIT.map((tool) => (
+              <div
+                key={tool.name}
+                className="card-glow spotlight rounded-2xl p-6 border border-white/60 shadow-sm hover:shadow-[0_20px_45px_-15px_rgba(73,54,230,0.3)] transition-all duration-300"
+              >
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/15 to-primary/5 text-primary flex items-center justify-center mb-4 shadow-sm">
+                  <span className="material-symbols-outlined text-2xl">{tool.icon}</span>
                 </div>
-                <div className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl p-4 border border-black/[0.08] text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <p className="text-2xl font-bold gradient-text">13–15%</p>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">Peak thumbnail CTR</p>
-                </div>
-                <div className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl p-4 border border-black/[0.08] text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <p className="text-2xl font-bold gradient-text">223K</p>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">Views in 365 days</p>
-                </div>
-                <div className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl p-4 border border-black/[0.08] text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <p className="text-2xl font-bold gradient-text">+63%</p>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">Views QoQ growth</p>
-                </div>
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-primary block mb-1">
+                  {tool.category}
+                </span>
+                <h3 className="text-base font-bold text-on-surface mb-2">{tool.name}</h3>
+                <p className="text-xs text-on-surface-variant leading-relaxed">{tool.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
         </section>
 
@@ -388,67 +352,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* CREATIVE TOOLKIT & PRODUCTION STACK - UPGRADED TO CARD-GLOW */}
-        <section className="mb-24">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="eyebrow mb-2">Production Toolkit</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
-              Tools I Build &amp; Edit In
-            </h2>
-            <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-              Institutional-grade production software, analytics diagnostics, and client review systems.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TOOLKIT.map((tool) => (
-              <div
-                key={tool.name}
-                className="card-glow spotlight rounded-2xl p-6 border border-white/60 shadow-sm hover:shadow-[0_20px_45px_-15px_rgba(73,54,230,0.3)] transition-all duration-300"
-              >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/15 to-primary/5 text-primary flex items-center justify-center mb-4 shadow-sm">
-                  <span className="material-symbols-outlined text-2xl">{tool.icon}</span>
-                </div>
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-primary block mb-1">
-                  {tool.category}
-                </span>
-                <h3 className="text-base font-bold text-on-surface mb-2">{tool.name}</h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">{tool.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* HOW I WORK / CORE PRINCIPLES - UPGRADED TO CARD-GLOW */}
-        <section className="mb-24">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="eyebrow mb-2">Guiding Standards</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
-              How I Approach Content
-            </h2>
-            <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-              Three rules that govern every video cut, thumbnail created, and channel managed.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRINCIPLES.map((p) => (
-              <div
-                key={p.title}
-                className="card-glow spotlight rounded-2xl p-7 flex flex-col justify-between border border-white/60 shadow-sm hover:shadow-[0_22px_50px_-18px_rgba(73,54,230,0.32)] transition-all duration-300"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary/20 to-purple-500/10 text-primary flex items-center justify-center mb-5 shadow-sm">
-                    <span className="material-symbols-outlined text-2xl">{p.icon}</span>
-                  </div>
-                  <h3 className="font-bold text-on-surface text-lg mb-2">{p.title}</h3>
-                  <p className="text-sm text-on-surface-variant leading-relaxed">{p.desc}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </section>
 
