@@ -25,7 +25,7 @@ export default function VideoTile({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="reveal group block w-full card-glow spotlight p-0 text-center focus-visible:outline-none"
+        className="group block w-full card-glow spotlight p-0 text-center focus-visible:outline-none"
         aria-label={`Play ${title}`}
       >
         <div className={`relative w-full overflow-hidden bg-surface-container ${vertical ? "aspect-[9/16]" : "aspect-video"}`}>

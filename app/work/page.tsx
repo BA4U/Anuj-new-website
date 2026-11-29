@@ -7,24 +7,30 @@ import { LONG_FORM, DEMO_LAUNCH_VIDEOS, SHORT_FORM, THUMBNAILS } from "@/lib/wor
 
 export const metadata: Metadata = {
   title: "Portfolio | Anuj Mishra",
-  description: "Real long-form edits, SaaS product demos, short-form reels, and thumbnails by Anuj Mishra.",
+  description: "Podcasts, long-form YouTube tutorials, SaaS product videos, short videos, and thumbnails by Anuj Mishra.",
   alternates: { canonical: "/work" },
   openGraph: {
     title: "Portfolio | Anuj Mishra",
-    description: "Real videos, thumbnails, and channel results by Anuj Mishra.",
+    description: "Real edits across podcasts, YouTube tutorials, SaaS demos, Shorts, and thumbnails.",
     url: "https://anuj4u.in/work",
     type: "website",
   },
 };
 
 export default function WorkPage() {
-  const longFormRow = [
-    LONG_FORM.find((v) => v.id === "mHOLzwe4sMQ"),
+  const podcastRow = [
     LONG_FORM.find((v) => v.id === "-SYqXdaZXl8"),
     LONG_FORM.find((v) => v.id === "S0_avIHBPMQ"),
+    LONG_FORM.find((v) => v.id === "bq7SuBjjDwQ"),
   ].filter(Boolean) as typeof LONG_FORM;
 
-  const demoRow = [
+  const tutorialRow = [
+    LONG_FORM.find((v) => v.id === "mHOLzwe4sMQ"),
+    LONG_FORM.find((v) => v.id === "pcfFzxnhwUE"),
+    LONG_FORM.find((v) => v.id === "y11b_rVHcyg"),
+  ].filter(Boolean) as typeof LONG_FORM;
+
+  const saasRow = [
     DEMO_LAUNCH_VIDEOS.find((v) => v.id === "1nT4g9VeJDk"),
     DEMO_LAUNCH_VIDEOS.find((v) => v.id === "gnGOXdqNk3Y"),
     DEMO_LAUNCH_VIDEOS.find((v) => v.id === "en4d7bBsduQ"),
@@ -37,26 +43,43 @@ export default function WorkPage() {
     <div className="relative overflow-hidden w-full min-h-screen">
       <div className="aurora aurora-a w-[520px] h-[520px] -top-40 -left-40 opacity-45 pointer-events-none" />
       <div className="aurora aurora-b w-[460px] h-[460px] top-20 right-[-140px] opacity-35 pointer-events-none" />
+
       <div className="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14 pb-14 md:pb-20 relative">
         <header className="text-center max-w-xl mx-auto mb-10">
           <h1 className="text-[34px] sm:text-[46px] md:text-[52px] display text-on-surface mb-2.5">
             Real Edits. <span className="gradient-text">Real Channels.</span>
           </h1>
           <p className="text-[15.5px] md:text-[17px] text-on-surface-variant">
-            Long-form videos, demos, Shorts, and thumbnails.
+            Podcasts, YouTube tutorials, SaaS product videos, Shorts, and thumbnails.
           </p>
         </header>
 
-        <div className="space-y-12 md:space-y-16">
-          {/* 1. Long-Form & Podcasts */}
+        <div className="space-y-12 md:space-y-14">
+          {/* 1. Podcasts */}
           <section>
-            <div className="flex items-end justify-between gap-4 mb-5">
-              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
-                Long-Form &amp; Podcasts
-              </h2>
-            </div>
+            <h2 className="text-[22px] md:text-[26px] font-bold tracking-tight text-on-surface mb-5">
+              Podcasts
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {longFormRow.map((v) => (
+              {podcastRow.map((v) => (
+                <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
+              ))}
+            </div>
+            <div className="mt-5 text-center">
+              <Link href="/work/long-form#podcast" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
+                View more podcasts
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+          </section>
+
+          {/* 2. Long-Form YouTube Tutorials & Videos */}
+          <section>
+            <h2 className="text-[22px] md:text-[26px] font-bold tracking-tight text-on-surface mb-5">
+              Long-Form YouTube Tutorials &amp; Videos
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {tutorialRow.map((v) => (
                 <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
               ))}
             </div>
@@ -68,33 +91,29 @@ export default function WorkPage() {
             </div>
           </section>
 
-          {/* 2. Demo & Product Launch */}
+          {/* 3. SaaS Product Videos */}
           <section>
-            <div className="flex items-end justify-between gap-4 mb-5">
-              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
-                Demo &amp; Product Launch
-              </h2>
-            </div>
+            <h2 className="text-[22px] md:text-[26px] font-bold tracking-tight text-on-surface mb-5">
+              SaaS Product Videos
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {demoRow.map((v) => (
+              {saasRow.map((v) => (
                 <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
               ))}
             </div>
             <div className="mt-5 text-center">
               <Link href="/work/demo-videos" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
-                View more demo videos
+                View more SaaS &amp; demo videos
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
             </div>
           </section>
 
-          {/* 3. Short-Form Reels & Shorts */}
+          {/* 4. Short Videos */}
           <section>
-            <div className="flex items-end justify-between gap-4 mb-5">
-              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
-                Short-Form Reels &amp; Shorts
-              </h2>
-            </div>
+            <h2 className="text-[22px] md:text-[26px] font-bold tracking-tight text-on-surface mb-5">
+              Short Videos
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {shortRow.map((v) => (
                 <VideoTile key={v.id} id={v.id} title={v.title} client={v.client} />
@@ -102,19 +121,17 @@ export default function WorkPage() {
             </div>
             <div className="mt-5 text-center">
               <Link href="/work/short-form" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
-                View more Shorts &amp; Reels
+                View more short videos
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
             </div>
           </section>
 
-          {/* 4. Thumbnails & Graphics */}
+          {/* 5. Thumbnails */}
           <section>
-            <div className="flex items-end justify-between gap-4 mb-5">
-              <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface">
-                Thumbnails &amp; Graphics
-              </h2>
-            </div>
+            <h2 className="text-[22px] md:text-[26px] font-bold tracking-tight text-on-surface mb-5">
+              Thumbnails
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {thumbRow.map((t) => (
                 <Link
