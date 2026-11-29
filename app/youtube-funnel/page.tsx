@@ -33,52 +33,46 @@ interface InspectedChannel {
 
 const ANALYSIS_STEPS = [
   { label: "Verifying YouTube channel handle…", icon: "play_circle" },
-  { label: "Fetching public channel metadata & uploads…", icon: "person_search" },
-  { label: "Scanning recent video titles and packaging…", icon: "psychology" },
-  { label: "Identifying topic gaps and retention drop-offs…", icon: "category" },
-  { label: "Drafting 30-day customized roadmap…", icon: "calendar_month" },
-  { label: "Finalizing your personal strategy ✨", icon: "check_circle" },
+  { label: "Fetching public uploads & metadata…", icon: "person_search" },
+  { label: "AI scanning video titles & packaging…", icon: "psychology" },
+  { label: "Scoring retention & topic signals…", icon: "category" },
+  { label: "Building 30-day growth roadmap…", icon: "calendar_month" },
+  { label: "Finalizing audit report", icon: "check_circle" },
 ];
 
 const HOW_IT_WORKS = [
   {
     step: "01",
-    icon: "play_circle",
-    title: "Share Your Channel URL",
-    desc: "Paste your YouTube channel link or @handle. I verify the channel and read your public uploads in real time.",
-    color: "from-primary/20 to-indigo-500/5",
-    iconColor: "text-primary",
+    icon: "link",
+    title: "Paste Your Channel Link",
+    desc: "Enter your YouTube URL or @handle. The tool verifies your channel and reads your public uploads in real time.",
   },
   {
     step: "02",
-    icon: "psychology",
-    title: "Real Channel Audit",
-    desc: "I inspect your recent video titles, packaging patterns, and audience signals to find where views and watch time are slipping.",
-    color: "from-blue-500/20 to-cyan-500/5",
-    iconColor: "text-blue-600",
+    icon: "auto_awesome",
+    title: "AI Audits Your Channel",
+    desc: "AI analyzes your recent titles, upload cadence, niche focus, and packaging patterns to score what is working and what is holding views back.",
   },
   {
     step: "03",
     icon: "mark_email_read",
-    title: "Delivered to Your Inbox",
-    desc: "Your complete 30-day roadmap arrives in your inbox: bespoke video ideas, hook scripts, and thumbnail packaging tailored to your channel.",
-    color: "from-emerald-500/20 to-teal-500/5",
-    iconColor: "text-emerald-600",
+    title: "Get Your 30-Day Plan",
+    desc: "Review your instant score breakdown on screen, then get the full 30-day roadmap with title ideas and hook fixes sent to your inbox.",
   },
 ];
 
 const FAQS = [
   {
-    q: "Does this actually inspect my real YouTube channel?",
-    a: "Yes. The moment you paste your channel link or @handle, I inspect your channel's public metadata, recent uploads, and packaging patterns in real time. If you want me to analyze your private retention graphs, simply reply to the audit email with a screenshot of your last 90 days from YouTube Studio.",
+    q: "How does the free channel audit work?",
+    a: "When you paste your channel URL or @handle, our automated analyzer fetches your public channel metadata and recent uploads, then AI scores 5 core growth factors and builds a 30-day action plan around your actual videos.",
   },
   {
-    q: "What do I get in the 30-day strategy?",
-    a: "You get a day-by-day action plan: bespoke video titles designed for high CTR, thumbnail visual directions, hook frameworks to protect your first 30 seconds, and specific retention metrics to monitor.",
+    q: "What is included in the 30-day roadmap?",
+    a: "You get a structured breakdown of your strongest and weakest areas, title and thumbnail packaging suggestions, hook improvements for your first 30 seconds, and topic ideas tailored to your niche.",
   },
   {
-    q: "Is this free plan really free?",
-    a: "Yes. The 30-day plan is completely free, and I will never ask for payment details for it. If you later want me to manage or edit your channel full-time, we can discuss a growth partnership.",
+    q: "Is it really free?",
+    a: "Yes, 100% free with no credit card required. If you want a personal 1-on-1 review of your private YouTube Studio analytics or ongoing editing and channel management afterward, you can book a call.",
   },
 ];
 
@@ -95,8 +89,6 @@ export default function YouTubeFunnelPage() {
   const [sentMode, setSentMode] = useState<"plan" | "review">("plan");
   const [honey, setHoney] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  // Real-time inspected channel data
   const [inspectedChannel, setInspectedChannel] = useState<InspectedChannel | null>(null);
 
   const handleAnalyze = async (e: React.FormEvent) => {
@@ -115,14 +107,12 @@ export default function YouTubeFunnelPage() {
     setAnalysisProgress(15);
 
     try {
-      // 1) Trigger real server-side channel verification
       const inspectPromise = fetch("/api/youtube-funnel/inspect", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ channelUrl: parsed.url }),
       });
 
-      // Animate intermediate steps while inspection is running
       setAnalysisStep(1);
       setAnalysisProgress(35);
       await new Promise((r) => setTimeout(r, 600));
@@ -137,7 +127,7 @@ export default function YouTubeFunnelPage() {
         setPageState("input");
         setUrlError(
           data?.error ||
-            "I could not verify this YouTube channel. Please check the handle or link and ensure the channel is public."
+            "Could not verify this YouTube channel. Please check the handle or link and make sure the channel is public."
         );
         return;
       }
@@ -182,7 +172,6 @@ export default function YouTubeFunnelPage() {
     }
   };
 
-  // Derive dynamic preview based on actual channel uploads & weakest factor
   const latestUploadTitle = inspectedChannel?.recentVideos?.[0]?.title;
   const secondUploadTitle = inspectedChannel?.recentVideos?.[1]?.title;
   const weakestFactor = inspectedChannel?.factors?.length
@@ -190,40 +179,36 @@ export default function YouTubeFunnelPage() {
     : null;
 
   return (
-    <div className="min-h-screen bg-surface overflow-x-hidden">
-      {/* Ambient background */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="ambient-glow top-[-80px] left-[10%] opacity-60" />
-        <div className="ambient-glow-2 bottom-[15%] right-[-5%] opacity-40" />
-      </div>
+    <div className="relative overflow-hidden min-h-screen w-full">
+      {/* Full-bleed Ambient Auroras (matching site Apple-glass theme) */}
+      <div className="aurora aurora-a w-[560px] h-[560px] -top-36 -left-36 opacity-45 pointer-events-none" />
+      <div className="aurora aurora-b w-[500px] h-[500px] top-1/4 -right-36 opacity-35 pointer-events-none" />
 
       {/* HERO */}
-      <section className="relative pt-10 pb-10 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto">
-        <div className="text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-xs tracking-wide uppercase mb-7">
-            <BrandIcon brand="youtube" size={20} />
-            Real YouTube Channel Analyzer
+      <section className="relative pt-10 md:pt-14 pb-8 px-5 sm:px-6 lg:px-10 max-w-[1140px] mx-auto">
+        <div className="text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-xs tracking-wide uppercase mb-6">
+            <BrandIcon brand="youtube" size={18} />
+            Free AI Channel Audit
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-on-surface leading-[1.2] mb-5 text-balance mx-auto max-w-4xl">
+          <h1 className="text-[34px] sm:text-[46px] md:text-[54px] display text-on-surface mb-4">
             A 30-day YouTube growth plan,{" "}
-            <span className="gradient-text">built around your actual channel.</span>
+            <span className="gradient-text">built around your channel.</span>
           </h1>
 
-          <p className="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-3xl mx-auto mb-8 text-balance">
-            Paste your YouTube channel link or @handle. I inspect your real uploads, audit your packaging,
-            and build a bespoke 30-day roadmap delivered to your inbox.
+          <p className="text-[16px] md:text-[18px] text-on-surface-variant leading-relaxed max-w-2xl mx-auto mb-7">
+            Paste your YouTube channel link or @handle. AI analyzes your public uploads, titles, and packaging to generate an instant channel score and 30-day roadmap.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-5 text-sm text-on-surface-variant">
+          <div className="flex flex-wrap justify-center gap-5 text-[13.5px] text-on-surface-variant">
             {[
-              { icon: "verified", text: "Real-time channel inspection" },
+              { icon: "auto_awesome", text: "AI-powered channel analysis" },
               { icon: "schedule", text: "Ready in ~60 seconds" },
-              { icon: "lock", text: "Zero generic filler" },
-              { icon: "person", text: "Analyzed by Anuj Mishra" },
+              { icon: "lock_open", text: "100% free · No password needed" },
             ].map((b) => (
               <div key={b.text} className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#7c4df0] text-base">{b.icon}</span>
+                <span className="material-symbols-outlined text-primary text-[18px]">{b.icon}</span>
                 {b.text}
               </div>
             ))}
@@ -231,27 +216,22 @@ export default function YouTubeFunnelPage() {
         </div>
       </section>
 
-      {/* URL INPUT */}
-      <section className="px-5 sm:px-6 lg:px-10 xl:px-14 pb-20 max-w-[1240px] mx-auto">
-        <div className="max-w-2xl mx-auto">
-          {pageState === "input" && (
-            <div className="glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-600 via-[#E00000] to-red-500/50 rounded-t-3xl" />
-              <div className="absolute top-0 right-0 w-52 h-52 rounded-full bg-red-500/5 blur-3xl pointer-events-none" />
-
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-11 h-11 rounded-xl bg-red-600 flex items-center justify-center shrink-0 shadow-md">
-                    <svg viewBox="0 0 24 24" className="w-5 h-5 text-white" fill="currentColor">
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C23.498 15.93 23.498 12 23.498 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                    </svg>
+      {/* URL INPUT / ANALYZING */}
+      {pageState !== "preview" && (
+        <section className="px-5 sm:px-6 lg:px-10 pb-14 max-w-[1140px] mx-auto relative z-10">
+          <div className="max-w-2xl mx-auto">
+            {pageState === "input" && (
+              <div className="card-glow spotlight rounded-[28px] p-7 sm:p-9 border border-white/80">
+                <div className="flex items-center gap-3.5 mb-6">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-purple-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                    <span className="material-symbols-outlined text-[22px]">youtube_activity</span>
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-on-surface leading-tight">
+                    <h2 className="text-[18px] font-bold text-on-surface leading-tight">
                       Enter Your YouTube Channel URL or @Handle
                     </h2>
-                    <p className="text-sm text-on-surface-variant">
-                      I&apos;ll inspect your uploads, audit your packaging, and build your custom plan
+                    <p className="text-[13.5px] text-on-surface-variant">
+                      AI scans your public uploads and gives you an honest breakdown
                     </p>
                   </div>
                 </div>
@@ -259,13 +239,9 @@ export default function YouTubeFunnelPage() {
                 <form onSubmit={handleAnalyze} className="space-y-4">
                   <div>
                     <div className="relative">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-red-600"
-                        fill="currentColor"
-                      >
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C23.498 15.93 23.498 12 23.498 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                      </svg>
+                      <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary text-[20px]">
+                        search
+                      </span>
                       <input
                         type="text"
                         inputMode="url"
@@ -279,12 +255,12 @@ export default function YouTubeFunnelPage() {
                           setChannelUrl(e.target.value);
                           setUrlError("");
                         }}
-                        className="w-full pl-12 pr-4 py-4 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-2 focus:ring-red-500/30 focus:border-red-500/50 transition-all text-sm font-medium"
+                        className="w-full pl-11 pr-4 py-4 rounded-2xl bg-white/80 border border-black/[0.08] text-on-surface placeholder:text-on-surface-variant/45 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all text-sm font-medium"
                       />
                     </div>
 
                     {urlError && (
-                      <p className="text-xs text-error flex items-center gap-1 mt-2">
+                      <p className="text-xs text-rose-600 flex items-center gap-1 mt-2 font-medium">
                         <span className="material-symbols-outlined text-sm">error</span>
                         {urlError}
                       </p>
@@ -293,7 +269,7 @@ export default function YouTubeFunnelPage() {
                     <button
                       type="button"
                       onClick={() => setUrlTipOpen((p) => !p)}
-                      className="flex items-center gap-1.5 text-xs text-red-600/70 font-medium mt-2.5 hover:text-red-600 transition-colors"
+                      className="flex items-center gap-1 text-xs text-primary/80 font-medium mt-2.5 hover:text-primary transition-colors"
                     >
                       <span className="material-symbols-outlined text-sm">info</span>
                       How to find your channel link
@@ -305,15 +281,15 @@ export default function YouTubeFunnelPage() {
                     </button>
 
                     {urlTipOpen && (
-                      <div className="mt-3 p-4 rounded-xl bg-red-500/5 border border-red-500/15 space-y-2">
+                      <div className="mt-3 p-4 rounded-2xl bg-primary/[0.04] border border-primary/15 space-y-1.5">
                         {[
                           "Open YouTube and go to your channel page.",
-                          "Copy the URL from your address bar: youtube.com/@yourchannel or youtube.com/channel/UC…",
-                          "You can also type just your handle: @yourchannel",
+                          "Copy the URL from your address bar (e.g. youtube.com/@yourchannel).",
+                          "Or simply type your handle: @yourchannel",
                         ].map((tip, i) => (
-                          <div key={i} className="flex gap-2.5">
-                            <span className="text-red-600 font-bold text-xs shrink-0 mt-0.5">{i + 1}.</span>
-                            <span className="text-xs text-on-surface-variant leading-relaxed">{tip}</span>
+                          <div key={i} className="flex gap-2 text-xs text-on-surface-variant">
+                            <span className="text-primary font-bold">{i + 1}.</span>
+                            <span>{tip}</span>
                           </div>
                         ))}
                       </div>
@@ -323,40 +299,35 @@ export default function YouTubeFunnelPage() {
                   <button
                     type="submit"
                     disabled={!channelUrl.trim()}
-                    className="w-full flex items-center justify-center gap-2 bg-red-600 text-white font-bold py-4 rounded-xl hover:bg-red-600/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-red-500/20 text-base"
+                    className="btn btn-glow w-full py-4 rounded-2xl font-bold text-[15px] inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <span className="material-symbols-outlined text-xl">auto_awesome</span>
-                    Audit Channel &amp; Build Custom Plan
-                    <span className="material-symbols-outlined text-xl">arrow_forward</span>
+                    <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
+                    Run Free AI Audit
+                    <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
                   </button>
 
-                  <p className="text-center text-xs text-on-surface-variant/50">
-                    Real public channel verification · No private passwords needed
+                  <p className="text-center text-xs text-on-surface-variant/70">
+                    Public channel data only · No login or password required
                   </p>
                 </form>
               </div>
-            </div>
-          )}
+            )}
 
-          {pageState === "analyzing" && (
-            <div className="glass-card rounded-3xl p-10 text-center relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-[#7c4df0]/5 pointer-events-none" />
-              <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary/30">
-                  <svg viewBox="0 0 24 24" className="w-8 h-8 text-white animate-pulse" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C23.498 15.93 23.498 12 23.498 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
+            {pageState === "analyzing" && (
+              <div className="card-glow spotlight rounded-[28px] p-8 sm:p-10 text-center border border-white/80">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-purple-500 text-white flex items-center justify-center mx-auto mb-5 shadow-lg">
+                  <span className="material-symbols-outlined text-[28px] animate-pulse">auto_awesome</span>
                 </div>
                 <h3 className="text-xl font-bold text-on-surface mb-1.5">
-                  Inspecting Channel in Real-Time
+                  Analyzing Channel in Real Time
                 </h3>
-                <p className="text-sm text-on-surface-variant mb-8">
+                <p className="text-sm text-on-surface-variant mb-6">
                   {ANALYSIS_STEPS[analysisStep]?.label}
                 </p>
 
-                <div className="w-full h-2 bg-surface-container-high rounded-full overflow-hidden mb-6">
+                <div className="w-full h-2 bg-primary/10 rounded-full overflow-hidden mb-6">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-[#7c4df0] transition-all duration-700"
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-purple-500 transition-all duration-700"
                     style={{ width: `${analysisProgress}%` }}
                   />
                 </div>
@@ -367,184 +338,176 @@ export default function YouTubeFunnelPage() {
                       key={i}
                       className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all ${
                         i < analysisStep
-                          ? "bg-emerald-100 text-emerald-700"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                           : i === analysisStep
                           ? "bg-primary/10 text-primary font-semibold"
-                          : "bg-surface-container text-on-surface-variant/40"
+                          : "bg-black/[0.04] text-on-surface-variant/50"
                       }`}
                     >
-                      {i < analysisStep ? (
-                        <span className="material-symbols-outlined text-sm">check</span>
-                      ) : i === analysisStep ? (
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" />
-                      ) : null}
-                      {step.label.replace("…", "").replace(" ✨", "")}
+                      {i < analysisStep && <span className="material-symbols-outlined text-sm">check</span>}
+                      {step.label.replace("…", "")}
                     </div>
                   ))}
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      </section>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* HOW IT WORKS */}
       {pageState !== "preview" && (
-        <section className="py-20 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
-              The Process
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-on-surface">
-              How The Audit Works
+        <section className="py-10 md:py-14 px-5 sm:px-6 lg:px-10 max-w-[1140px] mx-auto relative z-10">
+          <div className="text-center mb-10">
+            <p className="eyebrow mb-2">How It Works</p>
+            <h2 className="text-[28px] md:text-[38px] display text-on-surface">
+              Three steps to your <span className="gradient-text">channel roadmap.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-            <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-purple-300 via-blue-300 to-emerald-300 opacity-40" />
-            {HOW_IT_WORKS.map((step, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {HOW_IT_WORKS.map((step) => (
               <div
-                key={idx}
-                className="glass-card rounded-3xl p-8 flex flex-col items-center text-center transition-all duration-300 relative group"
+                key={step.step}
+                className="card-glow spotlight rounded-[24px] p-6 sm:p-7 text-center flex flex-col items-center relative"
               >
-                <div className="absolute -top-4 left-8 bg-surface text-on-surface-variant font-black text-xs tracking-widest px-2 py-1 rounded-full border border-outline-variant/40">
+                <span className="absolute top-4 right-4 text-[12px] font-bold tracking-[0.14em] text-primary/45">
                   {step.step}
+                </span>
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-purple-500 text-white flex items-center justify-center mb-4 shadow-md">
+                  <span className="material-symbols-outlined text-[24px]">{step.icon}</span>
                 </div>
-                <div
-                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}
-                >
-                  <span className={`material-symbols-outlined text-3xl ${step.iconColor}`}>
-                    {step.icon}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-on-surface mb-3">{step.title}</h3>
-                <p className="text-on-surface-variant text-sm leading-relaxed">{step.desc}</p>
+                <h3 className="text-[18px] font-bold text-on-surface mb-2">{step.title}</h3>
+                <p className="text-[14px] text-on-surface-variant leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* PREVIEW */}
+      {/* STRUCTURED AUDIT OUTPUT PREVIEW */}
       {pageState === "preview" && (
-        <section className="py-12 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs mb-4">
+        <section className="py-8 md:py-12 px-5 sm:px-6 lg:px-10 max-w-[1040px] mx-auto relative z-10 space-y-8">
+          {/* Header */}
+          <div className="text-center">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-xs mb-3">
               <span className="material-symbols-outlined text-base">verified</span>
-              Channel Verified &amp; Audited
+              AI Audit Complete
             </div>
-            <h2 className="text-2xl md:text-4xl font-bold text-on-surface mb-3">
-              {inspectedChannel ? `Audit & Strategy for ${inspectedChannel.name}` : "Here is your 30-day plan"}
+            <h2 className="text-[26px] md:text-[38px] display text-on-surface mb-2">
+              {inspectedChannel ? `Audit Report: ${inspectedChannel.name}` : "Your Channel Audit"}
             </h2>
-            <p className="text-on-surface-variant max-w-lg mx-auto text-sm">
-              Enter your email to receive all 30 days and the full packaging breakdown, completely free.
+            <p className="text-sm text-on-surface-variant max-w-xl mx-auto">
+              Generated from your public uploads. Enter your email below to receive the full 30-day action plan.
             </p>
           </div>
 
-          {/* REAL AUDITED CHANNEL CARD */}
+          {/* 1. Channel Summary + Overall Score */}
           {inspectedChannel && (
-            <div className="max-w-2xl mx-auto mb-8 glass-card rounded-2xl p-6 border border-primary/20 bg-surface-container/60 shadow-lg">
-              <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap">
-                {inspectedChannel.avatar ? (
-                  <Image
-                    src={inspectedChannel.avatar}
-                    alt={inspectedChannel.name}
-                    width={64}
-                    height={64}
-                    className="w-16 h-16 rounded-2xl object-cover border-2 border-primary/30 shrink-0"
-                    unoptimized
-                  />
-                ) : (
-                  <div className="w-16 h-16 rounded-2xl bg-red-600 text-white flex items-center justify-center font-bold text-xl shrink-0">
-                    YT
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <h3 className="font-bold text-on-surface text-lg leading-tight truncate">
-                        {inspectedChannel.name}
-                      </h3>
-                      <span className="material-symbols-outlined text-primary text-base">check_circle</span>
+            <div className="card-glow spotlight rounded-[28px] p-6 sm:p-8 border border-white/80 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-black/[0.06]">
+                <div className="flex items-center gap-4 min-w-0">
+                  {inspectedChannel.avatar ? (
+                    <Image
+                      src={inspectedChannel.avatar}
+                      alt={inspectedChannel.name}
+                      width={64}
+                      height={64}
+                      className="w-16 h-16 rounded-full object-cover ring-2 ring-white shadow-md shrink-0"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xl shrink-0">
+                      YT
                     </div>
-                    {typeof inspectedChannel.overallScore === "number" && (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold shrink-0">
-                        <span>Channel Score: {inspectedChannel.overallScore}/100</span>
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-xs text-on-surface-variant font-mono mt-0.5">
-                    {inspectedChannel.handle}
-                    {inspectedChannel.subscriberCount ? ` · ${inspectedChannel.subscriberCount}` : ""}
-                    {inspectedChannel.totalVideos ? ` · ${inspectedChannel.totalVideos}` : ""}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mt-2.5">
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-500/10 text-red-600 border border-red-500/20">
-                      {inspectedChannel.recentVideos.length} Uploads Scanned
-                    </span>
-                    {inspectedChannel.detectedTopics.map((topic) => (
-                      <span
-                        key={topic}
-                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant"
-                      >
-                        #{topic}
+                  )}
+                  <div className="min-w-0">
+                    <h3 className="text-[20px] font-bold text-on-surface truncate">{inspectedChannel.name}</h3>
+                    <p className="text-xs text-on-surface-variant font-mono mt-0.5">
+                      {inspectedChannel.handle}
+                      {inspectedChannel.subscriberCount ? ` · ${inspectedChannel.subscriberCount}` : ""}
+                      {inspectedChannel.totalVideos ? ` · ${inspectedChannel.totalVideos}` : ""}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
+                        {inspectedChannel.recentVideos.length} Uploads Analyzed
                       </span>
-                    ))}
+                      {inspectedChannel.detectedTopics.slice(0, 4).map((topic) => (
+                        <span
+                          key={topic}
+                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-black/[0.05] text-on-surface-variant"
+                        >
+                          #{topic}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
+
+                {typeof inspectedChannel.overallScore === "number" && (
+                  <div className="rounded-2xl bg-white/80 border border-primary/15 px-5 py-3.5 text-center shrink-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                      Overall Score
+                    </p>
+                    <p className="text-[32px] font-extrabold gradient-text leading-none mt-1">
+                      {inspectedChannel.overallScore}
+                      <span className="text-sm font-semibold text-on-surface-variant">/100</span>
+                    </p>
+                  </div>
+                )}
               </div>
 
+              {/* Top Recent Video */}
               {inspectedChannel.topVideo && (
-                <div className="mt-4 p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 flex items-center justify-between gap-3 flex-wrap">
+                <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/70 p-4 flex items-center justify-between gap-3 flex-wrap">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-                      Top Recent Outlier Video
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">
+                      Strongest Recent Video
                     </p>
-                    <p className="text-xs font-semibold text-on-surface truncate">
+                    <p className="text-sm font-semibold text-on-surface truncate mt-0.5">
                       &ldquo;{inspectedChannel.topVideo.title}&rdquo;
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full shrink-0">
+                  <span className="text-xs font-bold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-200 shrink-0">
                     {inspectedChannel.topVideo.views.toLocaleString()} views
                   </span>
                 </div>
               )}
 
+              {/* 2. 5-Factor Breakdown */}
               {inspectedChannel.factors && inspectedChannel.factors.length > 0 ? (
-                <div className="mt-5 pt-4 border-t border-outline-variant/30 space-y-3">
-                  <p className="font-semibold text-[11px] uppercase tracking-wider text-primary">
-                    5-Factor Channel Audit Breakdown:
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <p className="eyebrow mb-3">5-Factor Scorecard</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {inspectedChannel.factors.map((f) => {
                       const badgeColor =
                         f.status === "strong"
-                          ? "bg-emerald-500/10 text-emerald-700 border-emerald-500/20"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                           : f.status === "warning"
-                          ? "bg-amber-500/10 text-amber-700 border-amber-500/20"
-                          : "bg-red-500/10 text-red-700 border-red-500/20";
+                          ? "bg-amber-50 text-amber-700 border-amber-200"
+                          : "bg-rose-50 text-rose-700 border-rose-200";
                       const barColor =
                         f.status === "strong"
                           ? "bg-emerald-500"
                           : f.status === "warning"
                           ? "bg-amber-500"
-                          : "bg-red-500";
+                          : "bg-rose-500";
                       return (
                         <div
                           key={f.id}
-                          className="p-3.5 rounded-xl bg-surface-container/70 border border-outline-variant/30 space-y-1.5"
+                          className="rounded-2xl bg-white/75 border border-black/[0.06] p-4 space-y-2"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-on-surface">{f.label}</span>
-                            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}`}>
+                            <span className="text-[13.5px] font-bold text-on-surface">{f.label}</span>
+                            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}`}>
                               {f.score}/100
                             </span>
                           </div>
-                          <div className="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                          <div className="w-full h-1.5 bg-black/[0.06] rounded-full overflow-hidden">
                             <div className={`h-full rounded-full ${barColor}`} style={{ width: `${f.score}%` }} />
                           </div>
-                          <p className="text-[11px] font-mono text-on-surface-variant/80">{f.metric}</p>
-                          <p className="text-xs text-on-surface-variant leading-relaxed">{f.insight}</p>
+                          <p className="text-[11px] font-mono text-on-surface-variant">{f.metric}</p>
+                          <p className="text-[12.5px] text-on-surface-variant leading-relaxed">{f.insight}</p>
                         </div>
                       );
                     })}
@@ -552,15 +515,11 @@ export default function YouTubeFunnelPage() {
                 </div>
               ) : (
                 inspectedChannel.packagingNotes.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-outline-variant/30 text-xs text-on-surface-variant space-y-1">
-                    <p className="font-semibold text-[11px] uppercase tracking-wider text-primary">
-                      Packaging Diagnostics:
-                    </p>
+                  <div className="space-y-1.5">
+                    <p className="eyebrow mb-2">Packaging Notes</p>
                     {inspectedChannel.packagingNotes.map((note, idx) => (
-                      <p key={idx} className="flex items-start gap-1.5 leading-relaxed">
-                        <span className="material-symbols-outlined text-xs text-primary shrink-0 mt-0.5">
-                          arrow_right
-                        </span>
+                      <p key={idx} className="text-xs text-on-surface-variant flex items-start gap-1.5">
+                        <span className="material-symbols-outlined text-xs text-primary mt-0.5">arrow_right</span>
                         {note}
                       </p>
                     ))}
@@ -570,43 +529,82 @@ export default function YouTubeFunnelPage() {
             </div>
           )}
 
-          {/* EMAIL SUBMIT CARD */}
-          <div className="max-w-xl mx-auto mb-12">
-            {emailState === "sent" ? (
-              <div className="glass-card rounded-2xl p-6 text-center border border-emerald-200/60 bg-emerald-50/40">
-                <span className="material-symbols-outlined text-4xl text-emerald-500 mb-3 block">
-                  check_circle
-                </span>
-                <h3 className="font-bold text-on-surface mb-1">
-                  {sentMode === "plan" ? "Check your inbox! 🎉" : "Got it, I'm on it ✅"}
-                </h3>
-                <p className="text-sm text-on-surface-variant">
-                  {sentMode === "plan" ? (
-                    <>
-                      Your custom 30-day YouTube plan is on its way to <strong>{email}</strong>. If it doesn&apos;t show
-                      up in a few minutes, check your spam or promotions tab.
-                    </>
-                  ) : (
-                    <>
-                      I&apos;ve received your channel and will email your personal 30-day plan to{" "}
-                      <strong>{email}</strong> shortly.
-                    </>
-                  )}
-                </p>
-              </div>
-            ) : (
-              <div className="glass-card rounded-2xl p-6 border-2 border-primary/20 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/4 to-[#7c4df0]/4 pointer-events-none" />
-                <div className="relative z-10">
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className="material-symbols-outlined text-primary text-xl">
-                      mark_email_read
-                    </span>
-                    <p className="font-bold text-on-surface">
-                      Where should I send your custom 30-day plan?
+          {/* 3. Priority Fix + Email Capture */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left: Day 1 Priority + Teaser */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="glass-card rounded-[24px] p-6 border border-white/80 space-y-4">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">
+                    Day 1 · Top Priority Fix
+                  </span>
+                  <span className="text-xs text-on-surface-variant">AI Recommendation</span>
+                </div>
+
+                <div className="rounded-xl p-4 bg-primary/[0.04] border-l-[3px] border-primary">
+                  <p className="text-[11px] font-bold text-primary uppercase tracking-wider mb-1">
+                    {weakestFactor
+                      ? `${weakestFactor.label} (${weakestFactor.score}/100)`
+                      : latestUploadTitle
+                      ? `Latest upload: "${latestUploadTitle.slice(0, 48)}..."`
+                      : "Opening Hook & Retention"}
+                  </p>
+                  <p className="text-sm font-medium text-on-surface leading-relaxed">
+                    {weakestFactor
+                      ? weakestFactor.insight
+                      : "Cut the intro warmup and deliver the title's promise within the first 15–30 seconds to lift early retention."}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="rounded-xl bg-white/70 border border-black/[0.06] p-3.5">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-on-surface-variant mb-1">
+                      Day 7 · Packaging Test
+                    </p>
+                    <p className="text-xs font-semibold text-on-surface line-clamp-2">
+                      {secondUploadTitle
+                        ? `Title & thumbnail variations for "${secondUploadTitle.slice(0, 38)}..."`
+                        : "3 high-CTR title + thumbnail pairings for your next upload"}
                     </p>
                   </div>
-                  <form onSubmit={handleEmailSubmit} className="flex gap-3">
+                  <div className="rounded-xl bg-white/70 border border-black/[0.06] p-3.5">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-on-surface-variant mb-1">
+                      Days 14–30 · Full Roadmap
+                    </p>
+                    <p className="text-xs font-semibold text-on-surface line-clamp-2">
+                      Topic calendar, hook scripts, and Shorts bridge strategy
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Send Plan to Email */}
+            <div className="lg:col-span-5">
+              {emailState === "sent" ? (
+                <div className="card-glow spotlight rounded-[24px] p-6 text-center border border-emerald-200 bg-emerald-50/50">
+                  <span className="material-symbols-outlined text-4xl text-emerald-500 mb-2 block">
+                    check_circle
+                  </span>
+                  <h3 className="font-bold text-on-surface mb-1">
+                    {sentMode === "plan" ? "Check your inbox" : "Request received"}
+                  </h3>
+                  <p className="text-sm text-on-surface-variant">
+                    Your 30-day roadmap is on its way to <strong>{email}</strong>.
+                  </p>
+                </div>
+              ) : (
+                <div className="card-glow spotlight rounded-[24px] p-6 border border-primary/20">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="material-symbols-outlined text-primary text-xl">mark_email_read</span>
+                    <h3 className="font-bold text-on-surface text-base">
+                      Send the full 30-day plan
+                    </h3>
+                  </div>
+                  <p className="text-xs text-on-surface-variant mb-4 leading-relaxed">
+                    Get all 30 days—title ideas, hook outlines, and packaging fixes—emailed to you free.
+                  </p>
+                  <form onSubmit={handleEmailSubmit} className="space-y-3">
                     <input
                       type="text"
                       name="website"
@@ -624,178 +622,47 @@ export default function YouTubeFunnelPage() {
                       placeholder="your@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="flex-1 px-4 py-3 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-black/[0.08] text-on-surface placeholder:text-on-surface-variant/45 focus:outline-none focus:ring-2 focus:ring-primary/30 text-sm"
                     />
                     <button
                       type="submit"
                       disabled={emailState === "sending"}
-                      className="flex items-center gap-1.5 bg-primary text-white font-bold px-5 py-3 rounded-xl hover:bg-primary/90 disabled:opacity-60 transition-all shrink-0 text-sm"
+                      className="btn btn-glow w-full py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                     >
-                      {emailState === "sending" ? (
-                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      ) : (
-                        <>
-                          Send My Plan
-                          <span className="material-symbols-outlined text-base">send</span>
-                        </>
-                      )}
+                      {emailState === "sending" ? "Sending..." : "Email My 30-Day Plan"}
+                      <span className="material-symbols-outlined text-base">send</span>
                     </button>
                   </form>
                   {emailError && (
-                    <p role="alert" className="text-sm text-primary mt-3 flex items-start gap-1.5">
-                      <span className="material-symbols-outlined text-base shrink-0">error</span>
+                    <p role="alert" className="text-xs text-rose-600 mt-2.5 flex items-center gap-1">
+                      <span className="material-symbols-outlined text-sm">error</span>
                       {emailError}
                     </p>
                   )}
-                  <p className="text-xs text-on-surface-variant/50 mt-2 flex items-center gap-1">
-                    <span className="material-symbols-outlined text-sm">lock</span>
-                    No spam. I only send your strategy.
+                  <p className="text-[11px] text-on-surface-variant/70 mt-2.5 flex items-center gap-1">
+                    <span className="material-symbols-outlined text-xs">lock</span>
+                    No spam. Only your audit and roadmap.
                   </p>
                 </div>
-              </div>
-            )}
-          </div>
-
-          {/* DYNAMIC AUDIT PREVIEWS */}
-          <div className="max-w-3xl mx-auto space-y-5 mb-16">
-            {/* Day 1 sample card */}
-            <div className="glass-card rounded-3xl p-7 md:p-8 border border-[#7c4df0]/15 shadow-[0_24px_60px_-34px_rgba(73,54,230,0.5)]">
-              <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#7c4df0] to-primary text-white font-bold text-sm flex items-center justify-center shrink-0">
-                    1
-                  </div>
-                  <div>
-                    <p className="font-bold text-on-surface text-sm">Day 1 · High-Leverage Fix</p>
-                    <p className="text-xs text-on-surface-variant">Immediate Retention Unlock</p>
-                  </div>
-                </div>
-                <div className="flex gap-2">
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary-fixed text-[#7c4df0]">
-                    Hook Retention
-                  </span>
-                  <span className="text-xs font-semibold px-3 py-1 rounded-full border bg-purple-50 border-primary/20 text-primary">
-                    Pacing &amp; Opening
-                  </span>
-                </div>
-              </div>
-
-              <div className="rounded-xl p-4 mb-5" style={{ borderLeft: "3px solid #7c3aed", background: "rgba(124,58,237,0.04)" }}>
-                <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">
-                  {weakestFactor
-                    ? `Priority #1 Fix · ${weakestFactor.label} (${weakestFactor.score}/100)`
-                    : latestUploadTitle
-                    ? `Audit observation on latest upload: "${latestUploadTitle.slice(0, 50)}..."`
-                    : "What I'd optimize first on your channel"}
-                </p>
-                <p className="text-on-surface font-semibold text-sm leading-relaxed">
-                  {weakestFactor
-                    ? weakestFactor.insight
-                    : latestUploadTitle
-                    ? `Eliminate the 15-second preamble. Open with the exact core payoff of the title and introduce immediate curiosity tension before the 30-second drop-off.`
-                    : "The first 30 seconds of your videos must state the payoff immediately. Avoid slow greeting warmups that trigger early drop-off."}
-                </p>
-              </div>
-
-              <div className="flex items-start gap-3 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/50">
-                <span className="material-symbols-outlined text-emerald-500 text-xl shrink-0 mt-0.5">lightbulb</span>
-                <div>
-                  <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-widest mb-1">
-                    Why this moves the needle
-                  </p>
-                  <p className="text-sm text-emerald-800 leading-relaxed">
-                    YouTube’s recommendation system weights 30-second audience retention above almost all other early signals. Raising early retention from 45% to 65% frequently unlocks broader browse feed distribution.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Day 7 sample card */}
-            <div className="glass-card rounded-2xl px-5 py-4 flex items-center gap-4">
-              <div className="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center shrink-0">
-                7
-              </div>
-              <div className="min-w-0 flex-grow">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant mb-0.5">
-                  Day 7 · Thumbnail + Title Contrast
-                </p>
-                <p className="text-sm font-semibold text-on-surface leading-snug">
-                  {secondUploadTitle
-                    ? `A/B packaging test built around: "${secondUploadTitle.slice(0, 45)}..."`
-                    : "3 complementary title + thumbnail pairings to elevate CTR on your next upload"}
-                </p>
-              </div>
-              <span className="material-symbols-outlined text-on-surface-variant/40 text-xl shrink-0" aria-hidden="true">
-                lock
-              </span>
-            </div>
-
-            {/* Day 14 sample card */}
-            <div className="glass-card rounded-2xl px-5 py-4 flex items-center gap-4">
-              <div className="w-9 h-9 rounded-full bg-primary/10 text-primary font-bold text-sm flex items-center justify-center shrink-0">
-                14
-              </div>
-              <div className="min-w-0 flex-grow">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant mb-0.5">
-                  Day 14 · Content Pillar Expansion
-                </p>
-                <p className="text-sm font-semibold text-on-surface leading-snug">
-                  Uncovering untapped audience search intent in{" "}
-                  {inspectedChannel?.detectedTopics?.[0] ? `#${inspectedChannel.detectedTopics[0]}` : "your niche"}
-                </p>
-              </div>
-              <span className="material-symbols-outlined text-on-surface-variant/40 text-xl shrink-0" aria-hidden="true">
-                lock
-              </span>
-            </div>
-
-            {/* Locked days blur teaser */}
-            <div className="relative rounded-3xl overflow-hidden border border-[#7c4df0]/20">
-              <div
-                className="p-7 md:p-8 select-none pointer-events-none text-on-surface-variant text-sm leading-relaxed bg-white"
-                style={{ filter: "blur(6px)" }}
-                aria-hidden="true"
-              >
-                <p className="mb-3">
-                  Days 2–30: Complete hook scripts, thumbnail visual layouts, topic outlines, and retention targets
-                  tailored specifically to your channel catalog and audience.
-                </p>
-                <p>
-                  Includes weekly pacing audits, Shorts-to-longform bridge strategies, and community tab engagement plays.
-                </p>
-              </div>
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/70 backdrop-blur-[2px] p-6 text-center">
-                <span className="material-symbols-outlined text-3xl text-primary mb-2">lock</span>
-                <p className="font-bold text-on-surface text-base mb-1">
-                  28 More Days Tailored to Your Channel
-                </p>
-                <p className="text-xs text-on-surface-variant max-w-sm mb-4">
-                  Enter your email above to get the full 30-day strategy delivered free to your inbox.
-                </p>
-              </div>
+              )}
             </div>
           </div>
 
-          {/* CALL TO ACTION */}
-          <div className="max-w-2xl mx-auto glass-card rounded-3xl p-8 md:p-10 text-center relative overflow-hidden border border-primary/20">
-            <h3 className="text-xl md:text-2xl font-semibold tracking-tight mb-2">
-              Want me to personally review your YouTube analytics?
+          {/* 4. Optional Human Review CTA */}
+          <div className="card-glow spotlight rounded-[28px] p-7 sm:p-9 text-center max-w-2xl mx-auto border border-white/80">
+            <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-2">
+              Want a personal review from Anuj?
             </h3>
-            <p className="text-on-surface-variant text-sm leading-relaxed mb-6">
-              I partner 1-on-1 with creators and founders to run their entire video editing, packaging, and growth engine.
+            <p className="text-on-surface-variant text-sm leading-relaxed mb-6 max-w-lg mx-auto">
+              Book a free 20-minute call if you want me to look at your YouTube Studio retention graphs and discuss editing or channel management.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/contact"
-                className="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 rounded-full text-sm transition-all"
-              >
-                Book a 1-on-1 Strategy Call
+            <div className="flex flex-wrap gap-3 justify-center">
+              <Link href="/contact" className="btn btn-glow text-sm">
+                Book a Strategy Call
+                <span className="material-symbols-outlined text-base">arrow_forward</span>
               </Link>
-              <Link
-                href="/portfolio/youtube-management-portfolio"
-                className="glass-card hover:bg-surface-container text-on-surface font-medium px-6 py-3 rounded-full text-sm transition-all border border-outline-variant/40"
-              >
-                View YouTube Case Studies
+              <Link href="/case-studies" className="btn btn-secondary text-sm">
+                View Case Studies
               </Link>
             </div>
           </div>
@@ -803,25 +670,25 @@ export default function YouTubeFunnelPage() {
       )}
 
       {/* FAQS */}
-      <section className="py-20 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[800px] mx-auto">
+      <section className="py-12 md:py-16 px-5 sm:px-6 lg:px-10 max-w-[800px] mx-auto relative z-10">
         <h2 className="text-2xl md:text-3xl font-bold text-on-surface text-center mb-8">
           Frequently Asked Questions
         </h2>
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQS.map((faq, i) => (
-            <div key={i} className="glass-card rounded-2xl p-5 border border-outline-variant/30">
+            <div key={i} className="glass-card rounded-2xl p-5 border border-white/80">
               <button
                 type="button"
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="w-full flex items-center justify-between text-left font-semibold text-on-surface text-sm"
+                className="w-full flex items-center justify-between text-left font-semibold text-on-surface text-sm gap-4"
               >
                 {faq.q}
-                <span className={`material-symbols-outlined text-base transition-transform ${openFaq === i ? "rotate-180" : ""}`}>
+                <span className={`material-symbols-outlined text-base text-primary transition-transform shrink-0 ${openFaq === i ? "rotate-180" : ""}`}>
                   expand_more
                 </span>
               </button>
               {openFaq === i && (
-                <p className="mt-3 text-xs text-on-surface-variant leading-relaxed">
+                <p className="mt-3 text-sm text-on-surface-variant leading-relaxed">
                   {faq.a}
                 </p>
               )}
