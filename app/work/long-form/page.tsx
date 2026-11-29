@@ -12,7 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function LongFormPage() {
-  const navCategories = CONTENT_TYPES.map((c) => ({
+  const longFormGroups = CONTENT_TYPES.filter(
+    (c) => c.key === "tech" || c.key === "educational"
+  );
+  const navCategories = longFormGroups.map((c) => ({
     key: c.key,
     title: c.title,
     count: c.ids.length,
@@ -23,14 +26,14 @@ export default function LongFormPage() {
       pill="Long-form"
       title="Long-form"
       accent="videos."
-      desc="Podcasts, product demos, tutorials, and tech breakdowns."
+      desc="Tech breakdowns, tutorials, and educational YouTube videos."
       ctaTitle="Want your channel here?"
       ctaText="Send your channel link for a free audit."
     >
       <LongFormNicheNav categories={navCategories} />
 
       <div className="space-y-12 md:space-y-16">
-        {CONTENT_TYPES.map((group) => (
+        {longFormGroups.map((group) => (
           <section key={group.key} id={group.key} className="scroll-mt-32">
             <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface mb-5">
               {group.title}

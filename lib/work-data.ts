@@ -48,24 +48,6 @@ export const DEMO_LAUNCH_VIDEOS: Vid[] = [
     format: "horizontal",
   },
   {
-    id: "mHOLzwe4sMQ",
-    title: "ChatGPT Connectors: Interactive Live Walkthrough",
-    client: "Tim Cakir",
-    niche: "AI Tool Demo",
-    tag: "Feature Walkthrough",
-    duration: "6:14",
-    format: "horizontal",
-  },
-  {
-    id: "bejvX2uUTDo",
-    title: "Gemini 3, AI Studio & Developer Launch Tour",
-    client: "Tim Cakir",
-    niche: "Developer Platform Tour",
-    tag: "Product Tour",
-    duration: "8:05",
-    format: "horizontal",
-  },
-  {
     id: "gnGOXdqNk3Y",
     title: "How to Build an AI Governance Framework for Free (Step-by-Step)",
     client: "AI Operator",
@@ -95,7 +77,7 @@ export const CONTENT_TYPES: { key: string; title: string; blurb: string; ids: st
     key: "demo-launch",
     title: "Demo & Product Launch Videos",
     blurb: "SaaS walkthroughs, interactive feature demos, and product launch assets engineered to turn viewers into active users and paid subscribers.",
-    ids: ["1nT4g9VeJDk", "mHOLzwe4sMQ", "bejvX2uUTDo", "gnGOXdqNk3Y", "en4d7bBsduQ"],
+    ids: ["1nT4g9VeJDk", "gnGOXdqNk3Y", "en4d7bBsduQ"],
   },
   {
     key: "tech",

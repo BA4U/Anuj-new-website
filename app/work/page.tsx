@@ -47,7 +47,7 @@ export default function WorkPage() {
       <div className="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14 pb-14 md:pb-20 relative">
         <header className="text-center max-w-xl mx-auto mb-10">
           <h1 className="text-[34px] sm:text-[46px] md:text-[52px] display text-on-surface mb-2.5">
-            Real Edits. <span className="gradient-text">Real Channels.</span>
+            Some of my <span className="gradient-text">best work.</span>
           </h1>
           <p className="text-[15.5px] md:text-[17px] text-on-surface-variant">
             Podcasts, YouTube tutorials, SaaS product videos, Shorts, and thumbnails.
@@ -66,7 +66,7 @@ export default function WorkPage() {
               ))}
             </div>
             <div className="mt-5 text-center">
-              <Link href="/work/long-form#podcast" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
+              <Link href="/work/podcasts" className="btn btn-secondary text-[13.5px] inline-flex items-center gap-1.5">
                 View more podcasts
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </Link>
