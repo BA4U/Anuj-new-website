@@ -128,19 +128,19 @@ const TOOLKIT = [
 
 const PRINCIPLES = [
   {
-    title: "Retention Over Fluff",
-    icon: "timer",
-    desc: "Every second on screen must earn the next. I cut the dead air, tighten the pacing, and ensure your hook delivers on the title's promise within the first 30 seconds.",
+    title: "Good Listener & Brand-First",
+    icon: "hearing",
+    desc: "I listen closely to your goals, tone, and feedback so every script, edit, and LinkedIn post sounds genuinely like you.",
   },
   {
-    title: "Packaging Decides the Click",
-    icon: "visibility",
-    desc: "A brilliant video that nobody clicks is a wasted upload. I develop the title and thumbnail concepts before the edit begins, anchoring viewer curiosity and driving CTR.",
+    title: "On-Time, Every Time",
+    icon: "schedule",
+    desc: "Predictable turnarounds and consistent publishing schedules—no chasing updates or missed deadlines.",
   },
   {
-    title: "100% Solo Accountability",
-    icon: "person_check",
-    desc: "No account managers, no outsourced junior editors, and no broken communication. You work and communicate directly with me via WhatsApp or Slack every single week.",
+    title: "Story & Retention Driven",
+    icon: "auto_stories",
+    desc: "From hook scripting and storytelling to thumbnail packaging, every piece is built to earn attention and hold viewers.",
   },
 ];
 
@@ -201,13 +201,27 @@ export default function AboutPage() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-5 leading-[1.15]">
               Hi, I&apos;m <span className="gradient-text">Anuj Mishra.</span>
             </h1>
-            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-4 max-w-xl">
-              I help creators, founders, and brands build authority across YouTube, Instagram, LinkedIn, and Podcasts.
-              Over the past 5+ years, I&apos;ve produced 540+ videos and managed end-to-end content pipelines that drive consistent reach and inbound leads.
+            <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-5 max-w-xl">
+              I help creators, founders, and brands grow across YouTube, Instagram, LinkedIn, and Podcasts—handling everything from strategy to final publish.
             </p>
-            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-8 max-w-xl">
-              Instead of passing your channel off to junior freelancers, I personally handle your content strategy, editing, thumbnail packaging, and publishing across your social handles.
-            </p>
+            <ul className="space-y-2.5 text-sm sm:text-[15px] text-on-surface-variant mb-8 max-w-xl text-left">
+              <li className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
+                <span><strong className="text-on-surface">Scripts &amp; Storytelling:</strong> Hooks, outlines, and compelling narratives that keep viewers watching.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
+                <span><strong className="text-on-surface">Editing &amp; Packaging:</strong> High-retention YouTube videos, Shorts/Reels, Podcasts, and click-worthy thumbnails.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
+                <span><strong className="text-on-surface">LinkedIn &amp; Social Management:</strong> Founder posts, carousels, and full channel publishing handled on schedule.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
+                <span><strong className="text-on-surface">Easy to Work With:</strong> Good listener, receptive to feedback, and always delivers on time.</span>
+              </li>
+            </ul>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
               <Link
