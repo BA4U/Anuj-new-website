@@ -50,12 +50,21 @@ interface TimelineEvent {
 
 const TIMELINE: TimelineEvent[] = [
   {
-    period: "Nov 2024 – Present",
-    role: "Tim Cakir (AI Operator) & Full-Time Freelancing",
+    period: "Sept 2026 – Present",
+    role: "Independent Content & Growth Freelancer",
+    highlight: "Currently Freelancing",
+    description:
+      "Partnering directly with select creators, founders, and brands on video editing, scripting, thumbnails, LinkedIn content, and end-to-end channel growth.",
+    tags: ["YouTube & Shorts", "LinkedIn Content", "Script & Story", "Freelancing"],
+    icon: "rocket_launch",
+  },
+  {
+    period: "Nov 2024 – Sept 2026",
+    role: "Tim Cakir (AI Operator)",
     highlight: "2 Years YouTube + 9 Months Full Social Media",
     description:
-      "After leaving my full-time role to freelance, Tim Cakir reached out in November 2024. I worked closely with him for 2 years managing his YouTube channel, and also ran his LinkedIn and full social media presence for 9 months. Today, I partner with select creators and brands as an independent content and growth specialist.",
-    tags: ["YouTube Management", "LinkedIn Content", "Social Media", "Freelancing"],
+      "After leaving my full-time job to freelance, Tim Cakir reached out in November 2024. I managed his YouTube channel for nearly 2 years and ran his LinkedIn and full social media presence for 9 months until September 2026.",
+    tags: ["YouTube Management", "LinkedIn Content", "Social Media", "AI Operator"],
     icon: "trending_up",
   },
   {
@@ -306,8 +315,8 @@ export default function AboutPage() {
           </div>
 
           <div className="relative max-w-3xl mx-auto">
-            {/* Vertical glowing connector line */}
-            <div className="absolute left-4 md:left-8 top-4 bottom-4 w-1 bg-gradient-to-b from-primary via-purple-400 to-primary/20 rounded-full shadow-[0_0_12px_rgba(73,54,230,0.5)] pointer-events-none" />
+            {/* Vertical glowing connector line — centered directly behind the 36px/44px icon nodes */}
+            <div className="absolute left-[18px] md:left-[22px] -translate-x-1/2 top-5 bottom-5 w-[3px] bg-gradient-to-b from-primary via-purple-400 to-primary/20 rounded-full shadow-[0_0_12px_rgba(73,54,230,0.45)] pointer-events-none" />
 
             <div className="space-y-10">
               {TIMELINE.map((item) => (
