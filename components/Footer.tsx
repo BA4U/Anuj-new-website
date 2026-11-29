@@ -30,14 +30,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 mb-12">
           {/* Brand */}
           <div className="md:col-span-5 text-center md:text-left flex flex-col items-center md:items-start">
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-7 h-7 rounded-[8px] bg-white text-[#0b0b0f] text-[13px] font-semibold flex items-center justify-center">
-                A
+            <Link href="/" className="inline-block mb-4">
+              <span className="font-serif-accent italic text-[26px] leading-none text-white tracking-[-0.01em]">
+                Anuj Mishra<span className="gradient-text">.</span>
               </span>
-              <span className="font-semibold text-[15px] tracking-[-0.01em]">
-                Anuj Mishra
-              </span>
-            </div>
+            </Link>
             <p className="text-[15px] leading-relaxed text-white/55 max-w-sm mb-6">
               I help creators and brands grow reach and revenue with video, thumbnails and social content.
             </p>

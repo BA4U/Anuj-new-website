@@ -37,20 +37,14 @@ export default function Navbar() {
       }`}
     >
       <div className="flex justify-between items-center px-5 sm:px-6 lg:px-10 xl:px-14 h-[68px] w-full max-w-[1240px] mx-auto">
-        {/* Taffy-style Clover + Wordmark */}
+        {/* Clean Name Wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 group shrink-0"
+          className="flex items-center group shrink-0"
           aria-label="Anuj Mishra, home"
         >
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:rotate-12">
-            <circle cx="9.5" cy="9.5" r="5.5" fill="#F28C38" />
-            <circle cx="18.5" cy="9.5" r="5.5" fill="#F28C38" />
-            <circle cx="9.5" cy="18.5" r="5.5" fill="#F28C38" />
-            <circle cx="18.5" cy="18.5" r="5.5" fill="#F28C38" />
-          </svg>
-          <span className="font-serif-accent italic text-[26px] leading-none text-[#111111] tracking-[-0.01em]">
-            Anuj Mishra
+          <span className="font-serif-accent italic text-[28px] leading-none text-[#111111] tracking-[-0.01em] transition-opacity group-hover:opacity-80">
+            Anuj Mishra<span className="gradient-text">.</span>
           </span>
         </Link>
 
