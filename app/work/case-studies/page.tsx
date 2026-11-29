@@ -8,7 +8,7 @@ import { CASE_STUDIES } from "@/lib/work-data";
 
 export const metadata: Metadata = {
   title: "Case Study: Tim Cakir YouTube Channel",
-  description: "How video editing, packaging and channel growth helped Tim Cakir's AI channel reach 12.3K subscribers and win a $50,000 client from YouTube.",
+  description: "How video editing, packaging and channel growth helped Tim Cakir's AI channel reach 12.3K subscribers and 223K annual views.",
   alternates: { canonical: "/work/case-studies" },
   openGraph: { title: "Case Study: Tim Cakir | Anuj Mishra", url: "https://anuj4u.in/work/case-studies", type: "website" },
 };
@@ -19,8 +19,8 @@ export default function CaseStudiesPage() {
     <WorkShell
       pill="Case study"
       title="From views to"
-      accent="real revenue."
-      desc="One channel, twelve months: better edits and thumbnails, a growing audience and a client worth $50,000 who came straight from YouTube."
+      accent="real growth."
+      desc="One channel, twelve months: better edits and thumbnails, a growing audience, and consistent inbound momentum from YouTube."
       ctaTitle="Your channel could be next."
       ctaText="Start with an audit of your last 10 videos."
     >

@@ -21,8 +21,8 @@ export default function Navbar() {
     { name: "Services", href: "/services" },
     { name: "Portfolio", href: "/work" },
     { name: "Case Studies", href: "/case-studies" },
-    { name: "Blog", href: "/blog" },
     { name: "About", href: "/about" },
+    { name: "Free Channel Audit", href: "/youtube-funnel" },
   ];
 
   const isActive = (href: string) =>

@@ -171,9 +171,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "Tim Cakir",
     role: "AI and tech YouTube channel",
     did: ["Long-form editing", "Shorts", "Thumbnails and titles", "Channel growth and paid reach"],
-    quote: "I edited and packaged his videos for twelve months. One YouTube client was worth $50,000 to him directly.",
+    quote: "I edited and packaged his videos for twelve months, growing his channel into a consistent inbound engine.",
     metrics: [
-      { value: "$50K", label: "client won directly from YouTube" },
+      { value: "140K", label: "organic impressions (36% from search)" },
       { value: "12.3K", label: "subscribers when I handed over the channel" },
       { value: "223K", label: "views in 365 days" },
       { value: "13–15%", label: "thumbnail click-through rate on key videos" },

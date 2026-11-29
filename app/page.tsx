@@ -384,6 +384,7 @@ export default function Home() {
   const itemRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   const [timPlaying, setTimPlaying] = useState(false);
+  const timVideoRef = useRef<HTMLDivElement | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [proofIdx, setProofIdx] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -451,6 +452,20 @@ export default function Home() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [zoom]);
+
+  // Auto-play Tim Cakir video when >=50% in view, stop when scrolled more than halfway out
+  useEffect(() => {
+    const el = timVideoRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        setTimPlaying(entry.intersectionRatio >= 0.5);
+      },
+      { threshold: [0, 0.5, 0.75] }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = zoom ? "hidden" : "";
@@ -590,10 +605,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2 · TIM CAKIR TESTIMONIAL VIDEO (Thin Apple-glass border) */}
+      {/* 2 · TIM CAKIR TESTIMONIAL VIDEO (Auto-plays when scrolled into view, stops when >50% scrolled past) */}
       <section className="pb-8 md:pb-12">
         <div className="max-w-[920px] mx-auto px-5 sm:px-6 lg:px-10">
-          <div className="glass-card rounded-[22px] p-1.5 shadow-[0_24px_60px_-24px_rgba(73,54,230,0.22)]">
+          <div ref={timVideoRef} className="glass-card rounded-[22px] p-1.5 shadow-[0_24px_60px_-24px_rgba(73,54,230,0.22)]">
             <div className="relative aspect-video rounded-[16px] overflow-hidden bg-neutral-950 flex items-center justify-center">
               {timPlaying ? (
                 <iframe
@@ -607,20 +622,14 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setTimPlaying(true)}
-                  className="group relative w-full h-full flex items-center justify-center cursor-pointer focus:outline-none"
+                  className="group relative w-full h-full block cursor-pointer focus:outline-none"
                   aria-label="Play Tim Cakir client testimonial"
                 >
                   <YtThumb
                     id="TbP5kY8BXUI"
                     alt="Tim Cakir Client Testimonial"
-                    className="opacity-90 group-hover:scale-105 transition-transform duration-700"
+                    className="opacity-95 group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                  <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/25 backdrop-blur-xl border border-white/50 flex items-center justify-center text-white shadow-2xl group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all">
-                    <span className="material-symbols-outlined text-[36px] sm:text-[42px] translate-x-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>
-                      play_arrow
-                    </span>
-                  </div>
                 </button>
               )}
             </div>
@@ -685,7 +694,6 @@ export default function Home() {
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-10 md:mb-14">
               <p className="eyebrow mb-2">Real results</p>
-              <div className="pinned-callout mb-6">$50,000 worth of clients from just YouTube in three months.</div>
               <h2 className="text-[34px] md:text-[54px] display text-on-surface">
                 Real Results That <span className="gradient-text-animated">Convert.</span>
               </h2>

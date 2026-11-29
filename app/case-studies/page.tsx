@@ -78,40 +78,35 @@ export default function CaseStudiesAndTestimonialsPage() {
       </section>
 
       {/* 1. Tim Cakir Video Testimonial */}
-      <section className="max-w-5xl mx-auto mb-16 relative z-10">
+      <section className="max-w-5xl mx-auto mb-14 relative z-10">
         <VideoTestimonial
           videoId="TbP5kY8BXUI"
           clientName="Tim Cakir"
           clientRole="Founder of AI Operator"
           avatarUrl="/avatars/tim-cakir.jpg"
           headline="Tim Cakir: Client Testimonial"
-          quote="Consistent editing and packaging turned my YouTube channel into $50,000 in client deals."
+          quote="Consistent editing, packaging, and strategy turned my YouTube channel into a reliable inbound growth engine."
         />
 
-        {/* Tim Cakir channel info */}
-        <div className="flex items-center justify-center gap-4 mt-6">
-          <Image
-            src="/avatars/tim-cakir.jpg"
-            alt="Tim Cakir YouTube Channel"
-            width={48}
-            height={48}
-            className="w-12 h-12 rounded-full object-cover ring-2 ring-white shadow-sm"
-          />
-          <div>
-            <p className="text-[15px] font-bold text-on-surface">Tim Cakir</p>
-            <p className="text-[13px] text-on-surface-variant">12.3K subscribers</p>
-          </div>
+        {/* Tim Cakir pill-shaped channel badge */}
+        <div className="flex justify-center mt-6">
           <a
             href="https://www.youtube.com/@timcakir"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors shadow-sm"
+            className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-card border border-white/80 shadow-sm hover:shadow-md transition-all"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814Z" />
-              <path d="m9.545 15.568 6.273-3.568-6.273-3.568v7.136Z" fill="#fff" />
-            </svg>
-            Visit Channel
+            <Image
+              src="/avatars/tim-cakir.jpg"
+              alt="Tim Cakir YouTube Channel"
+              width={36}
+              height={36}
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-white shrink-0"
+            />
+            <div className="text-left pr-1">
+              <p className="text-[13.5px] font-bold text-on-surface leading-tight">Tim Cakir</p>
+              <p className="text-[11.5px] text-on-surface-variant leading-tight">12.3K subscribers</p>
+            </div>
           </a>
         </div>
       </section>
@@ -169,14 +164,37 @@ export default function CaseStudiesAndTestimonialsPage() {
       </section>
 
       {/* 3. Cosmo Taylor Video Testimonial — after the case study proof */}
-      <section className="max-w-5xl mx-auto mb-20 relative z-10">
+      <section className="max-w-5xl mx-auto mb-16 relative z-10">
         <VideoTestimonial
           videoId="IYphbtdwb5M"
           clientName="Cosmo Taylor"
           clientRole="Business Owner & Author"
+          avatarUrl="/avatars/cosmo-taylor.jpg"
           headline="Cosmo Taylor: Podcast Production"
           quote="Anuj manages the entire podcast pipeline, from full-episode editing and Spotify publishing to Instagram, Facebook & LinkedIn clips, carousels, and my book release video funnel."
         />
+
+        {/* Cosmo Taylor pill-shaped channel badge */}
+        <div className="flex justify-center mt-6">
+          <a
+            href="https://www.youtube.com/@Alignmentshop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-card border border-white/80 shadow-sm hover:shadow-md transition-all"
+          >
+            <Image
+              src="/avatars/cosmo-taylor.jpg"
+              alt="Cosmo Taylor YouTube Channel"
+              width={36}
+              height={36}
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-white shrink-0"
+            />
+            <div className="text-left pr-1">
+              <p className="text-[13.5px] font-bold text-on-surface leading-tight">Cosmo Taylor</p>
+              <p className="text-[11.5px] text-on-surface-variant leading-tight">@Alignmentshop</p>
+            </div>
+          </a>
+        </div>
       </section>
 
       {/* 4. All Written Client Feedbacks — no outcome badges */}

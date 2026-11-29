@@ -70,7 +70,7 @@ const SERVICES: Service[] = [
     badge: "B2B Executive Inbound",
     oneLiner: "Repurposing your video insights and founder expertise into high-impact thought leadership that attracts B2B pipeline.",
     visualImg: "/brand/b2b-linkedin-funnel.jpg",
-    visualBadge: "+$50K Inbound Pipeline",
+    visualBadge: "B2B Inbound System",
     visualMetric: "12–16 Executive Posts & PDFs / mo",
     deliverables: [
       { icon: "badge", text: "Complete profile & headline optimization" },
@@ -291,7 +291,7 @@ export default function ServicesPage() {
                 <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-black/[0.06]">
                   <Link
                     href={`/contact?service=${service.id}`}
-                    className="btn btn-primary text-xs sm:text-sm px-6 py-2.5 rounded-full font-bold shadow-md hover:scale-105 transition-transform"
+                    className="btn btn-glow text-xs sm:text-sm px-6 py-2.5 rounded-full font-bold inline-flex items-center gap-1.5"
                   >
                     Get Started
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -311,41 +311,37 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      {/* Retainer Pricing Tier Bridge Banner */}
-      <section id="pricing" className="mb-24 rounded-[32px] bg-neutral-950 text-white p-8 md:p-12 relative overflow-hidden shadow-2xl scroll-mt-24">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
-        
+      {/* Retainer Pricing Tier Bridge Banner (Light Apple-Glass Theme) */}
+      <section id="pricing" className="mb-20 card-glow spotlight rounded-[32px] p-8 md:p-12 relative overflow-hidden scroll-mt-24 border border-white/80">
         <div className="relative z-10 max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-purple-300 bg-white/10 px-3.5 py-1 rounded-full mb-3 inline-block border border-white/10">
-              Predictable Retainers
-            </span>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
-              Transparent investment. High-expert partner access.
+            <p className="eyebrow mb-2">Predictable Retainers</p>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-on-surface tracking-tight mb-3">
+              Transparent investment. Direct partner access.
             </h3>
-            <p className="text-sm sm:text-base text-neutral-300 max-w-xl mx-auto leading-relaxed">
-              Every retainer gives you direct access to me with zero junior agency handoffs. Month-to-month with no long lock-ins.
+            <p className="text-sm sm:text-base text-on-surface-variant max-w-xl mx-auto leading-relaxed">
+              Every retainer gives you direct access to me with zero junior handoffs. Month-to-month with no long lock-ins.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-5 text-center">
-              <p className="text-xs uppercase tracking-wider text-purple-300 font-bold mb-1">Growth Engine</p>
-              <p className="text-3xl font-extrabold text-white mb-2">$3,200 <span className="text-xs font-normal text-neutral-400">/ mo</span></p>
-              <p className="text-xs text-neutral-300">4–6 long-form videos, 12–16 shorts, custom thumbnails, and channel SEO.</p>
+            <div className="rounded-2xl bg-white/75 border border-black/[0.06] p-5 text-center shadow-sm">
+              <p className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Growth Engine</p>
+              <p className="text-3xl font-extrabold text-on-surface mb-2">$3,200 <span className="text-xs font-normal text-on-surface-variant">/ mo</span></p>
+              <p className="text-xs text-on-surface-variant">4–6 long-form videos, 12–16 shorts, custom thumbnails, and channel SEO.</p>
             </div>
-            <div className="rounded-2xl bg-gradient-to-b from-primary/30 to-purple-600/30 border border-primary/50 p-5 text-center shadow-lg relative">
+            <div className="rounded-2xl bg-white border-2 border-primary/40 p-5 text-center shadow-lg relative">
               <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-primary text-[10px] font-bold uppercase tracking-wider text-white px-2.5 py-0.5 rounded-full">
                 Most Popular
               </span>
-              <p className="text-xs uppercase tracking-wider text-purple-200 font-bold mb-1">Authority &amp; Scale</p>
-              <p className="text-3xl font-extrabold text-white mb-2">$5,500 <span className="text-xs font-normal text-neutral-400">/ mo</span></p>
-              <p className="text-xs text-neutral-200">Up to 10 videos, 24 shorts, dedicated SaaS demo/launch video, &amp; LinkedIn thought leadership.</p>
+              <p className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Authority &amp; Scale</p>
+              <p className="text-3xl font-extrabold gradient-text mb-2">$5,500 <span className="text-xs font-normal text-on-surface-variant">/ mo</span></p>
+              <p className="text-xs text-on-surface-variant">Up to 10 videos, 24 shorts, dedicated SaaS demo/launch video, &amp; LinkedIn authority.</p>
             </div>
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-5 text-center">
-              <p className="text-xs uppercase tracking-wider text-purple-300 font-bold mb-1">Executive Advisory</p>
-              <p className="text-3xl font-extrabold text-white mb-2">$8,000 <span className="text-xs font-normal text-neutral-400">/ mo</span></p>
-              <p className="text-xs text-neutral-300">Full media powerhouse: 14 videos, 30+ shorts, 3D motion launch kit, and targeted paid ads.</p>
+            <div className="rounded-2xl bg-white/75 border border-black/[0.06] p-5 text-center shadow-sm">
+              <p className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Executive Advisory</p>
+              <p className="text-3xl font-extrabold text-on-surface mb-2">$8,000 <span className="text-xs font-normal text-on-surface-variant">/ mo</span></p>
+              <p className="text-xs text-on-surface-variant">Full media powerhouse: 14 videos, 30+ shorts, motion launch kit, and targeted paid ads.</p>
             </div>
           </div>
 

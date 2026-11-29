@@ -28,7 +28,7 @@ export default function VideoTestimonial({
   companyName = "",
   avatarUrl = "",
   headline = "Client Testimonial",
-  quote = "Consistent editing and packaging turned my YouTube channel into $50K in client deals.",
+  quote = "Consistent editing, packaging, and strategy scaled my YouTube channel and inbound leads.",
 }: VideoTestimonialProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const activeVideoId = videoId || "TbP5kY8BXUI";
@@ -40,8 +40,12 @@ export default function VideoTestimonial({
       <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
-        {/* Video Preview / Inline Player column (7 cols) */}
-        <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[380px] bg-black overflow-hidden flex items-center justify-center">
+        {/* Video Preview / Hover-to-Play Inline Player column (7 cols) */}
+        <div
+          className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[380px] bg-black overflow-hidden flex items-center justify-center"
+          onMouseEnter={() => setIsPlaying(true)}
+          onMouseLeave={() => setIsPlaying(false)}
+        >
           {isPlaying ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?autoplay=1&rel=0`}
@@ -54,7 +58,7 @@ export default function VideoTestimonial({
             <button
               type="button"
               onClick={() => setIsPlaying(true)}
-              className="relative w-full h-full flex items-center justify-center cursor-pointer group/btn focus:outline-none"
+              className="relative w-full h-full block cursor-pointer group/btn focus:outline-none"
               aria-label={`Play client testimonial: ${clientName}`}
             >
               {thumbnailUrl ? (
@@ -63,28 +67,15 @@ export default function VideoTestimonial({
                   alt={headline}
                   fill
                   sizes="(max-width: 1024px) 100vw, 680px"
-                  className="object-cover object-center opacity-85 group-hover:opacity-95 group-hover:scale-105 transition-all duration-700"
+                  className="object-cover object-center opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                 />
               ) : (
                 <YtThumb
                   id={activeVideoId}
                   alt={headline}
-                  className="opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                  className="opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                 />
               )}
-
-              {/* Subtle gradient for play button contrast */}
-              <div className="absolute inset-0 bg-black/20 group-hover/btn:bg-black/10 transition-colors" />
-
-              {/* Minimal Glass Play Button */}
-              <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/55 backdrop-blur-md border border-white/35 flex items-center justify-center shadow-[0_12px_40px_rgba(0,0,0,0.5)] group-hover/btn:scale-110 group-hover/btn:bg-white group-hover/btn:text-black text-white transition-all duration-300">
-                <span
-                  className="material-symbols-outlined text-[34px] sm:text-[40px] translate-x-0.5"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  play_arrow
-                </span>
-              </div>
             </button>
           )}
         </div>

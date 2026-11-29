@@ -34,9 +34,9 @@ export const metadata: Metadata = {
 
 const STATS = [
   { value: "540+", label: "Videos produced & edited" },
-  { value: "10M+", label: "Views generated across clients" },
-  { value: "5+", label: "Years in video & growth" },
-  { value: "100%", label: "Direct solo accountability" },
+  { value: "100M+", label: "Views generated across clients" },
+  { value: "45+", label: "Clients worked with" },
+  { value: "5+", label: "Years in content & growth" },
 ];
 
 interface TimelineEvent {
@@ -51,11 +51,11 @@ interface TimelineEvent {
 const TIMELINE: TimelineEvent[] = [
   {
     period: "2024 – Present",
-    role: "Solo YouTube Growth Partner & Content Operator",
-    highlight: "+$50K Client Pipeline & End-to-End Retention Systems",
+    role: "Video Producer & Content Growth Partner",
+    highlight: "Multi-Platform Channel Management & Retention Systems",
     description:
-      "Partnering directly with selected creators, educators, and B2B founders to run their entire video growth engine. Managing script hook frameworks, retention-first editing, high-CTR thumbnail packaging, SaaS demo walkthroughs, and LinkedIn thought-leadership. Generated over $50,000 in client pipeline for Launch Excel (Victor Chan) and scaled high-retention technical education channels.",
-    tags: ["Channel Management", "Retention Pacing", "SaaS Demos", "Thumbnail A/B Testing"],
+      "Partnering directly with creators, founders, and brands to manage their presence across YouTube, Instagram, LinkedIn, and Podcasts. Handling script hook frameworks, retention-first editing, high-CTR thumbnail packaging, SaaS demo walkthroughs, and consistent publishing schedules.",
+    tags: ["YouTube & Shorts", "Instagram Reels", "LinkedIn Authority", "Podcast Production"],
     icon: "trending_up",
   },
   {
@@ -196,19 +196,17 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center mb-16 md:mb-20">
           <div className="md:col-span-7 text-center md:text-left flex flex-col items-center md:items-start order-2 md:order-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4 border border-primary/20 shadow-sm">
-              Solo Growth Partner
+              Video Producer &amp; Content Strategist
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-5 leading-[1.15]">
               Hi, I&apos;m <span className="gradient-text">Anuj Mishra.</span>
             </h1>
             <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed mb-4 max-w-xl">
-              I am an independent YouTube growth strategist, video editor, and content operator. Over the past 5+ years,
-              I&apos;ve helped creators, educators, and B2B founders turn raw video footage into
-              high-retention content systems that generate predictable views and inbound revenue.
+              I help creators, founders, and brands build authority across YouTube, Instagram, LinkedIn, and Podcasts.
+              Over the past 5+ years, I&apos;ve produced 540+ videos and managed end-to-end content pipelines that drive consistent reach and inbound leads.
             </p>
             <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-8 max-w-xl">
-              I don&apos;t run a bloated agency with junior handoffs. When you partner with me, I personally
-              handle your channel audit, hook scripting, video pacing, thumbnail packaging, and multi-platform distribution.
+              Instead of passing your channel off to junior freelancers, I personally handle your content strategy, editing, thumbnail packaging, and publishing across your social handles.
             </p>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -277,23 +275,27 @@ export default function AboutPage() {
                   Verified Client Impact
                 </span>
                 <blockquote className="text-lg md:text-xl font-medium text-on-surface leading-snug mb-4">
-                  &ldquo;I edited and packaged videos for twelve months. One single YouTube client was worth <span className="font-bold text-primary">$50,000</span> to him directly.&rdquo;
+                  &ldquo;Twelve months of consistent editing, thumbnail packaging, and channel optimization scaled Tim&apos;s channel to 12.3K subscribers and 223K annual views.&rdquo;
                 </blockquote>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-purple-500 text-white flex items-center justify-center font-bold text-sm shadow-md">
-                    TC
-                  </div>
+                  <Image
+                    src="/avatars/tim-cakir.jpg"
+                    alt="Tim Cakir"
+                    width={40}
+                    height={40}
+                    className="w-10 h-10 rounded-full object-cover shadow-md ring-2 ring-white"
+                  />
                   <div>
                     <p className="text-sm font-bold text-on-surface">Tim Cakir</p>
-                    <p className="text-xs text-on-surface-variant">AI &amp; Tech Creator | Growth Partner Client</p>
+                    <p className="text-xs text-on-surface-variant">Founder of AI Operator</p>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3.5 shrink-0 w-full md:w-auto">
                 <div className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl p-4 border border-black/[0.08] text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
-                  <p className="text-2xl font-bold gradient-text">$50K</p>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">Client pipeline won</p>
+                  <p className="text-2xl font-bold gradient-text">12.3K</p>
+                  <p className="text-[11px] text-on-surface-variant mt-0.5">Channel subscribers</p>
                 </div>
                 <div className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md rounded-2xl p-4 border border-black/[0.08] text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
                   <p className="text-2xl font-bold gradient-text">13–15%</p>
