@@ -62,9 +62,11 @@ export default function CaseStudiesAndTestimonialsPage() {
   const [study] = CASE_STUDIES;
 
   return (
-    <div className="py-12 md:py-16 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto relative overflow-hidden min-h-screen">
-      <div className="aurora aurora-a w-[520px] h-[520px] -top-40 -left-40 opacity-45" />
-      <div className="aurora aurora-b w-[460px] h-[460px] top-24 right-[-120px] opacity-35" />
+    <div className="relative overflow-hidden min-h-screen w-full">
+      <div className="aurora aurora-a w-[520px] h-[520px] -top-40 -left-40 opacity-45 pointer-events-none" />
+      <div className="aurora aurora-b w-[460px] h-[460px] top-24 right-[-120px] opacity-35 pointer-events-none" />
+
+      <div className="py-12 md:py-16 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto relative">
 
       {/* Hero */}
       <section className="text-center mb-14 md:mb-18 max-w-3xl mx-auto pt-4 relative z-10">
@@ -292,6 +294,7 @@ export default function CaseStudiesAndTestimonialsPage() {
           </Link>
         </div>
       </section>
+      </div>
     </div>
   );
 }

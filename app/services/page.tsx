@@ -162,11 +162,13 @@ export default function ServicesPage() {
   }, [activeCategory]);
 
   return (
-    <div className="py-12 px-5 sm:px-6 lg:px-12 xl:px-16 max-w-[1340px] mx-auto relative overflow-hidden min-h-screen">
-      {/* Signature Ambient Auroras */}
+    <div className="relative overflow-hidden min-h-screen w-full">
+      {/* Signature Ambient Auroras (Full-bleed, no horizontal clipping) */}
       <div className="aurora aurora-a w-[580px] h-[580px] -top-32 -left-32 opacity-45 pointer-events-none" />
       <div className="aurora aurora-b w-[520px] h-[520px] top-1/3 -right-36 opacity-35 pointer-events-none" />
       <div className="aurora aurora-a w-[480px] h-[480px] bottom-20 left-10 opacity-30 pointer-events-none" />
+
+      <div className="py-12 px-5 sm:px-6 lg:px-12 xl:px-16 max-w-[1280px] mx-auto relative">
 
       {/* Hero Header */}
       <section className="mb-14 md:mb-16 text-center max-w-3xl mx-auto pt-6 relative z-10">
@@ -438,6 +440,7 @@ export default function ServicesPage() {
           <span className="material-symbols-outlined text-base">event</span>
         </Link>
       </section>
+      </div>
     </div>
   );
 }

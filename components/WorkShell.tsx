@@ -20,22 +20,22 @@ export default function WorkShell({
   ctaText: string;
 }) {
   return (
-    <div className="relative overflow-hidden">
-      <div className="aurora aurora-a w-[480px] h-[480px] -top-40 -left-40 opacity-50" />
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-6 lg:px-10 xl:px-14 pt-12 md:pt-20 pb-16 md:pb-24 relative">
-        <header className="text-center max-w-2xl mx-auto mb-10 md:mb-14 flex flex-col items-center">
+    <div className="relative overflow-hidden w-full min-h-screen">
+      <div className="aurora aurora-a w-[520px] h-[520px] -top-40 -left-40 opacity-45 pointer-events-none" />
+      <div className="aurora aurora-b w-[460px] h-[460px] top-24 right-[-140px] opacity-35 pointer-events-none" />
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-10 pt-8 md:pt-12 pb-14 md:pb-20 relative">
+        <header className="text-center max-w-2xl mx-auto mb-8 md:mb-10 flex flex-col items-center">
           <Link
             href="/work"
-            className="inline-flex items-center gap-1.5 text-[13.5px] text-on-surface-variant hover:text-primary transition-colors mb-6"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-on-surface-variant hover:text-primary transition-colors mb-4"
           >
             <span className="material-symbols-outlined text-[16px]">arrow_back</span>
             All work
           </Link>
-          <p className="eyebrow mb-2">{pill}</p>
-          <h1 className="text-[38px] sm:text-[52px] md:text-[64px] display text-on-surface mb-4">
+          <h1 className="text-[32px] sm:text-[44px] md:text-[52px] display text-on-surface mb-2.5">
             {title} <span className="gradient-text">{accent}</span>
           </h1>
-          <p className="text-[17px] md:text-[19px] text-on-surface-variant leading-relaxed">{desc}</p>
+          <p className="text-[15.5px] md:text-[17px] text-on-surface-variant leading-relaxed">{desc}</p>
         </header>
 
         {children}

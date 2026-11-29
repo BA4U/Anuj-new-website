@@ -34,16 +34,16 @@ export default function WorkPage() {
   const thumbRow = THUMBNAILS.slice(0, 3);
 
   return (
-    <div className="relative overflow-hidden">
-      <div className="aurora aurora-a w-[480px] h-[480px] -top-40 -left-40 opacity-45" />
+    <div className="relative overflow-hidden w-full min-h-screen">
+      <div className="aurora aurora-a w-[520px] h-[520px] -top-40 -left-40 opacity-45 pointer-events-none" />
+      <div className="aurora aurora-b w-[460px] h-[460px] top-20 right-[-140px] opacity-35 pointer-events-none" />
       <div className="max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-10 pt-10 md:pt-14 pb-14 md:pb-20 relative">
-        <header className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-          <p className="eyebrow mb-2">Portfolio</p>
-          <h1 className="text-[34px] sm:text-[48px] md:text-[56px] display text-on-surface mb-3">
+        <header className="text-center max-w-xl mx-auto mb-10">
+          <h1 className="text-[34px] sm:text-[46px] md:text-[52px] display text-on-surface mb-2.5">
             Real Edits. <span className="gradient-text">Real Channels.</span>
           </h1>
-          <p className="text-[16px] md:text-[17.5px] text-on-surface-variant leading-relaxed">
-            Long-form videos, SaaS demos, Shorts, and thumbnails produced for creators and brands.
+          <p className="text-[15.5px] md:text-[17px] text-on-surface-variant">
+            Long-form videos, demos, Shorts, and thumbnails.
           </p>
         </header>
 

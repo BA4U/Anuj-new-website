@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import WorkShell from "@/components/WorkShell";
 import VideoTile from "@/components/VideoTile";
-import ScrollReveal from "@/components/ScrollReveal";
 import { DEMO_LAUNCH_VIDEOS } from "@/lib/work-data";
 
 export const metadata: Metadata = {
@@ -99,20 +98,11 @@ export default function DemoVideosPage() {
           </p>
         </div>
 
-        <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {DEMO_LAUNCH_VIDEOS.map((v) => (
-            <div key={v.id} className="relative flex flex-col justify-between">
-              <VideoTile {...v} />
-              <div className="mt-3 flex items-center justify-between text-xs text-on-surface-variant px-1">
-                <span className="inline-flex items-center gap-1.5 font-medium text-primary bg-primary/[0.07] px-2.5 py-0.5 rounded-full">
-                  <span className="material-symbols-outlined text-[14px]">desktop_windows</span>
-                  {v.niche}
-                </span>
-                <span className="font-mono text-neutral-500">{v.duration}</span>
-              </div>
-            </div>
+            <VideoTile key={v.id} {...v} />
           ))}
-        </ScrollReveal>
+        </div>
       </section>
 
       {/* Launch Architecture Breakdown */}

@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import WorkShell from "@/components/WorkShell";
 import VideoTile from "@/components/VideoTile";
-import ScrollReveal from "@/components/ScrollReveal";
 import LongFormNicheNav from "@/components/LongFormNicheNav";
 import { LONG_FORM, CONTENT_TYPES } from "@/lib/work-data";
 
 export const metadata: Metadata = {
   title: "Long-form Video Editing Work: Podcasts, Demos, Tutorials",
-  description: "Podcast interviews, SaaS product demos, educational tutorials, and tech videos edited by Anuj Mishra. Filter by niche and format.",
+  description: "Podcast interviews, SaaS product demos, educational tutorials, and tech videos edited by Anuj Mishra.",
   alternates: { canonical: "/work/long-form" },
   openGraph: { title: "Long-form Video Editing Work | Anuj Mishra", url: "https://anuj4u.in/work/long-form", type: "website" },
 };
@@ -23,33 +21,27 @@ export default function LongFormPage() {
   return (
     <WorkShell
       pill="Long-form"
-      title="Every kind of"
-      accent="long-form video."
-      desc="Podcasts, SaaS product demos, tutorials, and tech breakdowns. Tap any video to watch."
-      ctaTitle="Want your channel or product here?"
-      ctaText="Send me your channel or product link and I will tell you what I would change first."
+      title="Long-form"
+      accent="videos."
+      desc="Podcasts, product demos, tutorials, and tech breakdowns."
+      ctaTitle="Want your channel here?"
+      ctaText="Send your channel link for a free audit."
     >
       <LongFormNicheNav categories={navCategories} />
 
-      <div className="space-y-16 md:space-y-24">
+      <div className="space-y-12 md:space-y-16">
         {CONTENT_TYPES.map((group) => (
-          <Fragment key={group.key}>
-            <section id={group.key} className="scroll-mt-32">
-              <div className="text-center max-w-2xl mx-auto mb-7 md:mb-9">
-                <span className="text-[11px] font-bold tracking-widest uppercase text-primary bg-primary/10 px-3 py-1 rounded-full inline-block mb-3">
-                  {group.title}
-                </span>
-                <h2 className="text-[26px] md:text-[34px] display text-on-surface mb-2">{group.title}</h2>
-                <p className="text-[16px] text-on-surface-variant leading-relaxed">{group.blurb}</p>
-              </div>
-              <ScrollReveal each className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {group.ids.map((id) => {
-                  const v = LONG_FORM.find((x) => x.id === id);
-                  return v ? <VideoTile key={v.id} {...v} /> : null;
-                })}
-              </ScrollReveal>
-            </section>
-          </Fragment>
+          <section key={group.key} id={group.key} className="scroll-mt-32">
+            <h2 className="text-[22px] md:text-[28px] font-bold tracking-tight text-on-surface mb-5">
+              {group.title}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {group.ids.map((id) => {
+                const v = LONG_FORM.find((x) => x.id === id);
+                return v ? <VideoTile key={v.id} {...v} /> : null;
+              })}
+            </div>
+          </section>
         ))}
       </div>
     </WorkShell>
