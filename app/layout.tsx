@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Anuj Mishra",
     locale: "en_US",
-    title: "Anuj Mishra | Portfolio",
-    description: "I help creators and brands scale through data-driven content, video editing, and conversion-focused ad management.",
+    title: "Anuj Mishra | Video Editing, YouTube & Social Media Growth",
+    description: "I help creators, founders, and brands build presence and authority on YouTube, Instagram, LinkedIn, and Podcasts.",
     url: "https://anuj4u.in",
     images: [
       {
@@ -78,11 +78,12 @@ export default function RootLayout({
                   areaServed: "Worldwide",
                   serviceType: [
                     "Video Editing",
-                    "Social Media Management",
                     "YouTube Channel Management",
+                    "Podcast Production",
+                    "Short-Form Reels & Shorts",
+                    "Thumbnail Design",
+                    "LinkedIn Content Strategy",
                     "Google Ads",
-                    "LinkedIn Ads",
-                    "AI Automation",
                   ],
                   address: {
                     "@type": "PostalAddress",
