@@ -47,10 +47,6 @@ const config: Config = {
         outline: "#8e8e93",
         "outline-variant": "#d8d8de",
 
-        tertiary: "#943e00",
-        "tertiary-container": "#bb5000",
-        "tertiary-fixed": "#ffdbcb",
-
         error: "#ba1a1a",
         "error-container": "#ffdad6",
       },

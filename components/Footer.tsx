@@ -11,16 +11,16 @@ const socials: { name: string; href: string; icon: string }[] = [
 const quickLinks = [
   { name: "Services", href: "/services" },
   { name: "Portfolio", href: "/work" },
-  { name: "Blog", href: "/blog" },
+  { name: "Case Studies", href: "/case-studies" },
   { name: "About", href: "/about" },
-  { name: "Testimonials", href: "/testimonials" },
   { name: "Contact", href: "/contact" },
 ];
 
   const tools = [
-    { name: "Free LinkedIn plan", href: "/linkedin-funnel" },
-    { name: "Audit my channel", href: "/youtube-funnel" },
-    { name: "All free tools", href: "/free-tools" },
+    { name: "Free Channel Audit", href: "/youtube-funnel" },
+    { name: "Free LinkedIn Plan", href: "/linkedin-funnel" },
+    { name: "Reel Hooks Generator", href: "/reel-hooks" },
+    { name: "All Free Tools", href: "/free-tools" },
   ];
 
 export default function Footer() {

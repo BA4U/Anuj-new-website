@@ -104,8 +104,8 @@ export default function ReelHooksPage() {
   return (
     <div className="min-h-screen bg-surface overflow-x-hidden ">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="ambient-glow top-[-80px] left-[10%] opacity-60" />
-        <div className="ambient-glow-2 bottom-[15%] right-[-5%] opacity-40" />
+        <div className="aurora aurora-a w-[540px] h-[540px] -top-36 -left-36 opacity-45" />
+        <div className="aurora aurora-b w-[480px] h-[480px] bottom-[10%] -right-36 opacity-35" />
       </div>
 
       {/* HERO */}

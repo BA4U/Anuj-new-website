@@ -225,8 +225,8 @@ export default function LinkedInFunnelPage() {
     <div className="min-h-screen bg-surface overflow-x-hidden theme-li">
       {/* Ambient background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="ambient-glow top-[-80px] left-[10%] opacity-60" />
-        <div className="ambient-glow-2 bottom-[15%] right-[-5%] opacity-40" />
+        <div className="aurora aurora-a w-[540px] h-[540px] -top-36 -left-36 opacity-45" />
+        <div className="aurora aurora-b w-[480px] h-[480px] bottom-[10%] -right-36 opacity-35" />
       </div>
 
       {/* ══════════════════════════════════════════════════════
@@ -235,13 +235,13 @@ export default function LinkedInFunnelPage() {
       <section className="relative pt-10 pb-10 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto">
         <div className="text-center max-w-4xl mx-auto">
           {/* Badge, real LinkedIn logo */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A66C2]/10 border border-[#0A66C2]/20 text-[#0A66C2] font-semibold text-xs tracking-wide uppercase mb-7">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-xs tracking-wide uppercase mb-7">
             <BrandIcon brand="linkedin" size={16} />
             Verified LinkedIn Content Strategy
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-on-surface leading-[1.2] mb-5 text-balance mx-auto max-w-4xl">
-            30 Days of <span className="gradient-text">LinkedIn Content</span> Built for <span className="text-[#0A66C2]">Your Real Profile</span>.
+            30 Days of <span className="gradient-text">LinkedIn Content</span> Built for <span className="text-primary">Your Real Profile</span>.
           </h1>
 
           <p className="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-3xl mx-auto mb-8 text-balance">
@@ -257,7 +257,7 @@ export default function LinkedInFunnelPage() {
               { icon: "star", text: "100% personalized" },
             ].map((b) => (
               <div key={b.text} className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#0A66C2] text-base">{b.icon}</span>
+                <span className="material-symbols-outlined text-primary text-base">{b.icon}</span>
                 {b.text}
               </div>
             ))}
@@ -276,11 +276,11 @@ export default function LinkedInFunnelPage() {
             <div className="glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden">
               {/* Top accent line */}
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0A66C2] via-[#0A66C2] to-[#0A66C2]/50 rounded-t-3xl" />
-              <div className="absolute top-0 right-0 w-52 h-52 rounded-full bg-[#0A66C2]/5 blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-52 h-52 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
 
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-11 h-11 rounded-xl bg-[#0A66C2] flex items-center justify-center shrink-0 shadow-md">
+                  <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-md">
                     <LinkedInLogo className="w-5 h-5 text-white" />
                   </div>
                   <div>
@@ -296,7 +296,7 @@ export default function LinkedInFunnelPage() {
                 <form onSubmit={handleAnalyze} className="space-y-4">
                   <div>
                     <div className="relative">
-                      <LinkedInLogo className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#0A66C2]" />
+                      <LinkedInLogo className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary" />
                       <input
                         type="text"
                         inputMode="url"
@@ -310,7 +310,7 @@ export default function LinkedInFunnelPage() {
                           setLinkedinUrl(e.target.value);
                           setUrlError("");
                         }}
-                        className="w-full pl-12 pr-4 py-4 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/30 focus:border-[#0A66C2]/50 transition-all text-sm font-medium"
+                        className="w-full pl-12 pr-4 py-4 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/30 focus:border-primary/50 transition-all text-sm font-medium"
                       />
                     </div>
 
@@ -325,7 +325,7 @@ export default function LinkedInFunnelPage() {
                     <button
                       type="button"
                       onClick={() => setUrlTipOpen((p) => !p)}
-                      className="flex items-center gap-1.5 text-xs text-[#0A66C2]/70 font-medium mt-2.5 hover:text-[#0A66C2] transition-colors"
+                      className="flex items-center gap-1.5 text-xs text-primary/70 font-medium mt-2.5 hover:text-primary transition-colors"
                     >
                       <span className="material-symbols-outlined text-sm">info</span>
                       How to find your LinkedIn profile URL
@@ -337,14 +337,14 @@ export default function LinkedInFunnelPage() {
                     </button>
 
                     {urlTipOpen && (
-                      <div className="mt-3 p-4 rounded-xl bg-[#0A66C2]/5 border border-[#0A66C2]/15 space-y-2">
+                      <div className="mt-3 p-4 rounded-xl bg-primary/5 border border-primary/15 space-y-2">
                         {[
                           "Open LinkedIn → click your profile photo → View Profile → copy the URL from your browser's address bar.",
                           "On mobile: tap your profile → tap ··· → tap Copy link to profile.",
-                          <>It looks like: <code className="bg-surface-container px-1.5 py-0.5 rounded font-mono text-[#0A66C2] text-[11px]">linkedin.com/in/your-name</code></>,
+                          <>It looks like: <code className="bg-surface-container px-1.5 py-0.5 rounded font-mono text-primary text-[11px]">linkedin.com/in/your-name</code></>,
                         ].map((tip, i) => (
                           <div key={i} className="flex gap-2.5">
-                            <span className="text-[#0A66C2] font-bold text-xs shrink-0 mt-0.5">{i + 1}.</span>
+                            <span className="text-primary font-bold text-xs shrink-0 mt-0.5">{i + 1}.</span>
                             <span className="text-xs text-on-surface-variant leading-relaxed">{tip}</span>
                           </div>
                         ))}
@@ -355,7 +355,7 @@ export default function LinkedInFunnelPage() {
                   <button
                     type="submit"
                     disabled={!linkedinUrl.trim()}
-                    className="w-full flex items-center justify-center gap-2 bg-[#0A66C2] text-white font-bold py-4 rounded-xl hover:bg-[#0A66C2]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-[#0A66C2]/20 text-base"
+                    className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold py-4 rounded-xl hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-primary/20 text-base"
                   >
                     <span className="material-symbols-outlined text-xl">auto_awesome</span>
                     Analyze My Profile &amp; Generate Plan
@@ -375,7 +375,7 @@ export default function LinkedInFunnelPage() {
             <div className="glass-card rounded-3xl p-10 text-center relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-br from-[#0A66C2]/5 to-[#0A66C2]/5 pointer-events-none" />
               <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-[#0A66C2] flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#0A66C2]/30">
+                <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary/30">
                   <LinkedInLogo className="w-8 h-8 text-white animate-pulse" />
                 </div>
                 <h3 className="text-xl font-bold text-on-surface mb-1.5">
@@ -402,14 +402,14 @@ export default function LinkedInFunnelPage() {
                         i < analysisStep
                           ? "bg-emerald-100 text-emerald-700"
                           : i === analysisStep
-                          ? "bg-[#0A66C2]/10 text-[#0A66C2] font-semibold"
+                          ? "bg-primary/10 text-primary font-semibold"
                           : "bg-surface-container text-on-surface-variant/40"
                       }`}
                     >
                       {i < analysisStep ? (
                         <span className="material-symbols-outlined text-sm">check</span>
                       ) : i === analysisStep ? (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0A66C2] animate-pulse shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0" />
                       ) : null}
                       {step.label.replace("…", "").replace(" ✨", "")}
                     </div>
@@ -427,7 +427,7 @@ export default function LinkedInFunnelPage() {
       {pageState !== "preview" && (
         <section className="py-20 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto">
           <div className="text-center mb-14">
-            <p className="text-xs font-bold text-[#0A66C2] uppercase tracking-widest mb-3">
+            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
               The Process
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-on-surface">
@@ -482,9 +482,9 @@ export default function LinkedInFunnelPage() {
 
           {/* Verified Profile Card */}
           {inspectedProfile && (
-            <div className="max-w-xl mx-auto mb-8 glass-card rounded-2xl p-5 border border-[#0A66C2]/20 bg-surface-container/60 shadow-md">
+            <div className="max-w-xl mx-auto mb-8 glass-card rounded-2xl p-5 border border-primary/20 bg-surface-container/60 shadow-md">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#0A66C2] text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+                <div className="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
                   {inspectedProfile.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -492,20 +492,20 @@ export default function LinkedInFunnelPage() {
                     <h3 className="font-bold text-on-surface text-base leading-tight truncate">
                       {inspectedProfile.name}
                     </h3>
-                    <span className="material-symbols-outlined text-[#0A66C2] text-sm">verified</span>
+                    <span className="material-symbols-outlined text-primary text-sm">verified</span>
                   </div>
                   <p className="text-xs text-on-surface-variant line-clamp-1 mt-0.5">
                     {inspectedProfile.headline}
                   </p>
                   <div className="flex items-center gap-2 mt-2">
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0A66C2]/10 text-[#0A66C2]">
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
                       {inspectedProfile.detectedIndustry}
                     </span>
                     <a
                       href={inspectedProfile.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] text-on-surface-variant hover:text-[#0A66C2] flex items-center gap-0.5"
+                      className="text-[11px] text-on-surface-variant hover:text-primary flex items-center gap-0.5"
                     >
                       View profile
                       <span className="material-symbols-outlined text-xs">open_in_new</span>
@@ -541,11 +541,11 @@ export default function LinkedInFunnelPage() {
                 </p>
               </div>
             ) : (
-              <div className="glass-card rounded-2xl p-6 border-2 border-[#0A66C2]/20 relative overflow-hidden">
+              <div className="glass-card rounded-2xl p-6 border-2 border-primary/20 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0A66C2]/4 to-[#0A66C2]/4 pointer-events-none" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="material-symbols-outlined text-[#0A66C2] text-xl">
+                    <span className="material-symbols-outlined text-primary text-xl">
                       mark_email_read
                     </span>
                     <p className="font-bold text-on-surface">
@@ -559,12 +559,12 @@ export default function LinkedInFunnelPage() {
                       placeholder="your@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="flex-1 px-4 py-3 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/30 focus:border-[#0A66C2]/50 transition-all text-sm"
+                      className="flex-1 px-4 py-3 rounded-xl bg-surface-container border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/40 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/30 focus:border-primary/50 transition-all text-sm"
                     />
                     <button
                       type="submit"
                       disabled={emailState === "sending"}
-                      className="flex items-center gap-1.5 bg-[#0A66C2] text-white font-bold px-5 py-3 rounded-xl hover:bg-[#0A66C2]/90 disabled:opacity-60 transition-all shrink-0 text-sm"
+                      className="flex items-center gap-1.5 bg-primary text-white font-bold px-5 py-3 rounded-xl hover:bg-primary/90 disabled:opacity-60 transition-all shrink-0 text-sm"
                     >
                       {emailState === "sending" ? (
                         <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -598,7 +598,7 @@ export default function LinkedInFunnelPage() {
                 {/* Day header */}
                 <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#0A66C2] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center shrink-0">
                       {day.day}
                     </div>
                     <div>
@@ -607,7 +607,7 @@ export default function LinkedInFunnelPage() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary-fixed text-[#0A66C2]">
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-secondary-fixed text-primary">
                       {day.type}
                     </span>
                     <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${day.pillarBg} ${day.pillarColor}`}>
@@ -621,7 +621,7 @@ export default function LinkedInFunnelPage() {
                   className="rounded-xl p-4 mb-5"
                   style={{ borderLeft: "3px solid #0A66C2", background: "rgba(10,102,194,0.04)" }}
                 >
-                  <p className="text-[10px] font-bold text-[#0A66C2] uppercase tracking-widest mb-1.5">
+                  <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1.5">
                     Opening Hook
                   </p>
                   <p className="text-on-surface font-semibold text-sm leading-relaxed">
@@ -650,9 +650,9 @@ export default function LinkedInFunnelPage() {
                     </p>
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="glass-card px-4 py-2 rounded-xl flex items-center gap-2 border border-[#0A66C2]/20 shadow-sm">
-                      <span className="material-symbols-outlined text-[#0A66C2] text-base">mail</span>
-                      <span className="text-xs font-bold text-[#0A66C2]">
+                    <div className="glass-card px-4 py-2 rounded-xl flex items-center gap-2 border border-primary/20 shadow-sm">
+                      <span className="material-symbols-outlined text-primary text-base">mail</span>
+                      <span className="text-xs font-bold text-primary">
                         Full post unlocked in your inbox
                       </span>
                     </div>
@@ -736,16 +736,16 @@ export default function LinkedInFunnelPage() {
           {/* ══════════════════════════════════════════════
               LINKEDIN BANNER UPSELL
           ══════════════════════════════════════════════ */}
-          <div className="glass-card rounded-3xl overflow-hidden mb-16 border border-[#0A66C2]/15">
+          <div className="glass-card rounded-3xl overflow-hidden mb-16 border border-primary/15">
             {/* Header */}
             <div className="p-8 border-b border-outline-variant/30">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#0A66C2] flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-md">
                   <LinkedInLogo className="w-5 h-5 text-white" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <p className="text-[10px] font-bold text-[#0A66C2] uppercase tracking-widest">
+                    <p className="text-[10px] font-bold text-primary uppercase tracking-widest">
                       Premium Bonus
                     </p>
                     <span className="text-[9px] font-black bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
@@ -810,7 +810,7 @@ export default function LinkedInFunnelPage() {
                   </p>
                   <button
                     onClick={() => setShowUnlockModal(true)}
-                    className="flex items-center gap-2 bg-[#0A66C2] text-white text-sm font-bold px-6 py-2.5 rounded-xl hover:bg-[#0A66C2]/90 transition-all mx-auto shadow-md"
+                    className="flex items-center gap-2 bg-primary text-white text-sm font-bold px-6 py-2.5 rounded-xl hover:bg-primary/90 transition-all mx-auto shadow-md"
                   >
                     <span className="material-symbols-outlined text-base">lock_open</span>
                     Unlock Banner Design
@@ -828,7 +828,7 @@ export default function LinkedInFunnelPage() {
       <section className="py-20 px-6 lg:px-16 bg-surface-container-low/50">
         <div className="max-w-[1240px] mx-auto">
           <div className="text-center mb-14">
-            <p className="text-xs font-bold text-[#0A66C2] uppercase tracking-widest mb-3">
+            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
               Everything Included
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
@@ -882,7 +882,7 @@ export default function LinkedInFunnelPage() {
                 icon: "videocam",
                 title: "Video Script Concepts",
                 desc: "30–60 second outlines for LinkedIn Video, Reels, and Shorts.",
-                color: "text-[#0A66C2]",
+                color: "text-primary",
                 bg: "from-[#0A66C2]/15 to-blue-400/5",
                 tag: "PREMIUM",
               },
@@ -903,7 +903,7 @@ export default function LinkedInFunnelPage() {
                     className={`text-[10px] font-black px-2.5 py-1 rounded-full tracking-wider ${
                       item.tag === "FREE"
                         ? "bg-emerald-100 text-emerald-700"
-                        : "bg-[#0A66C2]/10 text-[#0A66C2]"
+                        : "bg-primary/10 text-primary"
                     }`}
                   >
                     {item.tag}
@@ -922,7 +922,7 @@ export default function LinkedInFunnelPage() {
       ══════════════════════════════════════════════════════ */}
       <section className="py-20 px-5 sm:px-6 lg:px-10 xl:px-14 max-w-[1240px] mx-auto">
         <div className="text-center mb-14">
-          <p className="text-xs font-bold text-[#0A66C2] uppercase tracking-widest mb-3">
+          <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">
             Content Architecture
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
@@ -982,7 +982,7 @@ export default function LinkedInFunnelPage() {
                 {p.pct}
               </div>
               <h3 className="text-base font-bold text-on-surface mb-1">{p.pillar}</h3>
-              <p className="text-xs font-semibold text-[#0A66C2] mb-2">{p.count}</p>
+              <p className="text-xs font-semibold text-primary mb-2">{p.count}</p>
               <p className="text-xs text-on-surface-variant leading-relaxed">{p.desc}</p>
             </div>
           ))}
@@ -995,7 +995,7 @@ export default function LinkedInFunnelPage() {
       <section className="py-20 px-6 lg:px-16 bg-surface-container-low/50">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-xs font-bold text-[#0A66C2] uppercase tracking-widest mb-3">FAQ</p>
+            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">FAQ</p>
             <h2 className="text-3xl font-bold text-on-surface">Questions? Answered.</h2>
           </div>
           <div className="space-y-3">
@@ -1007,7 +1007,7 @@ export default function LinkedInFunnelPage() {
                 >
                   <span className="font-semibold text-on-surface text-sm pr-4">{faq.q}</span>
                   <span
-                    className={`material-symbols-outlined text-[#0A66C2] shrink-0 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""}`}
+                    className={`material-symbols-outlined text-primary shrink-0 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""}`}
                   >
                     expand_more
                   </span>
@@ -1031,7 +1031,7 @@ export default function LinkedInFunnelPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-[#0A66C2]/8 via-transparent to-[#0A66C2]/8 pointer-events-none" />
           <div className="ambient-glow top-[-60px] right-[-60px] opacity-20 pointer-events-none" />
           <div className="relative z-10">
-            <p className="text-xs font-bold text-[#0A66C2] uppercase tracking-widest mb-4">
+            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-4">
               Start Today
             </p>
             <h2 className="text-3xl md:text-5xl font-semibold text-on-surface mb-6 leading-tight">
@@ -1048,14 +1048,14 @@ export default function LinkedInFunnelPage() {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                   setPageState("input");
                 }}
-                className="group inline-flex items-center justify-center gap-2 bg-[#0A66C2] text-white font-bold px-10 py-4 rounded-2xl hover:bg-[#0A66C2]/90 transition-all shadow-xl hover:shadow-[#0A66C2]/20 text-lg"
+                className="group inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-10 py-4 rounded-2xl hover:bg-primary/90 transition-all shadow-xl hover:shadow-primary/20 text-lg"
               >
                 <LinkedInLogo className="w-5 h-5" />
                 Generate My Content Plan
               </button>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 border-2 border-outline-variant text-on-surface font-semibold px-8 py-4 rounded-2xl hover:border-[#0A66C2]/40 hover:text-[#0A66C2] transition-all text-lg"
+                className="inline-flex items-center justify-center gap-2 border-2 border-outline-variant text-on-surface font-semibold px-8 py-4 rounded-2xl hover:border-primary/40 hover:text-primary transition-all text-lg"
               >
                 Talk to Anuj Instead
               </Link>
@@ -1083,7 +1083,7 @@ export default function LinkedInFunnelPage() {
 
             <div className="text-center mb-6">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0A66C2]/20 to-[#0A66C2]/10 flex items-center justify-center mx-auto mb-4">
-                <span className="material-symbols-outlined text-3xl text-[#0A66C2]">
+                <span className="material-symbols-outlined text-3xl text-primary">
                   lock_open
                 </span>
               </div>
@@ -1127,7 +1127,7 @@ export default function LinkedInFunnelPage() {
 
             <Link
               href="/contact"
-              className="w-full flex items-center justify-center gap-2 bg-[#0A66C2] text-white font-bold py-3.5 rounded-xl hover:bg-primary-container transition-all text-sm"
+              className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-primary-container transition-all text-sm"
             >
               <span className="material-symbols-outlined text-lg">mail</span>
               Contact Anuj to Unlock Premium

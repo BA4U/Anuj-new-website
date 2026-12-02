@@ -23,90 +23,74 @@ export const metadata: Metadata = {
 
 const tools = [
   {
+    title: "YouTube Channel Audit",
+    desc: "AI analyzes your public uploads, scores 5 growth factors, and builds a 30-day action plan around your channel.",
+    href: "/youtube-funnel",
+    brand: "youtube" as Brand,
+    bullets: [
+      "Score on 5 growth levers",
+      "30-day channel action plan",
+      "Priority fixes for CTR & retention",
+    ],
+    cta: "Audit my channel",
+  },
+  {
     title: "LinkedIn Funnel Planner",
-    desc: "Get a 3-step funnel plan for your LinkedIn profile in under 2 minutes. Built for consultants, coaches, and B2B founders who want leads from LinkedIn.",
+    desc: "Get a 3-step funnel plan for your LinkedIn profile in under 2 minutes. Built for consultants, coaches, and founders.",
     href: "/linkedin-funnel",
     brand: "linkedin" as Brand,
-    color: "text-[#0A66C2]",
-    btn: "bg-[#0A66C2] hover:bg-[#084e96]",
-    bg: "from-[#0A66C2]/12 to-transparent",
-    iconBg: "bg-white",
     bullets: [
       "Profile and headline rewrite prompt",
-      "3 content pillars generated for your ICP",
+      "3 content pillars for your ICP",
       "Sample post built from your offer",
     ],
     cta: "Plan my LinkedIn funnel",
   },
   {
     title: "Reel Hooks Generator",
-    desc: "Generate 10 scroll-stopping hook ideas for your next short-form video. Built from hook structures I have used on real client videos.",
+    desc: "Generate 10 scroll-stopping hook ideas for your next short-form video, built from proven client structures.",
     href: "/reel-hooks",
     brand: "instagram" as Brand,
-    color: "text-primary",
-    btn: "bg-primary hover:bg-primary-container",
-    bg: "from-primary/12 to-transparent",
-    iconBg: "bg-white",
     bullets: [
       "10 hook ideas in 30 seconds",
-      "Mix of curiosity, contrarian, and proof hooks",
+      "Curiosity, contrarian, and proof hooks",
       "Save your favorites for later",
     ],
     cta: "Generate hooks",
-  },
-  {
-    title: "YouTube Channel Audit",
-    desc: "Score your channel on 5 growth levers and get a one-page action plan. Built from the same audit I run for paying clients.",
-    href: "/youtube-funnel",
-    brand: "youtube" as Brand,
-    color: "text-[#E00000]",
-    btn: "bg-[#E00000] hover:bg-[#b80000]",
-    bg: "from-[#FF0000]/10 to-transparent",
-    iconBg: "bg-white",
-    bullets: [
-      "Score on 5 growth levers",
-      "One-page action plan",
-      "What to fix first, in priority order",
-    ],
-    cta: "Audit my channel",
   },
 ];
 
 export default function FreeToolsPage() {
   return (
-    <div className="py-12 px-6 lg:px-16 max-w-[1400px] mx-auto relative overflow-hidden min-h-screen">
-      <div className="ambient-glow top-0 left-[-100px]"></div>
-      <div className="ambient-glow-2 top-1/2 right-[-100px]"></div>
+    <div className="relative overflow-hidden min-h-screen w-full">
+      <div className="aurora aurora-a w-[540px] h-[540px] -top-36 -left-36 opacity-45 pointer-events-none" />
+      <div className="aurora aurora-b w-[480px] h-[480px] top-1/3 -right-36 opacity-35 pointer-events-none" />
 
-      {/* Hero */}
-      <section className="text-center mb-16 max-w-3xl mx-auto pt-6 relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container text-primary font-semibold text-xs tracking-wide uppercase mb-6 shadow-sm">
-          <span className="material-symbols-outlined text-base">bolt</span>
-          Free tools
-        </div>
-        <h1 className="text-4xl md:text-6xl font-extrabold text-on-surface mb-6 leading-tight">
-          Try before you <span className="gradient-text">buy.</span>
-        </h1>
-        <p className="text-lg text-on-surface-variant leading-relaxed">
-          Three tools I built from real client work. Use them, get a result in
-          under 2 minutes, and decide if you want me to run the system for you.
-        </p>
-      </section>
+      <div className="py-12 md:py-16 px-5 sm:px-6 lg:px-10 max-w-[1200px] mx-auto relative z-10">
+        {/* Hero */}
+        <section className="text-center mb-14 max-w-3xl mx-auto pt-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-xs tracking-wide uppercase mb-6">
+            <span className="material-symbols-outlined text-base">bolt</span>
+            Free tools
+          </div>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-on-surface mb-5 leading-tight">
+            Try before you <span className="gradient-text">buy.</span>
+          </h1>
+          <p className="text-base md:text-lg text-on-surface-variant leading-relaxed">
+            Three free tools built from real client work. Get an actionable result in under 2 minutes.
+          </p>
+        </section>
 
-      {/* Tools */}
-      <section className="mb-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {tools.map((tool) => (
-            <article
-              key={tool.title}
-              className="group glass-card rounded-3xl p-8 hover:-translate-y-1 transition-all flex flex-col relative overflow-hidden"
-            >
-              <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${tool.bg} pointer-events-none`} />
-              <div className="relative z-10 flex flex-col flex-grow">
-                <div
-                  className={`w-14 h-14 rounded-2xl ${tool.iconBg} shadow-[0_6px_18px_-8px_rgba(0,0,0,0.25)] flex items-center justify-center mb-5`}
-                >
-                  <BrandIcon brand={tool.brand} size={30} />
+        {/* Tools Grid */}
+        <section className="mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {tools.map((tool) => (
+              <article
+                key={tool.title}
+                className="card-glow spotlight rounded-[28px] p-7 sm:p-8 flex flex-col border border-white/80"
+              >
+                <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-black/[0.06] flex items-center justify-center mb-5">
+                  <BrandIcon brand={tool.brand} size={28} />
                 </div>
                 <h2 className="text-xl font-bold text-on-surface mb-2">
                   {tool.title}
@@ -114,15 +98,10 @@ export default function FreeToolsPage() {
                 <p className="text-sm text-on-surface-variant leading-relaxed mb-5">
                   {tool.desc}
                 </p>
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-2 mb-7">
                   {tool.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="flex items-start gap-2 text-sm text-on-surface"
-                    >
-                      <span
-                        className={`material-symbols-outlined ${tool.color} text-base shrink-0 mt-0.5`}
-                      >
+                    <li key={b} className="flex items-start gap-2 text-sm text-on-surface">
+                      <span className="material-symbols-outlined text-primary text-base shrink-0 mt-0.5">
                         check_circle
                       </span>
                       <span>{b}</span>
@@ -131,56 +110,44 @@ export default function FreeToolsPage() {
                 </ul>
                 <Link
                   href={tool.href}
-                  className={`mt-auto inline-flex items-center justify-center gap-2 ${tool.btn} text-white font-semibold px-6 py-3 rounded-full shadow-md whitespace-nowrap transition-all`}
+                  className="btn btn-glow mt-auto inline-flex items-center justify-center gap-2 text-sm font-semibold"
                 >
                   {tool.cta}
-                  <span className="material-symbols-outlined text-base">
-                    arrow_forward
-                  </span>
+                  <span className="material-symbols-outlined text-base">arrow_forward</span>
                 </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Email capture */}
-      <section className="relative z-10 max-w-xl mx-auto mb-16">
-        <EmailCapture source="free-tools" variant="inline" />
-      </section>
-
-      {/* Cross-sell */}
-      <section className="relative z-10 max-w-4xl mx-auto">
-        <div className="cta-card rounded-3xl p-10 text-center ">
-          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-white/80 px-3 py-1.5 rounded-full mb-4">
-            Want this run for you?
-          </span>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-on-surface mb-3">
-            I run these systems for clients every week.
-          </h2>
-          <p className="text-on-surface-variant text-base mb-8 max-w-xl mx-auto">
-            The tools are the free version. The paid plans are the same
-            systems, run end to end for your business. Book a call and I will
-            show you which plan fits.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-8 py-4 rounded-full shadow-lg hover:bg-primary-container hover:text-on-primary-container hover:scale-105 transition-all"
-            >
-              Book a strategy call
-              <span className="material-symbols-outlined">event</span>
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center gap-2 border-2 border-primary/40 text-on-surface font-semibold px-8 py-4 rounded-full hover:border-primary hover:text-primary transition-all"
-            >
-              See services and pricing
-              <span className="material-symbols-outlined">arrow_forward</span>
-            </Link>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Email capture */}
+        <section className="max-w-xl mx-auto mb-16">
+          <EmailCapture source="free-tools" variant="inline" />
+        </section>
+
+        {/* Cross-sell */}
+        <section className="max-w-3xl mx-auto">
+          <div className="card-glow spotlight rounded-[32px] p-8 md:p-12 text-center border border-white/80">
+            <p className="eyebrow mb-2">Want this run for you?</p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-on-surface mb-3">
+              I run these systems for clients every week.
+            </h2>
+            <p className="text-on-surface-variant text-base mb-8 max-w-xl mx-auto">
+              The tools are the free version. Book a call if you want me to manage your content, editing, and channel growth end-to-end.
+            </p>
+            <div className="flex flex-wrap gap-3 justify-center">
+              <Link href="/contact" className="btn btn-glow inline-flex items-center gap-2">
+                Book a strategy call
+                <span className="material-symbols-outlined text-base">event</span>
+              </Link>
+              <Link href="/services" className="btn btn-secondary inline-flex items-center gap-2">
+                See services &amp; pricing
+                <span className="material-symbols-outlined text-base">arrow_forward</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

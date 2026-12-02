@@ -212,16 +212,14 @@ export default function Calculator() {
   }, [currency, spend, ctr, conv, aov, result.roas, result.verdictLabel]);
 
   return (
-    <div className="min-h-screen bg-surface overflow-x-hidden">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="ambient-glow top-[-80px] left-[10%] opacity-50" />
-        <div className="ambient-glow-2 bottom-[15%] right-[-5%] opacity-40" />
-      </div>
+    <div className="relative overflow-hidden min-h-screen w-full">
+      <div className="aurora aurora-a w-[540px] h-[540px] -top-36 -left-36 opacity-45 pointer-events-none" />
+      <div className="aurora aurora-b w-[480px] h-[480px] top-1/3 -right-36 opacity-35 pointer-events-none" />
 
       {/* HERO */}
       <section className="relative pt-10 pb-6 px-6 lg:px-16 max-w-[1400px] mx-auto">
         <div className="text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 font-semibold text-xs tracking-wide uppercase mb-7">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-xs tracking-wide uppercase mb-7">
             <span className="material-symbols-outlined text-base">calculate</span>
             Free Ad Creative ROI Calculator
           </div>
@@ -410,9 +408,9 @@ export default function Calculator() {
             </div>
 
             {/* TIPS CARD */}
-            <div className="glass-card rounded-3xl p-7 md:p-8 relative overflow-hidden">
+            <div className="card-glow spotlight rounded-3xl p-7 md:p-8 relative overflow-hidden">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0 shadow-md">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-purple-500 flex items-center justify-center shrink-0 shadow-md">
                   <span className="material-symbols-outlined text-white text-xl">lightbulb</span>
                 </div>
                 <div>
@@ -422,23 +420,23 @@ export default function Calculator() {
               </div>
 
               <ul className="space-y-3">
-                <li className="flex gap-3 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/50">
-                  <span className="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <li className="flex gap-3 p-4 rounded-xl bg-primary/[0.04] border border-primary/15">
+                  <span className="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
                   <p className="text-sm text-on-surface leading-relaxed">{tips.primary}</p>
                 </li>
-                <li className="flex gap-3 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/50">
-                  <span className="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <li className="flex gap-3 p-4 rounded-xl bg-primary/[0.04] border border-primary/15">
+                  <span className="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
                   <p className="text-sm text-on-surface leading-relaxed">{tips.secondary}</p>
                 </li>
-                <li className="flex gap-3 p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/50">
-                  <span className="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <li className="flex gap-3 p-4 rounded-xl bg-primary/[0.04] border border-primary/15">
+                  <span className="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
                   <p className="text-sm text-on-surface leading-relaxed">{tips.tertiary}</p>
                 </li>
               </ul>
 
               <button
                 onClick={() => setShowFullTips((p) => !p)}
-                className="mt-5 w-full flex items-center justify-center gap-1.5 text-emerald-700 text-sm font-semibold hover:text-emerald-800 transition-colors"
+                className="mt-5 w-full flex items-center justify-center gap-1.5 text-primary text-sm font-semibold hover:text-primary-container transition-colors"
               >
                 {showFullTips ? "Hide" : "See"} the playbook behind these tips
                 <span
@@ -471,7 +469,7 @@ export default function Calculator() {
       <section className="py-16 px-6 lg:px-16 bg-surface-container-low/50">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-3">FAQ</p>
+            <p className="text-xs font-bold text-primary uppercase tracking-widest mb-3">FAQ</p>
             <h2 className="text-3xl font-bold text-on-surface">Questions? Answered.</h2>
           </div>
           <div className="space-y-3">
@@ -482,7 +480,7 @@ export default function Calculator() {
               >
                 <summary className="w-full flex items-center justify-between p-5 text-left cursor-pointer list-none">
                   <span className="font-semibold text-on-surface text-sm pr-4">{faq.q}</span>
-                  <span className="material-symbols-outlined text-emerald-600 shrink-0 transition-transform duration-300 group-open:rotate-180">
+                  <span className="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-180">
                     expand_more
                   </span>
                 </summary>
@@ -509,14 +507,14 @@ export default function Calculator() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:bg-emerald-700 hover:scale-105 transition-all"
+                className="btn btn-glow inline-flex items-center justify-center gap-2 font-bold"
               >
                 Book a strategy call
                 <span className="material-symbols-outlined">send</span>
               </Link>
               <Link
-                href="/funnels"
-                className="inline-flex items-center justify-center gap-2 border-2 border-outline-variant text-on-surface font-semibold px-8 py-4 rounded-full hover:border-primary/40 hover:text-primary transition-all"
+                href="/free-tools"
+                className="btn btn-secondary inline-flex items-center justify-center gap-2 font-semibold"
               >
                 See all free tools
                 <span className="material-symbols-outlined">arrow_forward</span>
