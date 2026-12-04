@@ -34,10 +34,11 @@ export default function CaseStudiesPage() {
         <div className="max-w-5xl mx-auto space-y-8">
           <VideoTestimonial
             videoId="TbP5kY8BXUI"
-            clientName="YouTube Growth Client"
-            clientRole="AI & Tutorial Creator"
-            headline="Client Testimonial"
-            quote="Consistent editing and packaging turned my YouTube channel into real client deals."
+            clientName="Tim Cakir"
+            clientRole="Founder of AI Operator"
+            avatarUrl="/avatars/tim-cakir.jpg"
+            headline="Tim Cakir: Client Testimonial"
+            quote="Anuj helped me grow my channel to 12,000+ subscribers with consistent editing and packaging, and YouTube brought in several strong leads."
           />
           <VideoTestimonial
             videoId="IYphbtdwb5M"

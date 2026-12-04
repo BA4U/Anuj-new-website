@@ -87,7 +87,7 @@ export default function CaseStudiesAndTestimonialsPage() {
           clientRole="Founder of AI Operator"
           avatarUrl="/avatars/tim-cakir.jpg"
           headline="Tim Cakir: Client Testimonial"
-          quote="Consistent editing, packaging, and strategy turned my YouTube channel into a reliable inbound growth engine."
+          quote="Anuj helped me grow my channel to 12,000+ subscribers with consistent editing and packaging, and YouTube brought in several strong leads."
         />
 
         {/* Tim Cakir pill-shaped channel badge */}
