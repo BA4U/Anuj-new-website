@@ -178,7 +178,7 @@ export default function WorkPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="/youtube-funnel" className="btn btn-glow">Audit my channel</Link>
-            <Link href="/contact" className="btn btn-secondary">Book a call</Link>
+            <Link href="/book" className="btn btn-secondary">Book a call</Link>
           </div>
         </div>
       </div>

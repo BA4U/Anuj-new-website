@@ -382,7 +382,7 @@ export default function AboutPage() {
               <span className="material-symbols-outlined text-base">auto_awesome</span>
             </Link>
             <Link
-              href="/contact"
+              href="/book"
               className="btn btn-secondary font-semibold px-7 py-3.5 rounded-full text-sm"
             >
               Book a Strategy Call

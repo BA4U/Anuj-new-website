@@ -349,8 +349,8 @@ export default function ServicesPage() {
 
           <div className="text-center">
             <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-white text-neutral-950 font-bold px-8 py-3.5 rounded-full hover:bg-neutral-200 transition-all text-sm shadow-md"
+              href="/book"
+              className="btn btn-glow font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 text-sm"
             >
               Book a 1-on-1 Strategy Call
               <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -433,7 +433,7 @@ export default function ServicesPage() {
           growth goals, and recommend the highest-impact starting point.
         </p>
         <Link
-          href="/contact"
+          href="/book"
           className="btn btn-glow font-bold px-8 py-3.5 rounded-full shadow-lg inline-flex items-center gap-2"
         >
           Book a strategy call

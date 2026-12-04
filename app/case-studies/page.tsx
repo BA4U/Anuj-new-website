@@ -283,7 +283,7 @@ export default function CaseStudiesAndTestimonialsPage() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3.5">
           <Link
-            href="/contact"
+            href="/book"
             className="btn btn-glow inline-flex items-center gap-2"
           >
             Book Free Strategy Call

@@ -49,7 +49,7 @@ export default function WorkShell({
                 Audit my channel
                 <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
               </Link>
-              <Link href="/contact" className="btn btn-secondary">
+              <Link href="/book" className="btn btn-secondary">
                 Book a call
               </Link>
             </div>

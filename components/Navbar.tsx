@@ -66,7 +66,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center">
-          <Link href="/contact" className="taffy-btn-dark px-5 py-2.5 text-[14px] font-medium inline-flex items-center gap-1.5">
+          <Link href="/book" className="taffy-btn-dark px-5 py-2.5 text-[14px] font-medium inline-flex items-center gap-1.5">
             Book a call
           </Link>
         </div>
@@ -102,7 +102,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/contact"
+            href="/book"
             onClick={() => setMobileMenuOpen(false)}
             className="taffy-btn-dark w-full mt-3 py-3 text-center block text-[15px] font-medium"
           >

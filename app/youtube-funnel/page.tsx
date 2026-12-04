@@ -657,7 +657,7 @@ export default function YouTubeFunnelPage() {
               Book a free 20-minute call if you want me to look at your YouTube Studio retention graphs and discuss editing or channel management.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <Link href="/contact" className="btn btn-glow text-sm">
+              <Link href="/book" className="btn btn-glow text-sm">
                 Book a Strategy Call
                 <span className="material-symbols-outlined text-base">arrow_forward</span>
               </Link>

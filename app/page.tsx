@@ -373,7 +373,7 @@ const FAQS = [
   { q: "Which niches do you work with?", a: "Creators, coaches, course sellers and B2B teams, mostly in finance, education, tech and personal brands." },
 ];
 
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "/contact";
+const BOOKING_URL = "/book";
 const Arrow = () => <span className="material-symbols-outlined text-[18px]">arrow_forward</span>;
 
 export default function Home() {

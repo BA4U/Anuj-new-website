@@ -136,7 +136,7 @@ export default function FreeToolsPage() {
               The tools are the free version. Book a call if you want me to manage your content, editing, and channel growth end-to-end.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <Link href="/contact" className="btn btn-glow inline-flex items-center gap-2">
+              <Link href="/book" className="btn btn-glow inline-flex items-center gap-2">
                 Book a strategy call
                 <span className="material-symbols-outlined text-base">event</span>
               </Link>

@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 // Owner must set NEXT_PUBLIC_BOOKING_URL (e.g. a Calendly link) to enable the
 // "Book a call" variant. Until then the A/B test falls back to the form only.
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
+const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://cal.com/anuj-4u/15min";
 
 const SERVICE_MAP: Record<string, string> = {
   engine: "Growth Engine Retainer ($3,200/mo)",
