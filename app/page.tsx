@@ -541,9 +541,22 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 2-Line Center-Aligned Headline with Official Brand Logos */}
+          {/* 2-Line Center-Aligned Headline with Inline Profile Photo & Official Brand Logos */}
           <h1 className="text-[34px] sm:text-[50px] md:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.14] max-w-4xl mb-5 text-on-surface flex flex-col items-center">
-            <span>I Build Your Presence</span>
+            <span className="inline-flex items-center justify-center gap-x-[0.22em] flex-wrap">
+              <span>I</span>
+              <span className="inline-block w-[0.95em] h-[0.95em] rounded-full overflow-hidden ring-2 ring-primary/25 shadow-[0_8px_24px_-6px_rgba(73,54,230,0.45)] align-middle shrink-0">
+                <Image
+                  src="/anuj-logo.jpg"
+                  alt="Anuj Mishra"
+                  width={64}
+                  height={64}
+                  className="w-full h-full object-cover object-top"
+                  priority
+                />
+              </span>
+              <span>Build Your Presence</span>
+            </span>
             <span className="inline-flex flex-wrap items-center justify-center gap-x-[0.26em]">
               <span>&amp; Authority on</span>
               <span

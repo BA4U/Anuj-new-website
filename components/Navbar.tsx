@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
@@ -37,14 +38,22 @@ export default function Navbar() {
       }`}
     >
       <div className="flex justify-between items-center px-5 sm:px-6 lg:px-10 xl:px-14 h-[68px] w-full max-w-[1240px] mx-auto">
-        {/* Clean Name Wordmark */}
+        {/* Profile Logo + Bold Name Wordmark */}
         <Link
           href="/"
-          className="flex items-center group shrink-0"
+          className="flex items-center gap-2.5 group shrink-0"
           aria-label="Anuj Mishra, home"
         >
-          <span className="font-serif-accent text-[22px] font-extrabold leading-none tracking-[-0.035em] text-[#111111] transition-opacity group-hover:opacity-80">
-            Anuj <span className="font-semibold text-[#111111]/80">Mishra</span><span className="gradient-text">.</span>
+          <Image
+            src="/anuj-logo.jpg"
+            alt="Anuj Mishra"
+            width={34}
+            height={34}
+            className="w-8 h-8 rounded-full object-cover object-top ring-2 ring-primary/20 shadow-sm shrink-0"
+            priority
+          />
+          <span className="font-serif-accent text-[21px] font-extrabold leading-none tracking-[-0.03em] text-[#111111] transition-opacity group-hover:opacity-80">
+            Anuj Mishra
           </span>
         </Link>
 

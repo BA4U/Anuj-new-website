@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import BrandIcon from "@/components/BrandIcon";
 
 const socials: { name: string; href: string; icon: string }[] = [
@@ -30,9 +31,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 mb-12">
           {/* Brand */}
           <div className="md:col-span-5 text-center md:text-left flex flex-col items-center md:items-start">
-            <Link href="/" className="inline-block mb-4">
-              <span className="font-serif-accent text-[22px] font-extrabold leading-none tracking-[-0.035em] text-white">
-                Anuj <span className="font-semibold text-white/80">Mishra</span><span className="gradient-text">.</span>
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-4">
+              <Image
+                src="/anuj-logo.jpg"
+                alt="Anuj Mishra"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full object-cover object-top ring-2 ring-white/20 shrink-0"
+              />
+              <span className="font-serif-accent text-[21px] font-extrabold leading-none tracking-[-0.03em] text-white">
+                Anuj Mishra
               </span>
             </Link>
             <p className="text-[15px] leading-relaxed text-white/55 max-w-sm mb-6">

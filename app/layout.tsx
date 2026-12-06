@@ -54,10 +54,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/anuj-logo.jpg", type: "image/jpeg" },
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/icon.svg" }],
+    apple: [{ url: "/anuj-logo.jpg" }],
   },
   manifest: "/manifest.webmanifest",
 };
