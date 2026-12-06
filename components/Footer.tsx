@@ -31,8 +31,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-5 text-center md:text-left flex flex-col items-center md:items-start">
             <Link href="/" className="inline-block mb-4">
-              <span className="font-serif-accent italic text-[26px] leading-none text-white tracking-[-0.01em]">
-                Anuj Mishra<span className="gradient-text">.</span>
+              <span className="font-serif-accent text-[22px] font-extrabold leading-none tracking-[-0.035em] text-white">
+                Anuj <span className="font-semibold text-white/80">Mishra</span><span className="gradient-text">.</span>
               </span>
             </Link>
             <p className="text-[15px] leading-relaxed text-white/55 max-w-sm mb-6">

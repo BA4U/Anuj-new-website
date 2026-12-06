@@ -122,6 +122,12 @@ const TOOLKIT = [
     icon: "brush",
   },
   {
+    name: "Claude AI & AI Video Tools",
+    category: "AI-Assisted Workflows & Editing",
+    desc: "Using Claude and AI-assisted editing tools for faster hook ideation, script structuring, transcript cutting, and content repurposing.",
+    icon: "auto_awesome",
+  },
+  {
     name: "YouTube Studio & Retention AI",
     category: "Analytics & Drop-Off Diagnostics",
     desc: "Analyzing second-by-second audience retention curves to eliminate drop-off points before the next upload.",
@@ -150,11 +156,12 @@ export default function AboutPage() {
         "5+ years scaling YouTube channels, video retention, and content operations for creators and founders worldwide.",
       knowsAbout: [
         "YouTube Channel Management",
-        "Video Editing",
+        "AI-Assisted Video Editing",
+        "Claude AI Content Workflows",
         "Viewer Retention Pacing",
         "Thumbnail Design & A/B Testing",
         "SaaS Product Demo Videos",
-        "LinkedIn Thought Leadership",
+        "LinkedIn Content Strategy",
         "DaVinci Resolve",
         "Descript",
       ],
@@ -205,7 +212,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>
-                <span><strong className="text-on-surface">Editing &amp; Packaging:</strong> High-retention YouTube videos, Shorts/Reels, Podcasts, and click-worthy thumbnails.</span>
+                <span><strong className="text-on-surface">Editing, Packaging &amp; AI Tools:</strong> High-retention YouTube, Shorts, and Podcasts edited with modern AI tools (Claude, Descript, DaVinci) and click-worthy thumbnails.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">check_circle</span>

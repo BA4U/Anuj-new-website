@@ -11,8 +11,20 @@ export const metadata: Metadata = {
     default: "Anuj Mishra | Social Media & Video Growth Specialist",
     template: "%s | Anuj Mishra",
   },
-  description: "Maximize Reach & Revenue with Expert Social Media Strategy, Video Editing (Descript, DaVinci Resolve), YouTube Management & Growth Marketing by Anuj Mishra.",
-  keywords: ["Anuj Mishra", "Video Editing", "Social Media Management", "YouTube Management", "Canva Design", "Google Ads", "Growth Marketing"],
+  description: "I build your presence and authority on YouTube, Instagram, LinkedIn, and Podcasts—combining high-retention video editing, AI-assisted workflows (Claude & Descript), thumbnails, and channel growth.",
+  keywords: [
+    "Anuj Mishra",
+    "YouTube Video Editor",
+    "AI Video Editing",
+    "Claude AI Content Workflow",
+    "Social Media Management",
+    "YouTube Channel Management",
+    "Podcast Video Editor",
+    "LinkedIn Content Strategist",
+    "DaVinci Resolve Editor",
+    "Descript Editor",
+    "Thumbnail Designer",
+  ],
   authors: [{ name: "Anuj Mishra" }],
   creator: "Anuj Mishra",
   alternates: {
@@ -22,22 +34,22 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Anuj Mishra",
     locale: "en_US",
-    title: "Anuj Mishra | Video Editing, YouTube & Social Media Growth",
-    description: "I help creators, founders, and brands build presence and authority on YouTube, Instagram, LinkedIn, and Podcasts.",
+    title: "Anuj Mishra | Video Editing, AI Workflows & Social Growth",
+    description: "I build your presence and authority on YouTube, Instagram, LinkedIn, and Podcasts. 540+ videos edited, 100M+ views generated, 45+ creators & brands served.",
     url: "https://anuj4u.in",
     images: [
       {
         url: "/api/og",
         width: 1200,
         height: 630,
-        alt: "Anuj Mishra - Video Editor and Growth Marketer",
+        alt: "Anuj Mishra - Video Producer & Social Growth Partner",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anuj Mishra | Portfolio",
-    description: "I help creators and brands scale through data-driven content, video editing, and conversion-focused ad management.",
+    title: "Anuj Mishra | Video Editing, AI Workflows & Social Growth",
+    description: "I build your presence and authority on YouTube, Instagram, LinkedIn, and Podcasts.",
     images: ["/api/og"],
   },
   icons: {
@@ -60,7 +72,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

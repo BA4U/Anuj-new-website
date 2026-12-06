@@ -43,8 +43,8 @@ export default function Navbar() {
           className="flex items-center group shrink-0"
           aria-label="Anuj Mishra, home"
         >
-          <span className="font-serif-accent italic text-[28px] leading-none text-[#111111] tracking-[-0.01em] transition-opacity group-hover:opacity-80">
-            Anuj Mishra<span className="gradient-text">.</span>
+          <span className="font-serif-accent text-[22px] font-extrabold leading-none tracking-[-0.035em] text-[#111111] transition-opacity group-hover:opacity-80">
+            Anuj <span className="font-semibold text-[#111111]/80">Mishra</span><span className="gradient-text">.</span>
           </span>
         </Link>
 
