@@ -76,8 +76,66 @@ const FAQS = [
   },
 ];
 
+const GOALS = [
+  { id: "views", label: "More Views & Subscribers", icon: "trending_up" },
+  { id: "leads", label: "Inbound Leads & Clients", icon: "ads_click" },
+  { id: "ctr", label: "Higher CTR & Thumbnails", icon: "imagesmode" },
+  { id: "shorts", label: "Scale Shorts & Reels", icon: "bolt" },
+] as const;
+
+type GoalId = (typeof GOALS)[number]["id"];
+
+function getGoalPlaybook(goal: GoalId, channelName: string, topic?: string, latestTitle?: string) {
+  const niche = topic ? `#${topic}` : "your niche";
+  if (goal === "leads") {
+    return {
+      title: `Client Acquisition Playbook for ${channelName}`,
+      summary: `Turn ${niche} viewers into booked calls by pairing problem-aware tutorials with a clear mid-roll & pinned-comment CTA.`,
+      actions: [
+        "Open every tutorial with the exact business outcome your ideal client wants.",
+        "Add a 15-second mid-roll bridge pointing to a free resource or booking link.",
+        "Pin a comment on your top 5 videos linking to your calendar or lead magnet.",
+      ],
+    };
+  }
+  if (goal === "ctr") {
+    return {
+      title: `CTR & Packaging Upgrade for ${channelName}`,
+      summary: latestTitle
+        ? `Tighten curiosity gaps on uploads like "${latestTitle.slice(0, 42)}..." so viewers immediately feel the stakes before clicking.`
+        : `Pair 3-word visual thumbnails with outcome-driven titles to lift browse & suggested click-through rate.`,
+      actions: [
+        "Keep thumbnail text to 2–4 high-contrast words that complement—not repeat—the title.",
+        "Test 2 thumbnail concepts per upload using YouTube's Test & Compare feature.",
+        "Front-load numbers, timeframes, or clear contrasts in the first 45 characters of your title.",
+      ],
+    };
+  }
+  if (goal === "shorts") {
+    return {
+      title: `Shorts & Multi-Platform System for ${channelName}`,
+      summary: `Extract 3–4 punchy vertical clips from every long-form upload in ${niche} to feed YouTube Shorts, Instagram Reels, and LinkedIn.`,
+      actions: [
+        "Start every Short with a 2-second visual or spoken pattern interrupt—never a greeting.",
+        "Use clean kinetic captions and tight 1.5-second pacing cuts to hold 80%+ retention.",
+        "Link each Short back to the full long-form episode via Related Video.",
+      ],
+    };
+  }
+  return {
+    title: `Audience & Algorithm Momentum for ${channelName}`,
+    summary: `Double down on proven ${niche} topics and eliminate early 30-second intro drop-off to trigger wider browse recommendations.`,
+    actions: [
+      "Deliver on the title's promise within the first 20 seconds—skip channel intros.",
+      "Repeat formats from your top-performing recent uploads with fresh angles.",
+      "Maintain a predictable weekly upload cadence with cohesive packaging.",
+    ],
+  };
+}
+
 export default function YouTubeFunnelPage() {
   const [channelUrl, setChannelUrl] = useState("");
+  const [selectedGoal, setSelectedGoal] = useState<GoalId>("views");
   const [urlError, setUrlError] = useState("");
   const [pageState, setPageState] = useState<"input" | "analyzing" | "preview">("input");
   const [analysisStep, setAnalysisStep] = useState(0);
@@ -89,6 +147,7 @@ export default function YouTubeFunnelPage() {
   const [sentMode, setSentMode] = useState<"plan" | "review">("plan");
   const [honey, setHoney] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [inspectedChannel, setInspectedChannel] = useState<InspectedChannel | null>(null);
 
   const handleAnalyze = async (e: React.FormEvent) => {
@@ -177,6 +236,35 @@ export default function YouTubeFunnelPage() {
   const weakestFactor = inspectedChannel?.factors?.length
     ? [...inspectedChannel.factors].sort((a, b) => a.score - b.score)[0]
     : null;
+  const goalPlaybook = inspectedChannel
+    ? getGoalPlaybook(
+        selectedGoal,
+        inspectedChannel.name,
+        inspectedChannel.detectedTopics?.[0],
+        latestUploadTitle
+      )
+    : null;
+
+  const handleCopySummary = () => {
+    if (!inspectedChannel) return;
+    const lines = [
+      `YouTube Channel Audit: ${inspectedChannel.name} (${inspectedChannel.handle})`,
+      typeof inspectedChannel.overallScore === "number"
+        ? `Overall Score: ${inspectedChannel.overallScore}/100`
+        : "",
+      `Focus Goal: ${GOALS.find((g) => g.id === selectedGoal)?.label}`,
+      weakestFactor
+        ? `Priority #1 Fix: ${weakestFactor.label} (${weakestFactor.score}/100) — ${weakestFactor.insight}`
+        : "",
+      goalPlaybook ? `Next Steps:\n- ${goalPlaybook.actions.join("\n- ")}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    navigator.clipboard?.writeText(lines).then(() => {
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2500);
+    });
+  };
 
   return (
     <div className="relative overflow-hidden min-h-screen w-full">
@@ -296,6 +384,32 @@ export default function YouTubeFunnelPage() {
                     )}
                   </div>
 
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary mb-2.5">
+                      What is your #1 goal right now?
+                    </p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {GOALS.map((g) => {
+                        const active = selectedGoal === g.id;
+                        return (
+                          <button
+                            key={g.id}
+                            type="button"
+                            onClick={() => setSelectedGoal(g.id)}
+                            className={`flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border text-left transition-all ${
+                              active
+                                ? "bg-primary/10 text-primary border-primary/40 shadow-sm"
+                                : "bg-white/70 text-on-surface-variant border-black/[0.08] hover:border-primary/30"
+                            }`}
+                          >
+                            <span className="material-symbols-outlined text-[16px] shrink-0">{g.icon}</span>
+                            <span className="truncate">{g.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <button
                     type="submit"
                     disabled={!channelUrl.trim()}
@@ -397,9 +511,32 @@ export default function YouTubeFunnelPage() {
             <h2 className="text-[26px] md:text-[38px] display text-on-surface mb-2">
               {inspectedChannel ? `Audit Report: ${inspectedChannel.name}` : "Your Channel Audit"}
             </h2>
-            <p className="text-sm text-on-surface-variant max-w-xl mx-auto">
-              Generated from your public uploads. Enter your email below to receive the full 30-day action plan.
+            <p className="text-sm text-on-surface-variant max-w-xl mx-auto mb-4">
+              Tailored to your goal (<strong>{GOALS.find((g) => g.id === selectedGoal)?.label}</strong>) using your public uploads.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="btn btn-secondary text-xs py-2 px-4 inline-flex items-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-[15px]">
+                  {copiedSummary ? "check" : "content_copy"}
+                </span>
+                {copiedSummary ? "Copied Summary" : "Copy Audit Summary"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPageState("input");
+                  setInspectedChannel(null);
+                  setEmailState("idle");
+                }}
+                className="text-xs font-semibold text-primary hover:underline px-3 py-2"
+              >
+                Audit another channel
+              </button>
+            </div>
           </div>
 
           {/* 1. Channel Summary + Overall Score */}
@@ -471,6 +608,55 @@ export default function YouTubeFunnelPage() {
                   <span className="text-xs font-bold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-200 shrink-0">
                     {inspectedChannel.topVideo.views.toLocaleString()} views
                   </span>
+                </div>
+              )}
+
+              {/* Goal-Personalized Action Playbook */}
+              {goalPlaybook && (
+                <div className="rounded-2xl bg-primary/[0.04] border border-primary/15 p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                      {goalPlaybook.title}
+                    </p>
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-primary border border-primary/15">
+                      Personalized
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    {goalPlaybook.summary}
+                  </p>
+                  <ul className="space-y-1.5 pt-1">
+                    {goalPlaybook.actions.map((act) => (
+                      <li key={act} className="flex items-start gap-2 text-xs text-on-surface">
+                        <span className="material-symbols-outlined text-primary text-[15px] mt-0.5 shrink-0">
+                          check_circle
+                        </span>
+                        <span>{act}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Recent Uploads Scanned */}
+              {inspectedChannel.recentVideos.length > 0 && (
+                <div>
+                  <p className="eyebrow mb-2.5">Recent Uploads Scanned</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {inspectedChannel.recentVideos.slice(0, 4).map((vid, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl bg-white/70 border border-black/[0.06] px-3.5 py-2.5 flex items-center justify-between gap-2"
+                      >
+                        <p className="text-xs font-medium text-on-surface truncate">{vid.title}</p>
+                        {typeof vid.views === "number" && (
+                          <span className="text-[11px] font-mono text-on-surface-variant shrink-0">
+                            {vid.views.toLocaleString()}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 

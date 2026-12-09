@@ -22,7 +22,7 @@ interface RequestBody {
 
 // ─── AI: Gemini Content Generation ───────────────────────────────────────────
 function buildPrompt(body: RequestBody): string {
-  const platform = body.platform || "Reels & YouTube Shorts";
+  const platform = body.platform || "Instagram Reels & YouTube Shorts";
   return `You are an elite short-form video hook writer (the kind who writes hooks for 10M+ follower accounts).
 Niche: ${body.niche}
 Platform: ${platform}
@@ -33,7 +33,7 @@ Return ONLY a valid JSON array with no markdown, no explanation, no code fences:
 [
   {
     "hook": "The exact first line spoken or on-screen text (max 18 words, punchy, no hashtags)",
-    "format": "Reel | Short | TikTok",
+    "format": "Instagram Reel | YouTube Short",
     "angle": "Curiosity | Controversy | Story | List | Result | Question | Myth-Bust | Behind-the-Scenes | Pattern-Interrupt",
     "caption": "A matching 1-line on-screen caption or overlay suggestion (max 12 words)"
   }
@@ -60,7 +60,7 @@ function generateMockContent(body: RequestBody): HookTemplate[] {
     "Behind-the-Scenes",
     "Pattern-Interrupt",
   ];
-  const formats = ["Reel", "Short", "TikTok"];
+  const formats = ["Instagram Reel", "YouTube Short", "LinkedIn Clip"];
 
   const templates = [
     `Stop scrolling, this ${niche} mistake is costing you followers`,
