@@ -272,11 +272,13 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TOOLKIT.map((tool) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+            {TOOLKIT.map((tool, idx) => (
               <div
                 key={tool.name}
-                className="card-glow spotlight rounded-2xl p-6 border border-white/60 shadow-sm hover:shadow-[0_20px_45px_-15px_rgba(73,54,230,0.3)] transition-all duration-300"
+                className={`card-glow spotlight rounded-2xl p-6 border border-white/60 shadow-sm hover:shadow-[0_20px_45px_-15px_rgba(73,54,230,0.3)] transition-all duration-300 ${
+                  idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
+                }`}
               >
                 <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/15 to-primary/5 text-primary flex items-center justify-center mb-4 shadow-sm">
                   <span className="material-symbols-outlined text-2xl">{tool.icon}</span>

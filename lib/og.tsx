@@ -6,7 +6,7 @@ export const ogContentType = "image/png";
 export function OgImage({
   title,
   subtitle = "YouTube · Instagram · LinkedIn · Podcasts",
-  eyebrow = "Anuj Mishra.",
+  eyebrow = "Anuj Mishra",
 }: {
   title: string;
   subtitle?: string;
