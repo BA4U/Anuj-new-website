@@ -53,10 +53,7 @@ export const metadata: Metadata = {
     images: ["/api/og"],
   },
   icons: {
-    icon: [
-      { url: "/anuj-logo.jpg", type: "image/jpeg" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/anuj-logo.jpg", type: "image/jpeg" }],
     apple: [{ url: "/anuj-logo.jpg" }],
   },
   manifest: "/manifest.webmanifest",

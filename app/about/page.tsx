@@ -52,10 +52,10 @@ const TIMELINE: TimelineEvent[] = [
   {
     period: "Sept 2026 – Present",
     role: "Independent Content & Growth Freelancer",
-    highlight: "Currently Freelancing",
+    highlight: "Currently Freelancing · AI & Content Systems",
     description:
-      "Partnering directly with select creators, founders, and brands on video editing, scripting, thumbnails, LinkedIn content, and end-to-end channel growth.",
-    tags: ["YouTube & Shorts", "LinkedIn Content", "Script & Story", "Freelancing"],
+      "Partnering directly with select creators, founders, and brands on video editing, scripting, thumbnails, and LinkedIn content. I work heavily with Claude Code and modern AI tools to build custom automations, speed up creative workflows, cut production time, and ship high-retention content consistently.",
+    tags: ["Claude Code & AI", "AI Automations", "YouTube & Shorts", "LinkedIn Content"],
     icon: "rocket_launch",
   },
   {
@@ -98,10 +98,10 @@ const TIMELINE: TimelineEvent[] = [
 
 const TOOLKIT = [
   {
-    name: "DaVinci Resolve Studio",
-    category: "Color & High-End Assembly",
-    desc: "Used for seamless multi-camera sync, color grading, tactile motion curves, and precision retention pacing.",
-    icon: "video_settings",
+    name: "Claude AI, Claude Code & AI Video Tools",
+    category: "AI-Assisted Workflows & Automations",
+    desc: "Building custom automations with Claude Code and using AI video tools for faster hook ideation, script structuring, transcript cutting, and reducing production time.",
+    icon: "auto_awesome",
   },
   {
     name: "Descript",
@@ -110,34 +110,22 @@ const TOOLKIT = [
     icon: "record_voice_over",
   },
   {
-    name: "Premiere Pro & After Effects",
-    category: "Motion & UI Animation",
-    desc: "Custom title cards, UI zooms, cursor smoothing, and 3D mockups for SaaS product walkthroughs.",
-    icon: "animation",
+    name: "DaVinci Resolve Studio",
+    category: "Color & High-End Assembly",
+    desc: "Used for seamless multi-camera sync, color grading, tactile motion curves, and precision retention pacing.",
+    icon: "video_settings",
   },
   {
-    name: "Photoshop & Canva Pro",
+    name: "Canva Pro",
     category: "Thumbnail Packaging",
-    desc: "Crafting high-contrast visual hooks, facial cutouts, and readable typography that boost CTR by 13-15%.",
+    desc: "Crafting high-contrast visual hooks, clean layouts, and readable typography that boost CTR by 13–15%.",
     icon: "brush",
-  },
-  {
-    name: "Claude AI & AI Video Tools",
-    category: "AI-Assisted Workflows & Editing",
-    desc: "Using Claude and AI-assisted editing tools for faster hook ideation, script structuring, transcript cutting, and content repurposing.",
-    icon: "auto_awesome",
   },
   {
     name: "YouTube Studio & Retention AI",
     category: "Analytics & Drop-Off Diagnostics",
     desc: "Analyzing second-by-second audience retention curves to eliminate drop-off points before the next upload.",
     icon: "insights",
-  },
-  {
-    name: "Frame.io & Notion",
-    category: "Frictionless Client Workspace",
-    desc: "Timestamped video reviews and editorial calendars so handoffs take minutes, not back-and-forth emails.",
-    icon: "fact_check",
   },
 ];
 
@@ -246,17 +234,12 @@ export default function AboutPage() {
             <div className="relative aspect-[4/5] rounded-[30px] overflow-hidden border border-white/70 bg-surface-container shadow-[0_30px_70px_-20px_rgba(73,54,230,0.5)]">
               <Image
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAONq_-LpwLrjyzi_TMnOoIPeIcZ04gIKRPw3fCV_qXZgnCjM4RQf4LG1WlprBdUN2f5R9C4a835k1yK0KWjOE6rB--wLfc277mjI7w2Hc8caPWC5df-o_cL88SOhdo2QCBzsvzUQ3DCgwIPSBk69Ig9xxhJlx0YERJx6KbCY3NICthAi9jb99FKXTxJ6s30R1-GFRfP8dPp2FllUSrzKZO_zEpQfDn2dyXm0_NKNHe0MGlnDZ4i9EwBnW5rw9enozwcNQHwpdEX4Li_N8"
-                alt="Anuj Mishra - Solo YouTube Growth Partner & High-Retention Video Editor"
+                alt="Anuj Mishra"
                 fill
                 sizes="(max-width: 768px) 80vw, 340px"
                 className="object-cover object-top"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 text-center bg-black/60 backdrop-blur-md rounded-2xl py-2.5 px-3 border border-white/15 shadow-xl">
-                <p className="text-white font-bold text-xs sm:text-sm">Anuj Mishra</p>
-                <p className="text-[11px] text-purple-200">YouTube Growth Partner &amp; Editor</p>
-              </div>
             </div>
           </div>
         </section>
