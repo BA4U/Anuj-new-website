@@ -114,7 +114,7 @@ function planEmailHtml(
   whatsWorking: string[] = [],
   problemsFound: string[] = []
 ) {
-  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://anuj4u.in/contact?service=content-engine";
+  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://anuj4u.in/book";
   const weakestFactorLabel =
     [...channel.factors].sort((a, b) => a.score - b.score)[0]?.label || "Title & Packaging CTR";
   const rows = plan
@@ -243,7 +243,7 @@ function buildTitleSuggestions(channel: YouTubeChannelData): TitleIdea[] {
 }
 
 function reviewEmailHtml(channel: YouTubeChannelData, channelUrl: string) {
-  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://anuj4u.in/contact?service=content-engine";
+  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://anuj4u.in/book";
   const sortedFactors = [...channel.factors].sort((a, b) => a.score - b.score);
   const weakest = sortedFactors[0];
   const strongFactors = channel.factors.filter((f) => f.score >= 75);
@@ -370,6 +370,55 @@ export async function POST(request: NextRequest) {
       auditSummary = typeof aiResponse.auditSummary === "string" ? aiResponse.auditSummary : "";
       whatsWorking = Array.isArray(aiResponse.whatsWorking) ? aiResponse.whatsWorking : [];
       problemsFound = Array.isArray(aiResponse.problemsFound) ? aiResponse.problemsFound : [];
+    }
+
+    // Data-driven fallback if Gemini is unavailable so creator still receives a real 30-day plan
+    if (!Array.isArray(plan) || plan.length < 7) {
+      const sortedFactors = [...channel.factors].sort((a, b) => a.score - b.score);
+      const weakest = sortedFactors[0];
+      const strongest = sortedFactors[sortedFactors.length - 1];
+      const topic = channel.detectedTopics[0] || "your niche";
+      const latestTitle = channel.recentVideos[0]?.title || `your latest ${topic} video`;
+      const secondTitle = channel.recentVideos[1]?.title || `your top ${topic} upload`;
+
+      whatsWorking = [
+        strongest
+          ? `${strongest.label} (${strongest.score}/100): ${strongest.insight}`
+          : `Active ${topic} positioning on ${channel.name}`,
+        channel.topVideo
+          ? `Strong audience interest on "${channel.topVideo.title}" (${channel.topVideo.views.toLocaleString()} views).`
+          : `Consistent focus around ${topic}.`,
+      ];
+      problemsFound = [
+        weakest
+          ? `${weakest.label} (${weakest.score}/100): ${weakest.insight}`
+          : `Packaging and early-retention optimization needed on recent uploads.`,
+        `Tightening your first 30 seconds and pairing 2–4 word thumbnails with outcome-driven titles will lift browse CTR.`,
+      ];
+      auditSummary = `${channel.name} scored ${channel.overallScore}/100 overall. Your strongest lever is ${strongest?.label || "topic focus"}, while ${weakest?.label || "packaging & CTR"} is the #1 bottleneck to fix over the next 30 days.`;
+
+      const pillars = ["Retention", "Packaging", "Discovery", "Audience", "Consistency"];
+      const types = ["Hook Fix", "Thumbnail + Title", "New Video", "Shorts", "Audit"];
+      plan = Array.from({ length: 30 }, (_, idx) => {
+        const day = idx + 1;
+        const focusTitle = idx % 2 === 0 ? latestTitle : secondTitle;
+        return {
+          day,
+          type: types[idx % types.length],
+          pillar: pillars[idx % pillars.length],
+          fix:
+            day === 1
+              ? `Audit the first 30 seconds of "${focusTitle.slice(0, 48)}" and cut any intro greeting before the payoff.`
+              : `Publish or optimize a ${topic} piece with a clear curiosity gap in the title and 2–4 word thumbnail text.`,
+          title_ideas: [
+            `How to Master ${topic} Without the Usual Mistakes`,
+            `I Tested This ${topic} Workflow — Here Is What Actually Worked`,
+          ],
+          thumbnail_direction: `High-contrast subject close-up + clean 3-word overlay complementing the title (no repeated words).`,
+          why: `Stronger 30-second retention and higher browse CTR signal YouTube to push ${channel.name} to new viewers.`,
+          metric_to_watch: idx % 2 === 0 ? "First 30s retention (target 65%+)" : "Browse & Suggested CTR",
+        };
+      });
     }
 
     const hasPlan = Array.isArray(plan) && plan.length >= 7;

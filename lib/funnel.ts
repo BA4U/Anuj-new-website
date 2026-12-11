@@ -25,7 +25,7 @@ export interface FunnelEmailParams {
   fromName?: string;
 }
 
-export const GEMINI_DEFAULT_MODEL = "gemini-1.5-flash";
+export const GEMINI_DEFAULT_MODEL = "gemini-2.5-flash";
 
 // ─── AI: Gemini Content Generation ───────────────────────────────────────────
 /**
