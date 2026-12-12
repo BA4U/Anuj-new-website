@@ -159,18 +159,21 @@ function planEmailHtml(
     .slice(0, 7)
     .map(
       (d, idx) => `
-    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:10px;background:#ffffff;">
-      <div style="font-size:11px;font-weight:700;color:#4936e6;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;">
+    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:12px;background:#ffffff;">
+      <div style="font-size:11px;font-weight:700;color:#4936e6;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;">
         Priority ${idx + 1} · ${escapeHtml(d.type)} (${escapeHtml(d.pillar)})
       </div>
-      <div style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.45;margin-bottom:6px;">${escapeHtml(d.fix)}</div>
-      ${
-        d.title_ideas?.length
-          ? `<div style="font-size:12.5px;color:#334155;margin-bottom:4px;"><b>Title options:</b> ${d.title_ideas.map((t) => `&ldquo;${escapeHtml(t)}&rdquo;`).join(" &nbsp;·&nbsp; ")}</div>`
-          : ""
-      }
-      <div style="font-size:12.5px;color:#475569;margin-bottom:4px;"><b>Packaging / Execution:</b> ${escapeHtml(d.thumbnail_direction)}</div>
-      <div style="font-size:12px;color:#64748b;"><b>Why it matters:</b> ${escapeHtml(d.why)} &nbsp;|&nbsp; <b>Track:</b> ${escapeHtml(d.metric_to_watch)}</div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.65;">
+        <li style="margin-bottom:4px;"><b>What should you do?</b> ${escapeHtml(d.fix)}</li>
+        <li style="margin-bottom:4px;"><b>Why does this matter?</b> ${escapeHtml(d.why)}</li>
+        ${
+          d.title_ideas?.length
+            ? `<li style="margin-bottom:4px;"><b>Title ideas to test:</b> ${d.title_ideas.map((t) => `&ldquo;${escapeHtml(t)}&rdquo;`).join(" &nbsp;|&nbsp; ")}</li>`
+            : ""
+        }
+        <li style="margin-bottom:4px;"><b>Packaging / execution:</b> ${escapeHtml(d.thumbnail_direction)}</li>
+        <li><b>What metric to track?</b> ${escapeHtml(d.metric_to_watch)}</li>
+      </ul>
     </div>`
     )
     .join("");
@@ -179,10 +182,35 @@ function planEmailHtml(
     ? `<img src="${escapeHtml(channel.avatar)}" alt="${escapeHtml(channel.name)}" style="width:48px;height:48px;border-radius:50%;border:1px solid #e2e8f0;object-fit:cover;" />`
     : "";
 
+  const strongestFactor = sortedFactors[sortedFactors.length - 1];
+  const weakestFactor = sortedFactors[0];
+  const qaOverviewHtml = `
+    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;margin-bottom:16px;background:#f8fafc;">
+      <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Q&amp;A Audit Summary</p>
+      <ul style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.65;">
+        <li style="margin-bottom:5px;"><b>How is the channel rated overall?</b> ${channel.overallScore}/100 (Grade ${grade}) based on ${channel.recentVideos.length} recent uploads.</li>
+        ${
+          strongestFactor
+            ? `<li style="margin-bottom:5px;"><b>What is the strongest area?</b> ${escapeHtml(strongestFactor.label)} (${strongestFactor.score}/100) — ${escapeHtml(strongestFactor.metric)}.</li>`
+            : ""
+        }
+        ${
+          weakestFactor
+            ? `<li style="margin-bottom:5px;"><b>What is the #1 bottleneck?</b> ${escapeHtml(weakestFactor.label)} (${weakestFactor.score}/100) — ${escapeHtml(weakestFactor.insight)}</li>`
+            : ""
+        }
+        ${
+          bestRecent && lowestRecent && bestRecent.title !== lowestRecent.title
+            ? `<li><b>How wide is the view gap?</b> Top upload &ldquo;${escapeHtml(bestRecent.title)}&rdquo; hit <b>${(bestRecent.views ?? 0).toLocaleString()} views</b> vs. <b>${(lowestRecent.views ?? 0).toLocaleString()} views</b> on &ldquo;${escapeHtml(lowestRecent.title)}&rdquo;.</li>`
+            : ""
+        }
+      </ul>
+    </div>`;
+
   const strengthsHtml =
     whatsWorking.length > 0
       ? `<div style="border-left:3px solid #059669;background:#f8fafc;padding:12px 16px;margin-bottom:14px;">
-          <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#047857;text-transform:uppercase;letter-spacing:0.8px;">What Is Working (Keep Doing This)</p>
+          <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#047857;text-transform:uppercase;letter-spacing:0.8px;">Q: What Is Already Working Well?</p>
           <ul style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.6;">
             ${whatsWorking.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}
           </ul>
@@ -192,21 +220,14 @@ function planEmailHtml(
   const problemsHtml =
     problemsFound.length > 0
       ? `<div style="border-left:3px solid #dc2626;background:#f8fafc;padding:12px 16px;margin-bottom:18px;">
-          <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#b91c1c;text-transform:uppercase;letter-spacing:0.8px;">What Actually Needs Fixing</p>
+          <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#b91c1c;text-transform:uppercase;letter-spacing:0.8px;">Q: What Actually Needs Fixing?</p>
           <ul style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.6;">
             ${problemsFound.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
           </ul>
         </div>`
       : "";
 
-  const videoSpreadHtml =
-    bestRecent && lowestRecent && bestRecent.title !== lowestRecent.title
-      ? `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:18px;background:#f8fafc;">
-          <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Recent Upload Spread (${channel.recentVideos.length} Videos Analyzed)</p>
-          <p style="margin:0 0 5px;font-size:12.5px;color:#1e293b;"><b>Top performer:</b> &ldquo;${escapeHtml(bestRecent.title)}&rdquo; — <b>${(bestRecent.views ?? 0).toLocaleString()} views</b></p>
-          <p style="margin:0;font-size:12.5px;color:#475569;"><b>Lowest recent:</b> &ldquo;${escapeHtml(lowestRecent.title)}&rdquo; — <b>${(lowestRecent.views ?? 0).toLocaleString()} views</b></p>
-        </div>`
-      : "";
+  const videoSpreadHtml = "";
 
   const titleIdeasHtml =
     titleIdeas.length > 0
@@ -246,14 +267,7 @@ function planEmailHtml(
       </table>
     </div>
     <div style="padding:24px 28px;">
-      ${
-        auditSummary
-          ? `<div style="margin-bottom:18px;">
-          <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;">Analyst Verdict</p>
-          <p style="margin:0;font-size:14px;color:#1e293b;line-height:1.6;">${escapeHtml(auditSummary)}</p>
-        </div>`
-          : ""
-      }
+      ${qaOverviewHtml}
       ${strengthsHtml}
       ${problemsHtml}
       ${videoSpreadHtml}
