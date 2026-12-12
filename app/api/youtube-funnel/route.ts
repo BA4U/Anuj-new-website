@@ -583,7 +583,7 @@ export async function POST(request: NextRequest) {
       plan = fallbackActions;
     }
 
-    const hasPlan = Array.isArray(plan) && plan.length >= 7;
+    const hasPlan = Array.isArray(plan) && plan.length >= 3;
 
     // 3) Log verified lead with real channel details
     const sheetOk = await logLead({
