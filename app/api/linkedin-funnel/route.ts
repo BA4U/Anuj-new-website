@@ -127,13 +127,16 @@ async function sendEmail(
     throw new Error("EMAIL_NOT_CONFIGURED");
   }
 
-  const fromAddress = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+  const fromAddress = (process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev").trim();
   const adminBcc = process.env.ADMIN_EMAIL || undefined;
+  const formattedFrom = fromAddress.includes("<")
+    ? fromAddress
+    : `Anuj Mishra <${fromAddress}>`;
 
   const emailHtml = buildEmailHtml(toEmail, profile, content);
 
   const payload: Record<string, unknown> = {
-    from: `Anuj Mishra <${fromAddress}>`,
+    from: formattedFrom,
     to: [toEmail],
     reply_to: "contact@anuj4u.in",
     subject: `🚀 Your 30-Day LinkedIn Content Calendar (${profile.name})`,

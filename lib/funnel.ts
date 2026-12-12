@@ -103,11 +103,14 @@ export async function sendFunnelEmail(
     );
   }
 
-  const fromAddress = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+  const fromAddress = (process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev").trim();
   const adminBcc = process.env.ADMIN_EMAIL || undefined;
+  const formattedFrom = fromAddress.includes("<")
+    ? fromAddress
+    : `${params.fromName ?? "Anuj Mishra"} <${fromAddress}>`;
 
   const payload: Record<string, unknown> = {
-    from: `${params.fromName ?? "Anuj Mishra"} <${fromAddress}>`,
+    from: formattedFrom,
     to: [params.to],
     reply_to: params.replyTo ?? "contact@anuj4u.in",
     subject: params.subject,

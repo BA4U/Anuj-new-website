@@ -25,12 +25,13 @@ export async function sendEmail(opts: {
 }): Promise<string | null> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("EMAIL_NOT_CONFIGURED");
-  const from = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+  const rawFrom = (process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev").trim();
+  const from = rawFrom.includes("<") ? rawFrom : `Anuj Mishra <${rawFrom}>`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: `Anuj Mishra <${from}>`,
+      from,
       to: opts.to,
       reply_to: opts.replyTo || "contact@anuj4u.in",
       subject: opts.subject,
