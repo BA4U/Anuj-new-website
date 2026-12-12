@@ -232,10 +232,37 @@ export default function YouTubeFunnelPage() {
   };
 
   const latestUploadTitle = inspectedChannel?.recentVideos?.[0]?.title;
-  const secondUploadTitle = inspectedChannel?.recentVideos?.[1]?.title;
-  const weakestFactor = inspectedChannel?.factors?.length
-    ? [...inspectedChannel.factors].sort((a, b) => a.score - b.score)[0]
-    : null;
+  const sortedFactors = inspectedChannel?.factors?.length
+    ? [...inspectedChannel.factors].sort((a, b) => a.score - b.score)
+    : [];
+  const weakestFactor = sortedFactors[0] ?? null;
+  const strongFactors = sortedFactors.filter((f) => f.score >= 75);
+  const bottleneckFactors = sortedFactors.filter((f) => f.score < 75);
+  const videosWithViews = (inspectedChannel?.recentVideos ?? []).filter(
+    (v) => typeof v.views === "number"
+  );
+  const sortedVideosByViews = [...videosWithViews].sort(
+    (a, b) => (b.views ?? 0) - (a.views ?? 0)
+  );
+  const bestVideo = sortedVideosByViews[0] ?? inspectedChannel?.topVideo ?? null;
+  const lowestVideo =
+    sortedVideosByViews.length > 1
+      ? sortedVideosByViews[sortedVideosByViews.length - 1]
+      : null;
+
+  const overallGrade =
+    typeof inspectedChannel?.overallScore === "number"
+      ? inspectedChannel.overallScore >= 90
+        ? "A"
+        : inspectedChannel.overallScore >= 82
+        ? "B+"
+        : inspectedChannel.overallScore >= 74
+        ? "B"
+        : inspectedChannel.overallScore >= 65
+        ? "C+"
+        : "C"
+      : "—";
+
   const goalPlaybook = inspectedChannel
     ? getGoalPlaybook(
         selectedGoal,
@@ -269,11 +296,11 @@ export default function YouTubeFunnelPage() {
   return (
     <div className="relative overflow-hidden min-h-screen w-full">
       {/* Full-bleed Ambient Auroras (matching site Apple-glass theme) */}
-      <div className="aurora aurora-a w-[560px] h-[560px] -top-36 -left-36 opacity-45 pointer-events-none" />
-      <div className="aurora aurora-b w-[500px] h-[500px] top-1/4 -right-36 opacity-35 pointer-events-none" />
+      <div className="aurora aurora-a w-[560px] h-[560px] -top-36 -left-36 opacity-45 pointer-events-none print:hidden" />
+      <div className="aurora aurora-b w-[500px] h-[500px] top-1/4 -right-36 opacity-35 pointer-events-none print:hidden" />
 
       {/* HERO */}
-      <section className="relative pt-10 md:pt-14 pb-8 px-5 sm:px-6 lg:px-10 max-w-[1140px] mx-auto">
+      <section className="relative pt-10 md:pt-14 pb-8 px-5 sm:px-6 lg:px-10 max-w-[1140px] mx-auto print:hidden">
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary font-semibold text-xs tracking-wide uppercase mb-6">
             <BrandIcon brand="youtube" size={18} />
@@ -514,7 +541,15 @@ export default function YouTubeFunnelPage() {
             <p className="text-sm text-on-surface-variant max-w-xl mx-auto mb-4">
               Tailored to your goal (<strong>{GOALS.find((g) => g.id === selectedGoal)?.label}</strong>) using your public uploads.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 print:hidden">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold py-2 px-4 transition-colors"
+              >
+                <span className="material-symbols-outlined text-[15px]">picture_as_pdf</span>
+                Save as PDF
+              </button>
               <button
                 type="button"
                 onClick={handleCopySummary}
@@ -539,195 +574,256 @@ export default function YouTubeFunnelPage() {
             </div>
           </div>
 
-          {/* 1. Channel Summary + Overall Score */}
+          {/* 1. Structured PDF-Style Channel Audit Report */}
           {inspectedChannel && (
-            <div className="card-glow spotlight rounded-[28px] p-6 sm:p-8 border border-white/80 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 border-b border-black/[0.06]">
+            <article className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print:border-0 print:shadow-none">
+              {/* Document Header */}
+              <div className="px-6 sm:px-8 py-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-slate-50/70">
                 <div className="flex items-center gap-4 min-w-0">
                   {inspectedChannel.avatar ? (
                     <Image
                       src={inspectedChannel.avatar}
                       alt={inspectedChannel.name}
-                      width={64}
-                      height={64}
-                      className="w-16 h-16 rounded-full object-cover ring-2 ring-white shadow-md shrink-0"
+                      width={56}
+                      height={56}
+                      className="w-14 h-14 rounded-full object-cover border border-slate-200 shrink-0"
                       unoptimized
                     />
                   ) : (
-                    <div className="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xl shrink-0">
+                    <div className="w-14 h-14 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-lg shrink-0">
                       YT
                     </div>
                   )}
                   <div className="min-w-0">
-                    <h3 className="text-[20px] font-bold text-on-surface truncate">{inspectedChannel.name}</h3>
-                    <p className="text-xs text-on-surface-variant font-mono mt-0.5">
+                    <p className="text-[10.5px] font-bold uppercase tracking-widest text-primary">
+                      YouTube Channel Audit Report
+                    </p>
+                    <h3 className="text-[20px] font-bold text-slate-900 truncate mt-0.5">
+                      {inspectedChannel.name}
+                    </h3>
+                    <p className="text-xs text-slate-500 font-mono mt-0.5">
                       {inspectedChannel.handle}
                       {inspectedChannel.subscriberCount ? ` · ${inspectedChannel.subscriberCount}` : ""}
                       {inspectedChannel.totalVideos ? ` · ${inspectedChannel.totalVideos}` : ""}
+                      {` · ${inspectedChannel.recentVideos.length} recent uploads`}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 mt-2">
-                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
-                        {inspectedChannel.recentVideos.length} Uploads Analyzed
-                      </span>
-                      {inspectedChannel.detectedTopics.slice(0, 4).map((topic) => (
-                        <span
-                          key={topic}
-                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-black/[0.05] text-on-surface-variant"
-                        >
-                          #{topic}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 </div>
 
                 {typeof inspectedChannel.overallScore === "number" && (
-                  <div className="rounded-2xl bg-white/80 border border-primary/15 px-5 py-3.5 text-center shrink-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-                      Overall Score
+                  <div className="rounded-xl bg-white border border-slate-200 px-5 py-3 text-center shrink-0">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      Channel Rating
                     </p>
-                    <p className="text-[32px] font-extrabold gradient-text leading-none mt-1">
+                    <p className="text-[28px] font-extrabold text-slate-900 leading-none mt-1">
                       {inspectedChannel.overallScore}
-                      <span className="text-sm font-semibold text-on-surface-variant">/100</span>
+                      <span className="text-xs font-semibold text-slate-400">/100</span>
                     </p>
+                    <p className="text-[11px] font-bold text-primary mt-1">Grade {overallGrade}</p>
                   </div>
                 )}
               </div>
 
-              {/* Top Recent Video */}
-              {inspectedChannel.topVideo && (
-                <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/70 p-4 flex items-center justify-between gap-3 flex-wrap">
-                  <div className="min-w-0">
-                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">
-                      Strongest Recent Video
+              <div className="p-6 sm:p-8 space-y-7">
+                {/* Honest Verdict: Only What Matters */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="rounded-xl border border-slate-200 border-l-[3px] border-l-emerald-600 bg-slate-50/50 p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-2">
+                      What&apos;s Already Working
                     </p>
-                    <p className="text-sm font-semibold text-on-surface truncate mt-0.5">
-                      &ldquo;{inspectedChannel.topVideo.title}&rdquo;
-                    </p>
+                    {strongFactors.length > 0 ? (
+                      <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                        {strongFactors.map((f) => (
+                          <li key={f.id}>
+                            <strong className="text-slate-900">
+                              {f.label} ({f.score}/100):
+                            </strong>{" "}
+                            {f.insight}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-slate-700 leading-relaxed">
+                        {bestVideo
+                          ? `Your strongest recent signal is "${bestVideo.title}" (${(bestVideo.views ?? 0).toLocaleString()} views). Double down on this angle.`
+                          : "Consistent topic presence across your recent uploads."}
+                      </p>
+                    )}
                   </div>
-                  <span className="text-xs font-bold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-200 shrink-0">
-                    {inspectedChannel.topVideo.views.toLocaleString()} views
-                  </span>
-                </div>
-              )}
 
-              {/* Goal-Personalized Action Playbook */}
-              {goalPlaybook && (
-                <div className="rounded-2xl bg-primary/[0.04] border border-primary/15 p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                      {goalPlaybook.title}
+                  <div className="rounded-xl border border-slate-200 border-l-[3px] border-l-rose-600 bg-slate-50/50 p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-rose-700 mb-2">
+                      What Actually Needs Fixing
                     </p>
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-primary border border-primary/15">
-                      Personalized
-                    </span>
+                    {bottleneckFactors.length > 0 ? (
+                      <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                        {bottleneckFactors.slice(0, 3).map((f) => (
+                          <li key={f.id}>
+                            <strong className="text-slate-900">
+                              {f.label} ({f.score}/100):
+                            </strong>{" "}
+                            {f.insight}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-slate-700 leading-relaxed">
+                        {weakestFactor
+                          ? `No major red flags. Your highest-upside lever is ${weakestFactor.label} (${weakestFactor.score}/100): ${weakestFactor.insight}`
+                          : "Fundamentals are solid — focus on thumbnail contrast testing for higher browse CTR."}
+                      </p>
+                    )}
                   </div>
-                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                    {goalPlaybook.summary}
-                  </p>
-                  <ul className="space-y-1.5 pt-1">
-                    {goalPlaybook.actions.map((act) => (
-                      <li key={act} className="flex items-start gap-2 text-xs text-on-surface">
-                        <span className="material-symbols-outlined text-primary text-[15px] mt-0.5 shrink-0">
-                          check_circle
+                </div>
+
+                {/* Real Upload Performance Spread */}
+                {bestVideo && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                      Recent Upload Performance Spread
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="bg-white border border-slate-200 rounded-lg p-3">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                          Top Performer
                         </span>
-                        <span>{act}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Recent Uploads Scanned */}
-              {inspectedChannel.recentVideos.length > 0 && (
-                <div>
-                  <p className="eyebrow mb-2.5">Recent Uploads Scanned</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {inspectedChannel.recentVideos.slice(0, 4).map((vid, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl bg-white/70 border border-black/[0.06] px-3.5 py-2.5 flex items-center justify-between gap-2"
-                      >
-                        <p className="text-xs font-medium text-on-surface truncate">{vid.title}</p>
-                        {typeof vid.views === "number" && (
-                          <span className="text-[11px] font-mono text-on-surface-variant shrink-0">
-                            {vid.views.toLocaleString()}
-                          </span>
+                        <p className="text-xs font-semibold text-slate-900 mt-0.5 line-clamp-2">
+                          &ldquo;{bestVideo.title}&rdquo;
+                        </p>
+                        {typeof bestVideo.views === "number" && (
+                          <p className="text-[11px] font-mono text-slate-500 mt-1">
+                            {bestVideo.views.toLocaleString()} views
+                          </p>
                         )}
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* 2. 5-Factor Breakdown */}
-              {inspectedChannel.factors && inspectedChannel.factors.length > 0 ? (
-                <div>
-                  <p className="eyebrow mb-3">5-Factor Scorecard</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {inspectedChannel.factors.map((f) => {
-                      const badgeColor =
-                        f.status === "strong"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : f.status === "warning"
-                          ? "bg-amber-50 text-amber-700 border-amber-200"
-                          : "bg-rose-50 text-rose-700 border-rose-200";
-                      const barColor =
-                        f.status === "strong"
-                          ? "bg-emerald-500"
-                          : f.status === "warning"
-                          ? "bg-amber-500"
-                          : "bg-rose-500";
-                      return (
-                        <div
-                          key={f.id}
-                          className="rounded-2xl bg-white/75 border border-black/[0.06] p-4 space-y-2"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[13.5px] font-bold text-on-surface">{f.label}</span>
-                            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColor}`}>
-                              {f.score}/100
-                            </span>
-                          </div>
-                          <div className="w-full h-1.5 bg-black/[0.06] rounded-full overflow-hidden">
-                            <div className={`h-full rounded-full ${barColor}`} style={{ width: `${f.score}%` }} />
-                          </div>
-                          <p className="text-[11px] font-mono text-on-surface-variant">{f.metric}</p>
-                          <p className="text-[12.5px] text-on-surface-variant leading-relaxed">{f.insight}</p>
+                      {lowestVideo && lowestVideo.title !== bestVideo.title && (
+                        <div className="bg-white border border-slate-200 rounded-lg p-3">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                            Lowest Recent
+                          </span>
+                          <p className="text-xs font-semibold text-slate-900 mt-0.5 line-clamp-2">
+                            &ldquo;{lowestVideo.title}&rdquo;
+                          </p>
+                          {typeof lowestVideo.views === "number" && (
+                            <p className="text-[11px] font-mono text-slate-500 mt-1">
+                              {lowestVideo.views.toLocaleString()} views
+                            </p>
+                          )}
                         </div>
-                      );
-                    })}
+                      )}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                inspectedChannel.packagingNotes.length > 0 && (
-                  <div className="space-y-1.5">
-                    <p className="eyebrow mb-2">Packaging Notes</p>
-                    {inspectedChannel.packagingNotes.map((note, idx) => (
-                      <p key={idx} className="text-xs text-on-surface-variant flex items-start gap-1.5">
-                        <span className="material-symbols-outlined text-xs text-primary mt-0.5">arrow_right</span>
-                        {note}
+                )}
+
+                {/* 2. Structured Scorecard Table */}
+                {inspectedChannel.factors && inspectedChannel.factors.length > 0 ? (
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">
+                      Detailed Factor Ratings
+                    </p>
+                    <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-200">
+                      {inspectedChannel.factors.map((f) => {
+                        const badgeColor =
+                          f.score >= 75
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : f.score >= 55
+                            ? "bg-amber-50 text-amber-700 border-amber-200"
+                            : "bg-rose-50 text-rose-700 border-rose-200";
+                        const barColor =
+                          f.score >= 75
+                            ? "bg-emerald-600"
+                            : f.score >= 55
+                            ? "bg-amber-500"
+                            : "bg-rose-600";
+                        return (
+                          <div
+                            key={f.id}
+                            className="p-4 bg-white grid grid-cols-1 md:grid-cols-12 gap-3 items-start"
+                          >
+                            <div className="md:col-span-4">
+                              <div className="flex items-center justify-between md:justify-start gap-2">
+                                <span className="text-sm font-bold text-slate-900">{f.label}</span>
+                                <span
+                                  className={`text-[11px] font-bold px-2 py-0.5 rounded border ${badgeColor}`}
+                                >
+                                  {f.score}/100
+                                </span>
+                              </div>
+                              <p className="text-[11px] font-mono text-slate-500 mt-1">{f.metric}</p>
+                              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+                                <div
+                                  className={`h-full rounded-full ${barColor}`}
+                                  style={{ width: `${f.score}%` }}
+                                />
+                              </div>
+                            </div>
+                            <p className="md:col-span-8 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                              {f.insight}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  inspectedChannel.packagingNotes.length > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        Packaging Notes
                       </p>
-                    ))}
+                      {inspectedChannel.packagingNotes.map((note, idx) => (
+                        <p key={idx} className="text-xs text-slate-700 flex items-start gap-1.5">
+                          <span className="material-symbols-outlined text-xs text-primary mt-0.5">
+                            arrow_right
+                          </span>
+                          {note}
+                        </p>
+                      ))}
+                    </div>
+                  )
+                )}
+
+                {/* Goal-Aligned Next Steps */}
+                {goalPlaybook && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                        {goalPlaybook.title}
+                      </p>
+                      <span className="text-[10.5px] font-semibold px-2.5 py-0.5 rounded bg-white text-slate-700 border border-slate-200">
+                        Goal Focus
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{goalPlaybook.summary}</p>
+                    <ul className="space-y-1.5 pt-1">
+                      {goalPlaybook.actions.map((act) => (
+                        <li key={act} className="flex items-start gap-2 text-xs text-slate-800">
+                          <span className="material-symbols-outlined text-primary text-[15px] mt-0.5 shrink-0">
+                            check_circle
+                          </span>
+                          <span>{act}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                )
-              )}
-            </div>
+                )}
+              </div>
+            </article>
           )}
 
           {/* 3. Priority Fix + Email Capture */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left: Day 1 Priority + Teaser */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print:hidden">
+            {/* Left: #1 Priority Fix */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="glass-card rounded-[24px] p-6 border border-white/80 space-y-4">
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    Day 1 · Top Priority Fix
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-900 bg-slate-100 px-3 py-1 rounded">
+                    #1 Bottleneck to Fix Next
                   </span>
-                  <span className="text-xs text-on-surface-variant">AI Recommendation</span>
+                  <span className="text-xs text-slate-500">Channel-Specific Priority</span>
                 </div>
 
-                <div className="rounded-xl p-4 bg-primary/[0.04] border-l-[3px] border-primary">
+                <div className="rounded-xl p-4 bg-slate-50 border-l-[3px] border-primary">
                   <p className="text-[11px] font-bold text-primary uppercase tracking-wider mb-1">
                     {weakestFactor
                       ? `${weakestFactor.label} (${weakestFactor.score}/100)`
@@ -735,60 +831,43 @@ export default function YouTubeFunnelPage() {
                       ? `Latest upload: "${latestUploadTitle.slice(0, 48)}..."`
                       : "Opening Hook & Retention"}
                   </p>
-                  <p className="text-sm font-medium text-on-surface leading-relaxed">
+                  <p className="text-sm font-medium text-slate-900 leading-relaxed">
                     {weakestFactor
                       ? weakestFactor.insight
                       : "Cut the intro warmup and deliver the title's promise within the first 15–30 seconds to lift early retention."}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="rounded-xl bg-white/70 border border-black/[0.06] p-3.5">
-                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-on-surface-variant mb-1">
-                      Day 7 · Packaging Test
-                    </p>
-                    <p className="text-xs font-semibold text-on-surface line-clamp-2">
-                      {secondUploadTitle
-                        ? `Title & thumbnail variations for "${secondUploadTitle.slice(0, 38)}..."`
-                        : "3 high-CTR title + thumbnail pairings for your next upload"}
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-white/70 border border-black/[0.06] p-3.5">
-                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-on-surface-variant mb-1">
-                      Days 14–30 · Full Roadmap
-                    </p>
-                    <p className="text-xs font-semibold text-on-surface line-clamp-2">
-                      Topic calendar, hook scripts, and Shorts bridge strategy
-                    </p>
-                  </div>
-                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Want the full breakdown, recent upload spread, title rewrites, and prioritized action plan in your inbox? Send the report on the right or click <strong>Save as PDF</strong> above.
+                </p>
               </div>
             </div>
 
-            {/* Right: Send Plan to Email */}
+            {/* Right: Send Report to Email */}
             <div className="lg:col-span-5">
               {emailState === "sent" ? (
-                <div className="card-glow spotlight rounded-[24px] p-6 text-center border border-emerald-200 bg-emerald-50/50">
-                  <span className="material-symbols-outlined text-4xl text-emerald-500 mb-2 block">
+                <div className="bg-white rounded-2xl p-6 text-center border border-emerald-200 shadow-sm">
+                  <span className="material-symbols-outlined text-4xl text-emerald-600 mb-2 block">
                     check_circle
                   </span>
-                  <h3 className="font-bold text-on-surface mb-1">
-                    {sentMode === "plan" ? "Check your inbox" : "Request received"}
+                  <h3 className="font-bold text-slate-900 mb-1">
+                    {sentMode === "plan" ? "Report sent" : "Request received"}
                   </h3>
-                  <p className="text-sm text-on-surface-variant">
-                    Your 30-day roadmap is on its way to <strong>{email}</strong>.
+                  <p className="text-sm text-slate-600">
+                    Your structured audit report is on its way to <strong>{email}</strong>.
                   </p>
                 </div>
               ) : (
-                <div className="card-glow spotlight rounded-[24px] p-6 border border-primary/20">
-                  <div className="flex items-center gap-2 mb-3">
+                <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                  <div className="flex items-center gap-2 mb-2">
                     <span className="material-symbols-outlined text-primary text-xl">mark_email_read</span>
-                    <h3 className="font-bold text-on-surface text-base">
-                      Send the full 30-day plan
+                    <h3 className="font-bold text-slate-900 text-base">
+                      Email the Full Audit Report
                     </h3>
                   </div>
-                  <p className="text-xs text-on-surface-variant mb-4 leading-relaxed">
-                    Get all 30 days—title ideas, hook outlines, and packaging fixes—emailed to you free.
+                  <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+                    Get the complete scorecard, title rewrites, and priority action plan formatted cleanly in your inbox.
                   </p>
                   <form onSubmit={handleEmailSubmit} className="space-y-3">
                     <input
@@ -808,14 +887,14 @@ export default function YouTubeFunnelPage() {
                       placeholder="your@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-white/80 border border-black/[0.08] text-on-surface placeholder:text-on-surface-variant/45 focus:outline-none focus:ring-2 focus:ring-primary/30 text-sm"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 text-sm"
                     />
                     <button
                       type="submit"
                       disabled={emailState === "sending"}
-                      className="btn btn-glow w-full py-3 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                      className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-60 transition-colors"
                     >
-                      {emailState === "sending" ? "Sending..." : "Email My 30-Day Plan"}
+                      {emailState === "sending" ? "Sending..." : "Send Audit Report"}
                       <span className="material-symbols-outlined text-base">send</span>
                     </button>
                   </form>
@@ -825,9 +904,9 @@ export default function YouTubeFunnelPage() {
                       {emailError}
                     </p>
                   )}
-                  <p className="text-[11px] text-on-surface-variant/70 mt-2.5 flex items-center gap-1">
+                  <p className="text-[11px] text-slate-500 mt-2.5 flex items-center gap-1">
                     <span className="material-symbols-outlined text-xs">lock</span>
-                    No spam. Only your audit and roadmap.
+                    No spam. Only your audit report.
                   </p>
                 </div>
               )}
@@ -835,7 +914,7 @@ export default function YouTubeFunnelPage() {
           </div>
 
           {/* 4. Optional Human Review CTA */}
-          <div className="card-glow spotlight rounded-[28px] p-7 sm:p-9 text-center max-w-2xl mx-auto border border-white/80">
+          <div className="bg-white rounded-2xl p-7 sm:p-9 text-center max-w-2xl mx-auto border border-slate-200 shadow-sm print:hidden">
             <h3 className="text-xl md:text-2xl font-bold text-on-surface mb-2">
               Want a personal review from Anuj?
             </h3>
@@ -856,7 +935,7 @@ export default function YouTubeFunnelPage() {
       )}
 
       {/* FAQS */}
-      <section className="py-12 md:py-16 px-5 sm:px-6 lg:px-10 max-w-[800px] mx-auto relative z-10">
+      <section className="py-12 md:py-16 px-5 sm:px-6 lg:px-10 max-w-[800px] mx-auto relative z-10 print:hidden">
         <h2 className="text-2xl md:text-3xl font-bold text-on-surface text-center mb-8">
           Frequently Asked Questions
         </h2>

@@ -106,6 +106,14 @@ CRITICAL VALUE & HONESTY RULES:
 Ensure the "plan" array contains exactly 30 unique, progressively structured days.`;
 }
 
+function getLetterGrade(score: number): string {
+  if (score >= 90) return "A";
+  if (score >= 82) return "B+";
+  if (score >= 74) return "B";
+  if (score >= 65) return "C+";
+  return "C";
+}
+
 function planEmailHtml(
   channel: YouTubeChannelData,
   channelUrl: string,
@@ -115,31 +123,67 @@ function planEmailHtml(
   problemsFound: string[] = []
 ) {
   const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "https://anuj4u.in/book";
-  const weakestFactorLabel =
-    [...channel.factors].sort((a, b) => a.score - b.score)[0]?.label || "Title & Packaging CTR";
-  const rows = plan
+  const sortedFactors = [...channel.factors].sort((a, b) => a.score - b.score);
+  const weakestFactorLabel = sortedFactors[0]?.label || "Title & Packaging CTR";
+  const grade = getLetterGrade(channel.overallScore);
+  const titleIdeas = buildTitleSuggestions(channel);
+
+  const videosWithViews = channel.recentVideos.filter((v) => typeof v.views === "number");
+  const sortedByViews = [...videosWithViews].sort((a, b) => (b.views ?? 0) - (a.views ?? 0));
+  const bestRecent = sortedByViews[0];
+  const lowestRecent = sortedByViews.length > 1 ? sortedByViews[sortedByViews.length - 1] : null;
+
+  const factorTableRows = channel.factors
+    .map((f) => {
+      const statusColor = f.score >= 75 ? "#047857" : f.score >= 55 ? "#b45309" : "#b91c1c";
+      const statusBg = f.score >= 75 ? "#ecfdf5" : f.score >= 55 ? "#fffbeb" : "#fef2f2";
+      const statusLabel = f.score >= 75 ? "Strong" : f.score >= 55 ? "Needs Work" : "Priority Fix";
+      return `
+      <tr>
+        <td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;">
+          <div style="font-size:13px;font-weight:700;color:#0f172a;">${escapeHtml(f.label)}</div>
+          <div style="font-size:11px;color:#64748b;font-family:monospace;margin-top:2px;">${escapeHtml(f.metric)}</div>
+        </td>
+        <td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;white-space:nowrap;text-align:right;">
+          <span style="font-size:13px;font-weight:700;color:#0f172a;">${f.score}/100</span><br/>
+          <span style="display:inline-block;margin-top:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:${statusBg};color:${statusColor};">${statusLabel}</span>
+        </td>
+        <td style="padding:12px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;font-size:12.5px;color:#334155;line-height:1.5;">
+          ${escapeHtml(f.insight)}
+        </td>
+      </tr>`;
+    })
+    .join("");
+
+  const actionRows = plan
+    .slice(0, 7)
     .map(
-      (d) => `
-    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:14px;">
-      <div style="font-size:12px;font-weight:600;color:#6b7280;margin-bottom:6px;">Day ${escapeHtml(String(d.day))} · ${escapeHtml(d.type)} · ${escapeHtml(d.pillar)}</div>
-      <div style="font-size:15px;font-weight:700;color:#111827;line-height:1.5;margin-bottom:10px;">${escapeHtml(d.fix)}</div>
-      <div style="font-size:13px;color:#374151;margin-bottom:6px;"><b>Title ideas:</b> ${(d.title_ideas || []).map((t) => escapeHtml(t)).join(" &nbsp;|&nbsp; ")}</div>
-      <div style="font-size:13px;color:#374151;margin-bottom:6px;"><b>Thumbnail direction:</b> ${escapeHtml(d.thumbnail_direction)}</div>
-      <div style="font-size:13px;color:#4936e6;margin-bottom:6px;"><b>Why this works:</b> ${escapeHtml(d.why)}</div>
-      <div style="font-size:12px;color:#6b7280;"><b>Key metric:</b> ${escapeHtml(d.metric_to_watch)}</div>
+      (d, idx) => `
+    <div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:10px;background:#ffffff;">
+      <div style="font-size:11px;font-weight:700;color:#4936e6;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:4px;">
+        Priority ${idx + 1} · ${escapeHtml(d.type)} (${escapeHtml(d.pillar)})
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.45;margin-bottom:6px;">${escapeHtml(d.fix)}</div>
+      ${
+        d.title_ideas?.length
+          ? `<div style="font-size:12.5px;color:#334155;margin-bottom:4px;"><b>Title options:</b> ${d.title_ideas.map((t) => `&ldquo;${escapeHtml(t)}&rdquo;`).join(" &nbsp;·&nbsp; ")}</div>`
+          : ""
+      }
+      <div style="font-size:12.5px;color:#475569;margin-bottom:4px;"><b>Packaging / Execution:</b> ${escapeHtml(d.thumbnail_direction)}</div>
+      <div style="font-size:12px;color:#64748b;"><b>Why it matters:</b> ${escapeHtml(d.why)} &nbsp;|&nbsp; <b>Track:</b> ${escapeHtml(d.metric_to_watch)}</div>
     </div>`
     )
     .join("");
 
   const avatarSnippet = channel.avatar
-    ? `<img src="${escapeHtml(channel.avatar)}" alt="${escapeHtml(channel.name)}" style="width:64px;height:64px;border-radius:50%;border:2px solid #fff;margin-bottom:12px;display:inline-block;" />`
+    ? `<img src="${escapeHtml(channel.avatar)}" alt="${escapeHtml(channel.name)}" style="width:48px;height:48px;border-radius:50%;border:1px solid #e2e8f0;object-fit:cover;" />`
     : "";
 
   const strengthsHtml =
     whatsWorking.length > 0
-      ? `<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px;margin-bottom:14px;">
-          <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#047857;text-transform:uppercase;letter-spacing:1px;">What's Already Working Well</p>
-          <ul style="margin:0;padding-left:18px;font-size:13px;color:#065f46;line-height:1.6;">
+      ? `<div style="border-left:3px solid #059669;background:#f8fafc;padding:12px 16px;margin-bottom:14px;">
+          <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#047857;text-transform:uppercase;letter-spacing:0.8px;">What Is Working (Keep Doing This)</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.6;">
             ${whatsWorking.map((w) => `<li>${escapeHtml(w)}</li>`).join("")}
           </ul>
         </div>`
@@ -147,46 +191,104 @@ function planEmailHtml(
 
   const problemsHtml =
     problemsFound.length > 0
-      ? `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px;margin-bottom:20px;">
-          <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#b91c1c;text-transform:uppercase;letter-spacing:1px;">Key Bottlenecks Found (Titles, Thumbnails &amp; Intros)</p>
-          <ul style="margin:0;padding-left:18px;font-size:13px;color:#7f1d1d;line-height:1.6;">
+      ? `<div style="border-left:3px solid #dc2626;background:#f8fafc;padding:12px 16px;margin-bottom:18px;">
+          <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#b91c1c;text-transform:uppercase;letter-spacing:0.8px;">What Actually Needs Fixing</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#1e293b;line-height:1.6;">
             ${problemsFound.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
           </ul>
         </div>`
       : "";
 
-  return `<!DOCTYPE html><html><body style="margin:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif;">
-  <div style="background:linear-gradient(135deg,#111827,#1f2937);padding:40px 24px;text-align:center;color:#fff;">
-    ${avatarSnippet}
-    <h1 style="margin:0 0 6px;font-size:24px;font-weight:700;">Custom 30-Day Growth Plan</h1>
-    <p style="margin:0;font-size:14px;color:#9ca3af;">Audited for <b>${escapeHtml(channel.name)}</b> (${escapeHtml(channel.handle)}) · Score: ${channel.overallScore}/100</p>
-  </div>
-  <div style="max-width:640px;margin:0 auto;padding:24px;">
-    ${
-      auditSummary
-        ? `<div style="background:#fff;border-left:4px solid #4936e6;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-        <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#4936e6;text-transform:uppercase;letter-spacing:1px;">Channel Audit Verdict</p>
-        <p style="margin:0;font-size:14px;color:#1f2937;line-height:1.6;">${escapeHtml(auditSummary)}</p>
-      </div>`
-        : ""
-    }
-    ${strengthsHtml}
-    ${problemsHtml}
-    <p style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:20px;">
-      I reviewed your channel layout, title/thumbnail packaging, intro pacing opportunities, and recent upload performance. Here is your structured 30-day roadmap. Want me to walk through your channel 1-on-1 and show you how we'd redesign your thumbnails and first-30-second hooks? <a href="${escapeHtml(bookingUrl)}" style="color:#4936e6;font-weight:600;">Book a free 15-min Channel Teardown with Anuj →</a>
-    </p>
-    ${rows}
-    <div style="background:linear-gradient(135deg,#111827,#1f2937);border-radius:16px;padding:26px;margin-top:24px;text-align:center;color:#fff;">
-      <p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a5b4fc;margin:0 0 6px;">1-on-1 Channel Teardown</p>
-      <p style="font-size:18px;font-weight:700;color:#fff;margin:0 0 8px;">Want us to fix your thumbnails, titles &amp; retention for you?</p>
-      <p style="font-size:13px;color:#d1d5db;margin:0 0 18px;line-height:1.6;">I partner 1-on-1 with selected creators to handle packaging, thumbnail design, and retention editing. Grab a 15-minute slot on my calendar and we&apos;ll map out your next 4 videos together.</p>
-      <a href="${escapeHtml(bookingUrl)}" style="display:inline-block;background:#4936e6;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 26px;border-radius:10px;">Book Your Free 15-Min Strategy Call →</a>
+  const videoSpreadHtml =
+    bestRecent && lowestRecent && bestRecent.title !== lowestRecent.title
+      ? `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:18px;background:#f8fafc;">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Recent Upload Spread (${channel.recentVideos.length} Videos Analyzed)</p>
+          <p style="margin:0 0 5px;font-size:12.5px;color:#1e293b;"><b>Top performer:</b> &ldquo;${escapeHtml(bestRecent.title)}&rdquo; — <b>${(bestRecent.views ?? 0).toLocaleString()} views</b></p>
+          <p style="margin:0;font-size:12.5px;color:#475569;"><b>Lowest recent:</b> &ldquo;${escapeHtml(lowestRecent.title)}&rdquo; — <b>${(lowestRecent.views ?? 0).toLocaleString()} views</b></p>
+        </div>`
+      : "";
+
+  const titleIdeasHtml =
+    titleIdeas.length > 0
+      ? `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin-bottom:18px;">
+          <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Title Rewrites Based on Your Recent Uploads</p>
+          ${titleIdeas
+            .map(
+              (idea) => `<div style="padding:8px 0;border-top:1px solid #f1f5f9;">
+                <p style="margin:0 0 3px;font-size:12px;color:#64748b;"><b>Current:</b> &ldquo;${escapeHtml(idea.original)}&rdquo;</p>
+                <p style="margin:0 0 3px;font-size:13px;color:#0f172a;"><b>Test instead:</b> <span style="color:#4936e6;font-weight:700;">&ldquo;${escapeHtml(idea.suggestion)}&rdquo;</span></p>
+                <p style="margin:0;font-size:12px;color:#475569;line-height:1.5;">${escapeHtml(idea.why)}</p>
+              </div>`
+            )
+            .join("")}
+        </div>`
+      : "";
+
+  return `<!DOCTYPE html><html><body style="margin:0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#0f172a;padding:24px 12px;">
+  <div style="max-width:660px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+    <div style="padding:24px 28px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="vertical-align:middle;width:56px;">${avatarSnippet}</td>
+          <td style="vertical-align:middle;padding-left:12px;">
+            <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#4936e6;">YouTube Channel Audit Report</div>
+            <h1 style="margin:2px 0 2px;font-size:20px;font-weight:700;color:#0f172a;">${escapeHtml(channel.name)}</h1>
+            <div style="font-size:12.5px;color:#64748b;">${escapeHtml(channel.handle)}${channel.subscriberCount ? ` · ${escapeHtml(channel.subscriberCount)}` : ""} · ${channel.recentVideos.length} uploads reviewed</div>
+          </td>
+          <td style="vertical-align:middle;text-align:right;white-space:nowrap;">
+            <div style="display:inline-block;border:1px solid #e2e8f0;border-radius:8px;padding:8px 14px;background:#f8fafc;text-align:center;">
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;">Rating</div>
+              <div style="font-size:22px;font-weight:800;color:#0f172a;line-height:1.1;">${channel.overallScore}<span style="font-size:12px;font-weight:600;color:#64748b;">/100</span></div>
+              <div style="font-size:11px;font-weight:700;color:#4936e6;">Grade ${grade}</div>
+            </div>
+          </td>
+        </tr>
+      </table>
     </div>
-    <p style="font-size:13px;color:#374151;margin-top:18px;line-height:1.6;">
-      <b>P.S.</b> Even fixing just your #1 bottleneck (${escapeHtml(weakestFactorLabel)}) on your next 3 uploads can noticeably lift browse CTR. If you want my eyes on your next title &amp; thumbnail before you hit publish, <a href="${escapeHtml(bookingUrl)}" style="color:#4936e6;font-weight:600;">grab a time on my calendar here</a>.
-    </p>
-    <p style="font-size:13px;color:#6b7280;margin-top:20px;text-align:center;">Anuj Mishra · Solo Growth Partner · <a href="mailto:contact@anuj4u.in" style="color:#4936e6;">contact@anuj4u.in</a></p>
-  </div></body></html>`;
+    <div style="padding:24px 28px;">
+      ${
+        auditSummary
+          ? `<div style="margin-bottom:18px;">
+          <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;">Analyst Verdict</p>
+          <p style="margin:0;font-size:14px;color:#1e293b;line-height:1.6;">${escapeHtml(auditSummary)}</p>
+        </div>`
+          : ""
+      }
+      ${strengthsHtml}
+      ${problemsHtml}
+      ${videoSpreadHtml}
+
+      <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Channel Scorecard</p>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e2e8f0;border-radius:8px;border-collapse:collapse;margin-bottom:20px;">
+        <thead>
+          <tr style="background:#f8fafc;">
+            <th align="left" style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;text-transform:uppercase;color:#64748b;">Factor</th>
+            <th align="right" style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;text-transform:uppercase;color:#64748b;">Rating</th>
+            <th align="left" style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;text-transform:uppercase;color:#64748b;">Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${factorTableRows}
+        </tbody>
+      </table>
+
+      ${titleIdeasHtml}
+
+      <p style="margin:0 0 10px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Priority Action Plan</p>
+      ${actionRows}
+
+      <div style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:18px 20px;margin-top:20px;">
+        <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#0f172a;">Want me to walk through ${escapeHtml(channel.name)} 1-on-1?</p>
+        <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.55;">I work directly with creators to fix their #1 bottleneck (${escapeHtml(weakestFactorLabel)}), redesign thumbnails, and tighten retention editing. Grab a free 15-minute slot to review your next 3 videos together.</p>
+        <a href="${escapeHtml(bookingUrl)}" style="display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-weight:600;font-size:13px;padding:10px 18px;border-radius:6px;">Book Free 15-Min Teardown →</a>
+      </div>
+
+      <p style="font-size:12px;color:#64748b;margin:20px 0 0;text-align:center;">
+        Anuj Mishra · <a href="https://anuj4u.in" style="color:#4936e6;text-decoration:none;">anuj4u.in</a> · <a href="mailto:contact@anuj4u.in" style="color:#4936e6;text-decoration:none;">contact@anuj4u.in</a> · <a href="${escapeHtml(channelUrl)}" style="color:#64748b;text-decoration:none;">Channel Link</a>
+      </p>
+    </div>
+  </div>
+  </body></html>`;
 }
 
 interface TitleIdea {
@@ -372,53 +474,113 @@ export async function POST(request: NextRequest) {
       problemsFound = Array.isArray(aiResponse.problemsFound) ? aiResponse.problemsFound : [];
     }
 
-    // Data-driven fallback if Gemini is unavailable so creator still receives a real 30-day plan
-    if (!Array.isArray(plan) || plan.length < 7) {
+    // Data-driven fallback if Gemini is unavailable: focus strictly on what matters for THIS channel
+    if (!Array.isArray(plan) || plan.length < 4) {
       const sortedFactors = [...channel.factors].sort((a, b) => a.score - b.score);
+      const weakFactors = sortedFactors.filter((f) => f.score < 75);
+      const strongFactors = sortedFactors.filter((f) => f.score >= 75);
       const weakest = sortedFactors[0];
+      const secondWeakest = sortedFactors[1];
       const strongest = sortedFactors[sortedFactors.length - 1];
-      const topic = channel.detectedTopics[0] || "your niche";
-      const latestTitle = channel.recentVideos[0]?.title || `your latest ${topic} video`;
-      const secondTitle = channel.recentVideos[1]?.title || `your top ${topic} upload`;
+      const topic = channel.detectedTopics[0] && channel.detectedTopics[0] !== "General Content"
+        ? channel.detectedTopics[0]
+        : "your core topic";
+      const latestTitle = channel.recentVideos[0]?.title || `your latest ${topic} upload`;
+      const secondTitle = channel.recentVideos[1]?.title || `your recent ${topic} upload`;
+      const sortedByViews = [...channel.recentVideos]
+        .filter((v) => typeof v.views === "number")
+        .sort((a, b) => (b.views ?? 0) - (a.views ?? 0));
+      const bestRecent = sortedByViews[0];
+      const lowestRecent = sortedByViews.length > 1 ? sortedByViews[sortedByViews.length - 1] : null;
 
-      whatsWorking = [
-        strongest
-          ? `${strongest.label} (${strongest.score}/100): ${strongest.insight}`
-          : `Active ${topic} positioning on ${channel.name}`,
-        channel.topVideo
-          ? `Strong audience interest on "${channel.topVideo.title}" (${channel.topVideo.views.toLocaleString()} views).`
-          : `Consistent focus around ${topic}.`,
-      ];
-      problemsFound = [
-        weakest
-          ? `${weakest.label} (${weakest.score}/100): ${weakest.insight}`
-          : `Packaging and early-retention optimization needed on recent uploads.`,
-        `Tightening your first 30 seconds and pairing 2–4 word thumbnails with outcome-driven titles will lift browse CTR.`,
-      ];
-      auditSummary = `${channel.name} scored ${channel.overallScore}/100 overall. Your strongest lever is ${strongest?.label || "topic focus"}, while ${weakest?.label || "packaging & CTR"} is the #1 bottleneck to fix over the next 30 days.`;
+      whatsWorking = strongFactors.length > 0
+        ? strongFactors.map((f) => `${f.label} (${f.score}/100): ${f.insight}`)
+        : [
+            strongest
+              ? `${strongest.label} (${strongest.score}/100) is your highest-scoring area: ${strongest.insight}`
+              : `Consistent focus around ${topic}`,
+          ];
+      if (bestRecent) {
+        whatsWorking.push(
+          `Outlier proof: "${bestRecent.title}" reached ${(bestRecent.views ?? 0).toLocaleString()} views.`
+        );
+      }
 
-      const pillars = ["Retention", "Packaging", "Discovery", "Audience", "Consistency"];
-      const types = ["Hook Fix", "Thumbnail + Title", "New Video", "Shorts", "Audit"];
-      plan = Array.from({ length: 30 }, (_, idx) => {
-        const day = idx + 1;
-        const focusTitle = idx % 2 === 0 ? latestTitle : secondTitle;
-        return {
-          day,
-          type: types[idx % types.length],
-          pillar: pillars[idx % pillars.length],
-          fix:
-            day === 1
-              ? `Audit the first 30 seconds of "${focusTitle.slice(0, 48)}" and cut any intro greeting before the payoff.`
-              : `Publish or optimize a ${topic} piece with a clear curiosity gap in the title and 2–4 word thumbnail text.`,
+      problemsFound = weakFactors.length > 0
+        ? weakFactors.slice(0, 3).map((f) => `${f.label} (${f.score}/100): ${f.insight}`)
+        : [
+            weakest
+              ? `No critical red flags, but ${weakest.label} (${weakest.score}/100) is your lowest lever: ${weakest.insight}`
+              : `Focus on testing higher-contrast thumbnail concepts to push browse CTR higher.`,
+          ];
+
+      auditSummary = `${channel.name} scored ${channel.overallScore}/100 (${getLetterGrade(channel.overallScore)}). ${
+        strongFactors.length > 0
+          ? `${strongest?.label} (${strongest?.score}/100) is already in good shape, so don't over-optimize it.`
+          : `Every core factor has room to tighten.`
+      } Your main growth lever right now is ${weakest?.label || "Packaging"} (${weakest?.score ?? 0}/100)${
+        lowestRecent && bestRecent && bestRecent.title !== lowestRecent.title
+          ? ` — closing the gap between "${bestRecent.title.slice(0, 40)}" (${(bestRecent.views ?? 0).toLocaleString()} views) and "${lowestRecent.title.slice(0, 40)}" (${(lowestRecent.views ?? 0).toLocaleString()} views)`
+          : ""
+      }.`;
+
+      const fallbackActions: PlanDay[] = [];
+      if (weakest) {
+        fallbackActions.push({
+          day: 1,
+          type: weakest.label,
+          pillar: "Priority #1",
+          fix: `Address ${weakest.label} (${weakest.score}/100): ${weakest.insight}`,
           title_ideas: [
-            `How to Master ${topic} Without the Usual Mistakes`,
-            `I Tested This ${topic} Workflow — Here Is What Actually Worked`,
+            `Why ${topic} Results Stall (And What Fixed Mine)`,
+            `${latestTitle.slice(0, 42)} — Breakdown`,
           ],
-          thumbnail_direction: `High-contrast subject close-up + clean 3-word overlay complementing the title (no repeated words).`,
-          why: `Stronger 30-second retention and higher browse CTR signal YouTube to push ${channel.name} to new viewers.`,
-          metric_to_watch: idx % 2 === 0 ? "First 30s retention (target 65%+)" : "Browse & Suggested CTR",
-        };
+          thumbnail_direction: `Clean focal subject + 2–3 word contrast overlay that adds a curiosity gap rather than repeating the title.`,
+          why: `Fixing your lowest-scoring factor (${weakest.score}/100) removes the biggest drag on impressions and early clicks.`,
+          metric_to_watch: weakest.metric,
+        });
+      }
+      if (secondWeakest && secondWeakest.score < 80) {
+        fallbackActions.push({
+          day: 2,
+          type: secondWeakest.label,
+          pillar: "Priority #2",
+          fix: `Improve ${secondWeakest.label} (${secondWeakest.score}/100): ${secondWeakest.insight}`,
+          title_ideas: [
+            `What Actually Worked in ${topic} This Month`,
+            `${secondTitle.slice(0, 44)}`,
+          ],
+          thumbnail_direction: `Use a before/after or clear visual proof frame instead of text-heavy graphics.`,
+          why: `Strengthening ${secondWeakest.label} compounds with your primary fix on browse & suggested feeds.`,
+          metric_to_watch: secondWeakest.metric,
+        });
+      }
+      if (bestRecent) {
+        fallbackActions.push({
+          day: 3,
+          type: "Double Down",
+          pillar: "Winner Replication",
+          fix: `Build a follow-up or part-2 angle around "${bestRecent.title}" (${(bestRecent.views ?? 0).toLocaleString()} views) — your audience already validated this topic.`,
+          title_ideas: [
+            `Part 2: ${bestRecent.title.slice(0, 40)}`,
+            `The Next Step After ${topic}`,
+          ],
+          thumbnail_direction: `Keep the visual framing consistent with "${bestRecent.title.slice(0, 30)}" so returning viewers recognize it instantly.`,
+          why: `Replicating proven outliers beats guessing new topics from scratch.`,
+          metric_to_watch: "Returning viewers & 24h view velocity",
+        });
+      }
+      fallbackActions.push({
+        day: 4,
+        type: "Intro Retention",
+        pillar: "First 30s",
+        fix: `On your next upload, cut any channel greeting and confirm the title's promise within the first 10 seconds.`,
+        title_ideas: [],
+        thumbnail_direction: `Ensure the opening frame visually matches the thumbnail promise immediately.`,
+        why: `Lifting 30-second retention above 65% signals YouTube to expand browse distribution.`,
+        metric_to_watch: "First 30s audience retention",
       });
+      plan = fallbackActions;
     }
 
     const hasPlan = Array.isArray(plan) && plan.length >= 7;
