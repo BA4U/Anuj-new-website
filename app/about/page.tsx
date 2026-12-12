@@ -54,7 +54,7 @@ const TIMELINE: TimelineEvent[] = [
     role: "Independent Content & Growth Freelancer",
     highlight: "Currently Freelancing · AI & Content Systems",
     description:
-      "Partnering directly with select creators, founders, and brands on video editing, scripting, thumbnails, and LinkedIn content. I work heavily with Claude Code and modern AI tools to build custom automations, speed up creative workflows, cut production time, and ship high-retention content consistently.",
+      "Partnering directly with select creators, founders, and brands on video editing, scripting, thumbnails, and LinkedIn content. I work heavily with Claude Code and modern AI tools to build custom automations, speed up creative workflows, cut production time, and ship high-retention content consistently. I also run my own YouTube channel (Anuj Mishra) where I share AI workflows and SaaS product demos.",
     tags: ["Claude Code & AI", "AI Automations", "YouTube & Shorts", "LinkedIn Content"],
     icon: "rocket_launch",
   },

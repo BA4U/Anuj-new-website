@@ -35,6 +35,7 @@ export const LONG_FORM: Vid[] = [
   { id: "gnGOXdqNk3Y", title: "How to Build an AI Governance Framework for Free (Step-by-Step)", client: "AI Operator", niche: "Demo & Product Launch", tag: "AI Framework" },
   { id: "en4d7bBsduQ", title: "Is Your AI Strategy Stalled? Try This 90-Day Roadmap", client: "AI Operator", niche: "Demo & Product Launch", tag: "AI Strategy" },
   { id: "IoeIgBRcWrA", title: "How to achieve your goals - Advanced Money Tracker", client: "Advanced Money Tracker", niche: "Demo & Product Launch", tag: "Product Demo" },
+  { id: "yo4GgD__OIk", title: "Launching Advanced Money Tracker - App built to track and achieve financial goals", client: "Anuj Mishra", niche: "Demo & Product Launch", tag: "SaaS Launch" },
 ];
 
 /** Dedicated Product Launch and SaaS Demo Videos */
@@ -54,6 +55,14 @@ export const DEMO_LAUNCH_VIDEOS: Vid[] = [
     client: "Advanced Money Tracker",
     niche: "SaaS & App Demo",
     tag: "Product Walkthrough",
+    format: "horizontal",
+  },
+  {
+    id: "yo4GgD__OIk",
+    title: "Launching Advanced Money Tracker - App built to track and achieve financial goals",
+    client: "Anuj Mishra",
+    niche: "SaaS & Product Launch",
+    tag: "Launch Film",
     format: "horizontal",
   },
   {
@@ -86,7 +95,7 @@ export const CONTENT_TYPES: { key: string; title: string; blurb: string; ids: st
     key: "demo-launch",
     title: "Demo & Product Launch Videos",
     blurb: "SaaS walkthroughs, interactive feature demos, and product launch assets engineered to turn viewers into active users and paid subscribers.",
-    ids: ["1nT4g9VeJDk", "IoeIgBRcWrA", "gnGOXdqNk3Y", "en4d7bBsduQ"],
+    ids: ["1nT4g9VeJDk", "IoeIgBRcWrA", "yo4GgD__OIk", "gnGOXdqNk3Y", "en4d7bBsduQ"],
   },
   {
     key: "tech",
@@ -108,16 +117,16 @@ export const CONTENT_TYPES: { key: string; title: string; blurb: string; ids: st
  */
 export const SHORT_FORM: Vid[] = [
   { id: "Bp1p4Nqb0CA", title: "Why Brands Sell Stories, Not Products", client: "Eric Presnall, VideoRep", niche: "Branding & Strategy", tag: "Brand Storytelling", format: "vertical" },
-  { id: "KVehhWioXcQ", title: "5 ChatGPT Settings You Should Change Right Now", client: "Rationale Hub", niche: "Tech & AI", tag: "AI Hacks", format: "vertical" },
+  { id: "KVehhWioXcQ", title: "5 ChatGPT Settings You Should Change Right Now", client: "Anuj Mishra", niche: "Tech & AI", tag: "AI Hacks", format: "vertical" },
   { id: "BPTOzdksbEs", title: "You Don't Need Thousands of Dollars to Start Content Creation", client: "Eric Presnall, VideoRep", niche: "Creators & Media", tag: "Creator Economy", format: "vertical" },
-  { id: "7LUG9W9BWXk", title: "The Free AI Tool That Outperforms Big Tech", client: "Rationale Hub", niche: "Tech & AI", tag: "AI Productivity", format: "vertical" },
+  { id: "7LUG9W9BWXk", title: "The Free AI Tool That Outperforms Big Tech", client: "Anuj Mishra", niche: "Tech & AI", tag: "AI Productivity", format: "vertical" },
   { id: "uztrtGDjZxE", title: "Humans Build Trust. AI Scales", client: "Eric Presnall, VideoRep", niche: "Branding & Strategy", tag: "Founders & Trust", format: "vertical" },
   { id: "dD3jLdx2k7A", title: "I Tried ChatGPT for Image Creation", client: "Tim Cakir", niche: "Tech & AI", tag: "Generative AI", format: "vertical" },
-  { id: "Duwof4srE-8", title: "This Free Tool Runs Huge AI Models on Small GPUs", client: "Rationale Hub", niche: "Tech & AI", tag: "Local AI", format: "vertical" },
+  { id: "Duwof4srE-8", title: "This Free Tool Runs Huge AI Models on Small GPUs", client: "Anuj Mishra", niche: "Tech & AI", tag: "Local AI", format: "vertical" },
   { id: "jDxfq48mOjc", title: "Food & Drink Shows UK at NEC", client: "Lucy Wager", niche: "Lifestyle & Events", tag: "Event Highlights", format: "vertical" },
-  { id: "QNnu89gj5-E", title: "Switch From ChatGPT to Gemini Without Losing Your Chats", client: "Rationale Hub", niche: "Tech & AI", tag: "AI Switch", format: "vertical" },
+  { id: "QNnu89gj5-E", title: "Switch From ChatGPT to Gemini Without Losing Your Chats", client: "Anuj Mishra", niche: "Tech & AI", tag: "AI Switch", format: "vertical" },
   { id: "TJR9l12hN0I", title: "Battle of the AI Titans", client: "Tim Cakir", niche: "Tech & AI", tag: "AI Comparison", format: "vertical" },
-  { id: "eLF-Li4M9mw", title: "Claude Can Now Build Real Desktop Apps (Here's How)", client: "Rationale Hub", niche: "Tech & AI", tag: "Claude AI", format: "vertical" },
+  { id: "eLF-Li4M9mw", title: "Claude Can Now Build Real Desktop Apps (Here's How)", client: "Anuj Mishra", niche: "Tech & AI", tag: "Claude AI", format: "vertical" },
   { id: "PYfcIJ3TzIk", title: "Giving Selflessly", client: "Harjeet Dhillon", niche: "Mindset & Growth", tag: "Life Philosophy", format: "vertical" },
   { id: "klcoy936_mo", title: "How I Use Notion as My Second Brain Daily", client: "Tim Cakir", niche: "Productivity & SaaS", tag: "SaaS Workflow", format: "vertical" },
   { id: "gY95ZAAYypg", title: "Family vs. Pro: Who Should You Choose?", client: "Bayswater Wealth Management", niche: "Finance & Wealth", tag: "Wealth Advisory", format: "vertical" },

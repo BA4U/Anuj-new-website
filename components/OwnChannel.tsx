@@ -4,7 +4,7 @@ import { useState } from "react";
 import YtThumb from "@/components/YtThumb";
 import VideoModal from "@/components/VideoModal";
 
-const CHANNEL_URL = "https://www.youtube.com/channel/UCAX9oJpQqhRKFk4lsU7dBLg";
+const CHANNEL_URL = "https://www.youtube.com/@4uanuj";
 
 const SHORTS = [
   { id: "2WBQik0I4IA", title: "Claude Code Can Now Stop Itself Deleting Your Files" },
@@ -22,10 +22,10 @@ export default function OwnChannel() {
       <div className="text-center max-w-3xl mx-auto mb-8 flex flex-col items-center">
         <p className="eyebrow mb-2">My own channel</p>
         <h2 className="text-[26px] sm:text-[32px] md:text-[44px] display text-on-surface mb-3 md:whitespace-nowrap">
-          Rationale Hub runs <span className="gradient-text">on automation.</span>
+          Anuj Mishra runs <span className="gradient-text">on automation.</span>
         </h2>
         <p className="text-[16.5px] text-on-surface-variant leading-relaxed">
-          A fully automated channel I built and run. I can set up the same workflow for yours.
+          I run my own YouTube channel (<span className="font-medium text-on-surface">Anuj Mishra</span>) on a fully automated pipeline — and I can set up the same workflow for yours.
         </p>
         <ol className="flex flex-wrap items-center justify-center gap-2 mt-5" aria-label="Automated workflow">
           {PIPELINE.map((step, i) => (
@@ -53,7 +53,7 @@ export default function OwnChannel() {
               </span>
             </span>
             <span className="min-w-0">
-              <span className="label block mb-1.5 !text-[10.5px]">Rationale Hub Short</span>
+              <span className="label block mb-1.5 !text-[10.5px]">Anuj Mishra Short</span>
               <span className="block text-[15.5px] font-semibold text-on-surface leading-snug">{v.title}</span>
             </span>
           </button>
