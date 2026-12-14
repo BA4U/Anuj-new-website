@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import YtThumb from "@/components/YtThumb";
 
@@ -19,7 +18,6 @@ const PILLARS: PillarItem[] = [
   { id: "scripting", label: "Scripting", icon: "edit_note", gradient: "linear-gradient(135deg, #4936e6, #7c3aed)" },
   { id: "editing", label: "Editing", icon: "movie_edit", gradient: "linear-gradient(135deg, #6d28d9, #a855f7)" },
   { id: "publishing", label: "Publishing", icon: "publish", gradient: "linear-gradient(135deg, #2563eb, #4936e6)" },
-  { id: "converting", label: "Converting", icon: "trending_up", gradient: "linear-gradient(135deg, #059669, #0284c7)" },
 ];
 
 const LOOP_PILLARS: PillarItem[] = [...PILLARS, PILLARS[0]];
@@ -336,8 +334,6 @@ const BOOKING_URL = "/book";
 const Arrow = () => <span className="material-symbols-outlined text-[18px]">arrow_forward</span>;
 
 export default function Home() {
-  const router = useRouter();
-  const [heroChannelUrl, setHeroChannelUrl] = useState("");
   const [pillarIdx, setPillarIdx] = useState(0);
   const [noTransition, setNoTransition] = useState(false);
   const [wordWidth, setWordWidth] = useState<number | undefined>(undefined);
@@ -547,13 +543,13 @@ export default function Home() {
             </span>
           </h1>
 
-          {/* Personalized "I" Description (Zero em-dashes) */}
-          <p className="text-[16px] sm:text-[18.5px] text-on-surface-variant max-w-2xl leading-relaxed mb-7">
-            I help founders and creators grow on YouTube from end to end with research, scripting, thumbnails, retention editing, publishing, and analytics, powered by custom Claude AI workflows.
+          {/* Personalized "I" Description (Zero em-dashes, 2-3 lines max) */}
+          <p className="text-[16px] sm:text-[18.5px] text-on-surface-variant max-w-2xl leading-relaxed mb-8">
+            I&apos;ve helped 50+ founders and creators grow on YouTube with scripting, thumbnails, retention editing, publishing, and analytics, plus repurposing across their other social platforms.
           </p>
 
           {/* Dual CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-7">
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href={BOOKING_URL}
               className="btn btn-glow inline-flex items-center gap-2"
@@ -565,35 +561,6 @@ export default function Home() {
               View Case Studies
             </Link>
           </div>
-
-          {/* Inline Free YouTube Channel Audit Bar */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const q = heroChannelUrl.trim();
-              router.push(q ? `/youtube-funnel?channel=${encodeURIComponent(q)}` : "/youtube-funnel");
-            }}
-            className="w-full max-w-xl glass-card rounded-2xl p-2 border border-white/80 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
-          >
-            <div className="flex items-center gap-2.5 px-3 flex-1 min-w-0">
-              <YouTubeLogo className="w-5 h-5 shrink-0" />
-              <input
-                type="text"
-                value={heroChannelUrl}
-                onChange={(e) => setHeroChannelUrl(e.target.value)}
-                placeholder="Paste your youtube.com/@channel for a free audit..."
-                aria-label="YouTube channel URL for free audit"
-                className="w-full bg-transparent text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none py-2"
-              />
-            </div>
-            <button
-              type="submit"
-              className="btn btn-dark !py-2.5 !px-5 !text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5"
-            >
-              Analyze Free
-              <Arrow />
-            </button>
-          </form>
         </div>
       </section>
 
