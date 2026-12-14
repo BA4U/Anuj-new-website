@@ -3,76 +3,35 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import ScrollReveal from "@/components/ScrollReveal";
 import YtThumb from "@/components/YtThumb";
 
-/* ─── Rotating Platform Data (Official Brand Marks) ─────────────── */
-type PlatformItem = {
+/* ─── Rotating YouTube Authority Pillars ────────────────────────── */
+type PillarItem = {
   id: string;
   label: string;
-  gradient?: string;
-  color?: string;
+  icon: string;
+  gradient: string;
 };
 
-const PLATFORMS: PlatformItem[] = [
-  { id: "youtube", label: "YouTube", color: "#FF0000" },
-  { id: "instagram", label: "Instagram", gradient: "linear-gradient(135deg, #ec4899, #f97316)" },
-  { id: "linkedin", label: "LinkedIn", gradient: "linear-gradient(135deg, #0a66c2, #2563eb)" },
-  { id: "spotify", label: "Podcasts", gradient: "linear-gradient(135deg, #1db954, #0d9488)" },
+const PILLARS: PillarItem[] = [
+  { id: "scripting", label: "Scripting", icon: "edit_note", gradient: "linear-gradient(135deg, #4936e6, #7c3aed)" },
+  { id: "editing", label: "Editing", icon: "movie_edit", gradient: "linear-gradient(135deg, #6d28d9, #a855f7)" },
+  { id: "publishing", label: "Publishing", icon: "publish", gradient: "linear-gradient(135deg, #2563eb, #4936e6)" },
+  { id: "converting", label: "Converting", icon: "trending_up", gradient: "linear-gradient(135deg, #059669, #0284c7)" },
 ];
 
-const LOOP_PLATFORMS: PlatformItem[] = [...PLATFORMS, PLATFORMS[0]];
+const LOOP_PILLARS: PillarItem[] = [...PILLARS, PILLARS[0]];
 
-function PlatformLogo({ id, className = "w-full h-full" }: { id: string; className?: string }) {
-  if (id === "youtube") {
-    return (
-      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-        <path
-          fill="#FF0000"
-          d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"
-        />
-        <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-      </svg>
-    );
-  }
-  if (id === "instagram") {
-    return (
-      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-        <defs>
-          <radialGradient id="igBrandGrad" cx="30%" cy="107%" r="150%">
-            <stop offset="0%" stopColor="#fdf497" />
-            <stop offset="5%" stopColor="#fdf497" />
-            <stop offset="45%" stopColor="#fd5949" />
-            <stop offset="60%" stopColor="#d6249f" />
-            <stop offset="90%" stopColor="#285AEB" />
-          </radialGradient>
-        </defs>
-        <rect width="24" height="24" rx="6" fill="url(#igBrandGrad)" />
-        <path
-          fill="#fff"
-          d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
-          transform="translate(2.4 2.4) scale(0.8)"
-        />
-      </svg>
-    );
-  }
-  if (id === "linkedin") {
-    return (
-      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-        <path
-          fill="#0A66C2"
-          d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
-        />
-      </svg>
-    );
-  }
+function YouTubeLogo({ className = "w-full h-full" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="12" fill="#1DB954" />
       <path
-        fill="#fff"
-        d="M17.5 10.6c-3.3-2-8.8-2.2-12-1.2a1 1 0 0 1-.6-1.9c3.7-1.1 9.7-.9 13.6 1.4a1 1 0 0 1-1 1.7zm-.1 2.9c-.3.4-.8.5-1.2.3-2.8-1.7-7-2.2-10.3-1.2a.85.85 0 1 1-.5-1.6c3.8-1.2 8.5-.6 11.7 1.3.4.2.5.8.3 1.2zm-1.4 2.8c-.2.3-.6.4-.9.2-2.4-1.5-5.5-1.8-9.1-1a.7.7 0 0 1-.3-1.4c3.9-.9 7.3-.5 10.1 1.2.3.2.4.6.2 1z"
+        fill="#FF0000"
+        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"
       />
+      <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
     </svg>
   );
 }
@@ -377,9 +336,10 @@ const BOOKING_URL = "/book";
 const Arrow = () => <span className="material-symbols-outlined text-[18px]">arrow_forward</span>;
 
 export default function Home() {
-  const [platformIdx, setPlatformIdx] = useState(0);
+  const router = useRouter();
+  const [heroChannelUrl, setHeroChannelUrl] = useState("");
+  const [pillarIdx, setPillarIdx] = useState(0);
   const [noTransition, setNoTransition] = useState(false);
-  const [morphing, setMorphing] = useState(false);
   const [wordWidth, setWordWidth] = useState<number | undefined>(undefined);
   const itemRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -392,42 +352,37 @@ export default function Home() {
   const [motionOk, setMotionOk] = useState(true);
 
   const active = PROOF[proofIdx];
-  const currentPlatform = PLATFORMS[platformIdx % PLATFORMS.length];
 
   useEffect(() => {
     setMotionOk(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  // Measure active rotating platform item width so spacing stays exact
+  // Measure active rotating pillar item width so spacing stays exact
   useEffect(() => {
     const measure = () => {
-      const el = itemRefs.current[platformIdx % PLATFORMS.length];
+      const el = itemRefs.current[pillarIdx % PILLARS.length];
       if (el) setWordWidth(el.offsetWidth);
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [platformIdx]);
+  }, [pillarIdx]);
 
-  // Rotate platform upward in a seamless loop + sync corner 3D/blurred icons
+  // Rotate pillar upward in a seamless loop
   useEffect(() => {
     if (!motionOk) return;
     const timer = setInterval(() => {
-      setMorphing(true);
-      setTimeout(() => {
-        setPlatformIdx((i) => i + 1);
-        setMorphing(false);
-      }, 240);
-    }, 2500);
+      setPillarIdx((i) => i + 1);
+    }, 2400);
     return () => clearInterval(timer);
   }, [motionOk]);
 
-  // After sliding up to the cloned YouTube item, snap back to index 0 without transition
+  // After sliding up to the cloned first item, snap back to index 0 without transition
   useEffect(() => {
-    if (platformIdx !== PLATFORMS.length) return;
+    if (pillarIdx !== PILLARS.length) return;
     const resetTimer = setTimeout(() => {
       setNoTransition(true);
-      setPlatformIdx(0);
+      setPillarIdx(0);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           setNoTransition(false);
@@ -435,7 +390,7 @@ export default function Home() {
       });
     }, 720);
     return () => clearTimeout(resetTimer);
-  }, [platformIdx]);
+  }, [pillarIdx]);
 
   useEffect(() => {
     if (proofPaused || zoom || !motionOk) return;
@@ -494,29 +449,25 @@ export default function Home() {
         <div className="aurora aurora-b w-[480px] h-[480px] top-10 right-[-140px] opacity-40" />
 
         <div className="relative max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 text-center flex flex-col items-center">
-          {/* Synced 3D Glossy Corner Logo (Top Right) */}
+          {/* 3D Glossy YouTube Corner Logo (Top Right) */}
           <div
-            className={`hidden md:flex absolute right-4 lg:right-8 top-4 w-20 h-20 rounded-[22px] items-center justify-center border border-white/80 shadow-[0_24px_45px_-12px_rgba(73,54,230,0.3)] pointer-events-none float-y transition-all duration-500 ${
-              morphing ? "opacity-0 blur-md scale-75 translate-y-2" : "opacity-100 blur-0 scale-100"
-            }`}
+            className="hidden md:flex absolute right-4 lg:right-8 top-4 w-20 h-20 rounded-[22px] items-center justify-center border border-white/80 shadow-[0_24px_45px_-12px_rgba(73,54,230,0.3)] pointer-events-none float-y"
             style={{ background: "linear-gradient(145deg, rgba(255,255,255,0.95), rgba(243,240,255,0.85))" }}
             aria-hidden="true"
           >
             <div className="w-11 h-11 flex items-center justify-center">
-              <PlatformLogo id={currentPlatform.id} />
+              <YouTubeLogo />
             </div>
           </div>
 
-          {/* Synced Soft-Blurred Corner Logo (Bottom Left) */}
+          {/* Soft-Blurred YouTube Corner Logo (Bottom Left) */}
           <div
-            className={`hidden md:flex absolute left-4 lg:left-8 bottom-6 w-16 h-16 rounded-[18px] items-center justify-center border border-white/60 shadow-xl pointer-events-none float-y-delayed transition-all duration-500 ${
-              morphing ? "opacity-0 blur-lg scale-75" : "opacity-85 blur-[3.5px] scale-100"
-            }`}
+            className="hidden md:flex absolute left-4 lg:left-8 bottom-6 w-16 h-16 rounded-[18px] items-center justify-center border border-white/60 shadow-xl pointer-events-none float-y-delayed opacity-85 blur-[3.5px]"
             style={{ background: "linear-gradient(145deg, rgba(255,255,255,0.85), rgba(237,233,254,0.65))" }}
             aria-hidden="true"
           >
             <div className="w-9 h-9 flex items-center justify-center">
-              <PlatformLogo id={currentPlatform.id} />
+              <YouTubeLogo />
             </div>
           </div>
 
@@ -541,7 +492,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 2-Line Center-Aligned Headline with Inline Profile Photo & Official Brand Logos */}
+          {/* 2-Line Center-Aligned Headline with Inline Profile Photo & Official YouTube Logo */}
           <h1 className="text-[34px] sm:text-[50px] md:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.14] max-w-4xl mb-5 text-on-surface flex flex-col items-center">
             <span className="inline-flex items-center justify-center gap-x-[0.22em] flex-wrap">
               <span>I</span>
@@ -555,10 +506,14 @@ export default function Home() {
                   priority
                 />
               </span>
-              <span>Build Your Presence</span>
+              <span>Turn Your</span>
+              <span className="inline-flex items-center gap-[0.18em]">
+                <YouTubeLogo className="w-[0.78em] h-[0.78em] shrink-0" />
+                <span className="text-[#FF0000]">YouTube</span>
+              </span>
             </span>
-            <span className="inline-flex flex-wrap items-center justify-center gap-x-[0.26em]">
-              <span>&amp; Authority on</span>
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-[0.24em]">
+              <span>Into Authority by</span>
               <span
                 className="inline-block h-[1.2em] overflow-hidden align-middle transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ width: wordWidth ? `${wordWidth}px` : "auto" }}
@@ -569,27 +524,22 @@ export default function Home() {
                       ? "transition-none"
                       : "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   }`}
-                  style={{ transform: `translateY(-${platformIdx * 1.2}em)` }}
+                  style={{ transform: `translateY(-${pillarIdx * 1.2}em)` }}
                 >
-                  {LOOP_PLATFORMS.map((p, i) => (
+                  {LOOP_PILLARS.map((p, i) => (
                     <span
                       key={`${p.id}-${i}`}
                       ref={(el) => {
                         itemRefs.current[i] = el;
                       }}
-                      className="h-[1.2em] inline-flex items-center gap-[0.22em] whitespace-nowrap font-extrabold"
+                      className="h-[1.2em] inline-flex items-center gap-[0.18em] whitespace-nowrap font-extrabold"
                     >
-                      <PlatformLogo id={p.id} className="w-[0.78em] h-[0.78em] shrink-0" />
-                      {p.gradient ? (
-                        <span
-                          className="bg-clip-text text-transparent"
-                          style={{ backgroundImage: p.gradient }}
-                        >
-                          {p.label}
-                        </span>
-                      ) : (
-                        <span style={{ color: p.color }}>{p.label}</span>
-                      )}
+                      <span
+                        className="bg-clip-text text-transparent"
+                        style={{ backgroundImage: p.gradient }}
+                      >
+                        {p.label}
+                      </span>
                     </span>
                   ))}
                 </span>
@@ -598,12 +548,12 @@ export default function Home() {
           </h1>
 
           {/* Personalized "I" Description (Zero em-dashes) */}
-          <p className="text-[16px] sm:text-[18.5px] text-on-surface-variant max-w-2xl leading-relaxed mb-8">
-            I help creators and brands reach the right audience with content strategy, editing, publishing, and full social media management, all handled end-to-end.
+          <p className="text-[16px] sm:text-[18.5px] text-on-surface-variant max-w-2xl leading-relaxed mb-7">
+            I help founders and creators grow on YouTube from end to end with research, scripting, thumbnails, retention editing, publishing, and analytics, powered by custom Claude AI workflows.
           </p>
 
-          {/* Dual CTAs with Purple-Blue Gradient Call Button */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
+          {/* Dual CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-7">
             <Link
               href={BOOKING_URL}
               className="btn btn-glow inline-flex items-center gap-2"
@@ -615,6 +565,35 @@ export default function Home() {
               View Case Studies
             </Link>
           </div>
+
+          {/* Inline Free YouTube Channel Audit Bar */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const q = heroChannelUrl.trim();
+              router.push(q ? `/youtube-funnel?channel=${encodeURIComponent(q)}` : "/youtube-funnel");
+            }}
+            className="w-full max-w-xl glass-card rounded-2xl p-2 border border-white/80 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+          >
+            <div className="flex items-center gap-2.5 px-3 flex-1 min-w-0">
+              <YouTubeLogo className="w-5 h-5 shrink-0" />
+              <input
+                type="text"
+                value={heroChannelUrl}
+                onChange={(e) => setHeroChannelUrl(e.target.value)}
+                placeholder="Paste your youtube.com/@channel for a free audit..."
+                aria-label="YouTube channel URL for free audit"
+                className="w-full bg-transparent text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none py-2"
+              />
+            </div>
+            <button
+              type="submit"
+              className="btn btn-dark !py-2.5 !px-5 !text-xs whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5"
+            >
+              Analyze Free
+              <Arrow />
+            </button>
+          </form>
         </div>
       </section>
 

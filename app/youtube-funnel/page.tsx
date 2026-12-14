@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { parseChannelUrl } from "@/lib/youtube";
@@ -149,6 +149,11 @@ export default function YouTubeFunnelPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [inspectedChannel, setInspectedChannel] = useState<InspectedChannel | null>(null);
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("channel");
+    if (param) setChannelUrl(param);
+  }, []);
 
   const handleAnalyze = async (e: React.FormEvent) => {
     e.preventDefault();
