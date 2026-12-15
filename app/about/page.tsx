@@ -4,14 +4,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Anuj Mishra | Solo YouTube Growth Partner & Video Editor",
+  title: "About Anuj Mishra | Social Media Manager & Content Strategist",
   description:
-    "Discover how Anuj Mishra helps founders, creators, and B2B leaders scale YouTube channels with high-retention video editing, thumbnail packaging, and growth systems.",
+    "Discover how Anuj Mishra helps B2B businesses, founders, and creators grow across LinkedIn, YouTube, Instagram, and Podcasts with full-stack strategy, editing, and publishing.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Anuj Mishra | Solo YouTube Growth Partner & Video Editor",
+    title: "About Anuj Mishra | Social Media Manager & Content Strategist",
     description:
-      "5+ years scaling YouTube channels, video retention, and content operations for founders and creators worldwide.",
+      "5+ years managing and scaling LinkedIn, YouTube, Instagram, and Podcasts for B2B brands, founders, and creators worldwide.",
     url: "https://anuj4u.in/about",
     type: "profile",
     images: [
@@ -19,15 +19,15 @@ export const metadata: Metadata = {
         url: "/api/og",
         width: 1200,
         height: 630,
-        alt: "Anuj Mishra - Solo YouTube Growth Partner",
+        alt: "Anuj Mishra - Social Media Manager & Content Strategist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Anuj Mishra | Solo YouTube Growth Partner & Video Editor",
+    title: "About Anuj Mishra | Social Media Manager & Content Strategist",
     description:
-      "5+ years scaling YouTube channels, video retention, and content operations for founders and creators worldwide.",
+      "5+ years managing and scaling LinkedIn, YouTube, Instagram, and Podcasts for B2B brands, founders, and creators worldwide.",
     images: ["/api/og"],
   },
 };

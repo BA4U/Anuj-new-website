@@ -8,10 +8,10 @@ import MotionProvider from "@/components/MotionProvider";
 export const metadata: Metadata = {
   metadataBase: new URL("https://anuj4u.in"),
   title: {
-    default: "Anuj Mishra | Social Media & Video Growth Specialist",
+    default: "Anuj Mishra | Social Media Manager & Content Strategist",
     template: "%s | Anuj Mishra",
   },
-  description: "I build your presence and authority on YouTube, Instagram, LinkedIn, and Podcasts—combining high-retention video editing, AI-assisted workflows (Claude & Descript), thumbnails, and channel growth.",
+  description: "Social media manager and content strategist helping B2B businesses, founders, and creators grow on LinkedIn, YouTube, Instagram, and Podcasts.",
   keywords: [
     "Anuj Mishra",
     "YouTube Video Editor",
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Anuj Mishra",
     locale: "en_US",
-    title: "Anuj Mishra | Video Editing, AI Workflows & Social Growth",
-    description: "I build your presence and authority on YouTube, Instagram, LinkedIn, and Podcasts. 540+ videos edited, 100M+ views generated, 45+ creators & brands served.",
+    title: "Anuj Mishra | Social Media Manager & B2B Content Strategist",
+    description: "Helping B2B businesses, founders, and creators grow on LinkedIn, YouTube, Instagram, and Podcasts. 540+ videos produced, 100M+ views, 45+ clients served.",
     url: "https://anuj4u.in",
     images: [
       {
