@@ -51,47 +51,47 @@ interface TimelineEvent {
 const TIMELINE: TimelineEvent[] = [
   {
     period: "Sept 2026 – Present",
-    role: "Independent Content & Growth Freelancer",
-    highlight: "Currently Freelancing · AI & Content Systems",
+    role: "Social Media Manager & B2B Content Strategist",
+    highlight: "Full-Funnel Social Growth · AI Systems",
     description:
-      "Partnering directly with select creators, founders, and brands on video editing, scripting, thumbnails, and LinkedIn content. I work heavily with Claude Code and modern AI tools to build custom automations, speed up creative workflows, cut production time, and ship high-retention content consistently. I also run my own YouTube channel (Anuj Mishra) where I share AI workflows and SaaS product demos.",
-    tags: ["Claude Code & AI", "AI Automations", "YouTube & Shorts", "LinkedIn Content"],
+      "Partnering directly with B2B businesses, founders, and creators to manage end-to-end growth across LinkedIn, YouTube, Instagram, and Podcasts. I handle content strategy, scripting, packaging, retention editing, publishing, and analytics to turn consistent content into inbound leads and client calls. Using Claude Code and custom AI workflows, I automate research and production bottlenecks while running my own YouTube channel (Anuj Mishra).",
+    tags: ["B2B Social Strategy", "LinkedIn & YouTube", "Inbound Leads", "Claude AI Workflows"],
     icon: "rocket_launch",
   },
   {
     period: "Nov 2024 – Sept 2026",
-    role: "Tim Cakir (AI Operator)",
-    highlight: "2 Years YouTube + 9 Months Full Social Media",
+    role: "Social Media & Growth Lead · Tim Cakir (AI Operator)",
+    highlight: "2+ Years Social Media Management · 12.3K+ Subs & Leads",
     description:
-      "After leaving my full-time job to freelance, Tim Cakir reached out in November 2024. I managed his YouTube channel for nearly 2 years and ran his LinkedIn and full social media presence for 9 months until September 2026.",
-    tags: ["YouTube Management", "LinkedIn Content", "Social Media", "AI Operator"],
+      "Led social media management and multi-platform growth for Tim Cakir (AI Operator) across LinkedIn, YouTube, and short-form channels for 2+ years. Scaled his YouTube presence to 12.3K+ subscribers, 223K+ annual views, and 13–15% peak CTR, while managing LinkedIn content and funnel distribution that consistently brought in qualified B2B leads and client deals.",
+    tags: ["2+ Years Social Growth", "12.3K+ Subscribers", "223K+ Annual Views", "B2B Lead Gen"],
     icon: "trending_up",
   },
   {
     period: "Early 2024",
-    role: "Senior Video Editor · Indian Community",
-    highlight: "Scaled Channel to 24K Subscribers",
+    role: "Senior Video Editor & Growth Lead · Indian Community",
+    highlight: "Scaled Channel to 24,000 Subscribers",
     description:
-      "Joined Indian Community as a Senior Video Editor, where I edited YouTube podcasts featuring NRI guests in Descript, coordinated website updates with the team, and ran YouTube ad campaigns that helped grow the channel to 24K subscribers over 9 months.",
-    tags: ["Descript Podcasts", "YouTube Ads", "24K Subscribers", "Team Collaboration"],
+      "Joined Indian Community to manage podcast production in Descript, coordinate website updates with the team, and run targeted YouTube ad campaigns. Built a reliable publishing engine that helped scale the channel to 24,000 subscribers over 9 months.",
+    tags: ["24K Subscribers", "Descript Podcasts", "YouTube Ads", "Team Collaboration"],
     icon: "mic",
   },
   {
     period: "2022",
-    role: "Second YouTube Channel & First LinkedIn Client",
-    highlight: "Monetized Within Months",
+    role: "Channel Relaunch & First LinkedIn Client",
+    highlight: "Monetized in Months · First B2B Retainer",
     description:
-      "After losing my first channel, I started fresh in 2022 and got my second channel monetized within just a few months. Soon after, I began offering video editing services and landed my first freelance offer on LinkedIn.",
-    tags: ["Fast Monetization", "Client Services", "LinkedIn Offer", "Freelance Launch"],
+      "Started fresh with a new channel and got it monetized within months. Packaged those growth, retention, and thumbnail skills into a client offer and landed my first freelance retainer directly on LinkedIn.",
+    tags: ["Fast Monetization", "LinkedIn Outreach", "Client Retainers", "Content Packaging"],
     icon: "play_circle",
   },
   {
     period: "2020",
-    role: "First Gaming Channel (Where It All Started)",
+    role: "First YouTube Channel (0 → 11.1K Subscribers)",
     highlight: "11.1K Subs · 1,091,772 Views",
     description:
-      "Started my gaming YouTube channel in 2020 and got it monetized—growing it to 11.1K subscribers, 531 videos including livestreams, and 1,091,772 views. Although the channel was later hacked, it taught me everything about editing, pacing, thumbnails, and how YouTube audiences think.",
-    tags: ["11.1K Subscribers", "531 Videos & Streams", "1.09M+ Views", "Monetized"],
+      "Built and monetized my first channel from zero—growing it to 11.1K subscribers, 531 videos including livestreams, and 1,091,772 total views. That hands-on foundation taught me audience psychology, CTR packaging, retention pacing, and consistent publishing.",
+    tags: ["0 → 11.1K Subs", "531 Videos & Streams", "1.09M+ Views", "Monetized"],
     icon: "sports_esports",
   },
 ];
@@ -182,7 +182,7 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center mb-16 md:mb-20">
           <div className="md:col-span-7 text-center md:text-left flex flex-col items-center md:items-start order-2 md:order-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4 border border-primary/20 shadow-sm">
-              Video Producer &amp; Content Strategist
+              Social Media Manager &amp; Content Strategist
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-5 leading-[1.15]">
               Hi, I&apos;m <span className="gradient-text">Anuj Mishra.</span>
@@ -260,49 +260,15 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* CREATIVE TOOLKIT & PRODUCTION STACK (Moved above My Journey) */}
+        {/* EXPERIENCE TIMELINE - BEFORE PRODUCTION TOOLKIT */}
         <section className="mb-20">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="eyebrow mb-2">Production Toolkit</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
-              Tools I Build &amp; Edit In
-            </h2>
-            <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-              The software and workflows I use daily for editing, packaging, and channel growth.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
-            {TOOLKIT.map((tool, idx) => (
-              <div
-                key={tool.name}
-                className={`card-glow spotlight rounded-2xl p-6 border border-white/60 shadow-sm hover:shadow-[0_20px_45px_-15px_rgba(73,54,230,0.3)] transition-all duration-300 ${
-                  idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
-                }`}
-              >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/15 to-primary/5 text-primary flex items-center justify-center mb-4 shadow-sm">
-                  <span className="material-symbols-outlined text-2xl">{tool.icon}</span>
-                </div>
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-primary block mb-1">
-                  {tool.category}
-                </span>
-                <h3 className="text-base font-bold text-on-surface mb-2">{tool.name}</h3>
-                <p className="text-xs text-on-surface-variant leading-relaxed">{tool.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* EXPERIENCE TIMELINE - UPGRADED CARDS & CONNECTOR */}
-        <section className="mb-24">
           <div className="text-center max-w-xl mx-auto mb-14">
             <p className="eyebrow mb-2">My Journey</p>
             <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
               Experience &amp; Milestones
             </h2>
             <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-              How I evolved from running personal YouTube channels to orchestrating high-retention content
-              systems for international creators and B2B leaders.
+              How I grew from scaling personal channels to managing full social media engines that drive views, authority, and B2B leads.
             </p>
           </div>
 
@@ -353,6 +319,39 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* CREATIVE TOOLKIT & PRODUCTION STACK */}
+        <section className="mb-24">
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <p className="eyebrow mb-2">Production Toolkit</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-on-surface mb-3">
+              Tools I Build &amp; Edit In
+            </h2>
+            <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+              The software and workflows I use daily for editing, packaging, and channel growth.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+            {TOOLKIT.map((tool, idx) => (
+              <div
+                key={tool.name}
+                className={`card-glow spotlight rounded-2xl p-6 border border-white/60 shadow-sm hover:shadow-[0_20px_45px_-15px_rgba(73,54,230,0.3)] transition-all duration-300 ${
+                  idx < 3 ? "lg:col-span-2" : "lg:col-span-3"
+                }`}
+              >
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/15 to-primary/5 text-primary flex items-center justify-center mb-4 shadow-sm">
+                  <span className="material-symbols-outlined text-2xl">{tool.icon}</span>
+                </div>
+                <span className="text-[10.5px] font-bold uppercase tracking-wider text-primary block mb-1">
+                  {tool.category}
+                </span>
+                <h3 className="text-base font-bold text-on-surface mb-2">{tool.name}</h3>
+                <p className="text-xs text-on-surface-variant leading-relaxed">{tool.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
