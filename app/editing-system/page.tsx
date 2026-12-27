@@ -133,13 +133,13 @@ export default function EditingSystemPage() {
         />
 
         <div className="relative z-10 max-w-[1160px] mx-auto text-center">
-          <span className="eyebrow mb-2">Built from 500+ real client edits</span>
+          <span className="eyebrow mb-2">Built across 500+ edits for 20+ founders &amp; creators</span>
           <h1 className="display text-[36px] sm:text-[54px] lg:text-[72px] text-on-surface max-w-[15ch] mx-auto">
-            Your own video editor.{" "}
-            <span className="gradient-text">Pay once.</span>
+            Your editing team, on your Mac.{" "}
+            <span className="gradient-text">One-time investment.</span>
           </h1>
-          <p className="text-[17.5px] sm:text-[20px] leading-[1.45] text-on-surface-variant max-w-[34em] mx-auto mt-5">
-            Drop in raw footage, let Claude Code edit it using my 500-video playbook, and get a clean, branded cut—backed by my 1-on-1 human support.
+          <p className="text-[17.5px] sm:text-[20px] leading-[1.45] text-on-surface-variant max-w-[35em] mx-auto mt-5">
+            Stop waiting 5 days for revisions or paying $2,000/month retainers. Drop in raw footage, let Claude Code cut it with my 500-video playbook, and publish with my 1-on-1 support.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-7">
@@ -147,18 +147,18 @@ export default function EditingSystemPage() {
               href="#free"
               className="btn btn-glow min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              Get a free 1-minute test edit
+              Test it free on 1 minute of footage
             </a>
             <a
               href="#price"
               className="btn btn-secondary min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              See pricing (from $199)
+              See one-time plans (from $199)
             </a>
           </div>
 
           <p className="text-[13.5px] font-medium text-on-surface-variant mt-4">
-            One-time setup &middot; Zero monthly retainers to me &middot; 14-day setup guarantee
+            Zero monthly retainers to me &middot; Own the system forever &middot; 14-day setup guarantee
           </p>
 
           <div className="max-w-[1040px] mx-auto mt-9 sm:mt-11">
@@ -180,27 +180,27 @@ export default function EditingSystemPage() {
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center">
             <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface">
-              Raw clip in. Finished video out.
+              Raw recording to publish-ready cut—in minutes.
             </h2>
-            <p className="text-[17px] sm:text-[19px] text-on-surface-variant mt-3 max-w-[32em] mx-auto">
-              Click any step to see the exact same frame change.
+            <p className="text-[17px] sm:text-[19px] text-on-surface-variant mt-3 max-w-[34em] mx-auto">
+              Click any step to watch the exact same frame transform—from dead air to tight pacing, punch-ins, and clean sound.
             </p>
           </div>
           <WorkflowVisual />
         </div>
       </section>
 
-      {/* 3. Real Proof — curated work + verified client quotes */}
+      {/* 3. Proof — 20+ creators & verified client quotes */}
       <section
         id="proof"
         className="relative py-14 sm:py-20 px-5 sm:px-6 lg:px-10 scroll-mt-20"
       >
         <div className="max-w-[1160px] mx-auto text-center">
-          <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface">
-            Real output, real clients
+          <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface max-w-[18ch] mx-auto">
+            I&apos;ve helped 20+ creators ship faster—here&apos;s what it looks like.
           </h2>
           <p className="text-[17px] sm:text-[19px] text-on-surface-variant max-w-[34em] mx-auto mt-3">
-            Slide the speaker reel to compare raw and edited. Browse selected edits by format.
+            Slide the raw-vs-edited reel to see the pacing jump, and browse final cuts shipped for real channels.
           </p>
 
           <BeforeAfterGallery />
@@ -208,7 +208,7 @@ export default function EditingSystemPage() {
           {/* Verified client proof strip (about Anuj's editing work) */}
           <div className="mt-14 sm:mt-16 text-left">
             <p className="text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant mb-5">
-              Client feedback on my editing work
+              What founders say after working with me
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
               {PROOF_QUOTES.map((item) => (
@@ -255,13 +255,13 @@ export default function EditingSystemPage() {
           />
           <div className="relative z-10">
             <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-primary mb-2">
-              AI Speed + Real Human Support
+              Why you won&apos;t get stuck
             </p>
             <h2 className="display text-[28px] sm:text-[38px] text-on-surface">
-              I&apos;m Anuj. I&apos;ve edited 500+ videos—and I&apos;ll help you set this up.
+              I&apos;m Anuj. I&apos;ve edited 500+ videos—and I stay in your corner.
             </h2>
             <p className="text-[17px] sm:text-[18.5px] leading-[1.5] text-on-surface-variant mt-3 max-w-[34em]">
-              Most AI tools leave you alone with messy templates. This is the exact Claude Code workflow I use for founders and creators—and on the setup tiers, I jump on a live call with you to dial in your brand style and edit your first video together.
+              Most AI tools hand you a login and disappear. You&apos;re getting the exact system I built after helping 20+ creators scale—and on the setup tiers, we get on a live call to dial in your brand style and edit your first video together.
             </p>
             <p className="text-[14.5px] text-on-surface-variant mt-4">
               Want to test the output quality before buying?{" "}
@@ -288,10 +288,10 @@ export default function EditingSystemPage() {
         />
         <div className="relative z-10 max-w-[1160px] mx-auto text-center">
           <h2 className="display text-[32px] sm:text-[44px] lg:text-[56px] text-on-surface">
-            Buy it once. <span className="gradient-text">Keep it.</span>
+            A one-time investment. <span className="gradient-text">Yours for life.</span>
           </h2>
-          <p className="text-[17px] sm:text-[19px] text-on-surface-variant max-w-[34em] mx-auto mt-3">
-            No monthly fee to me. You only pay for your own Claude plan, from $20 a month.
+          <p className="text-[17px] sm:text-[19px] text-on-surface-variant max-w-[35em] mx-auto mt-3">
+            Replace $2,000/month editing retainers with a system you own forever. Your only ongoing cost is your own Claude plan (from $20/mo).
           </p>
 
           <div className="max-w-[980px] mx-auto mt-8 sm:mt-10">
@@ -319,10 +319,10 @@ export default function EditingSystemPage() {
           <div className="cta-card px-6 pt-7 pb-9 sm:p-11 lg:p-14 grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] gap-9 md:gap-14 items-center">
             <div className="relative z-10">
               <h2 className="display text-[30px] sm:text-[42px] lg:text-[48px] text-on-surface">
-                Not sure yet? Try it on your own footage.
+                Still skeptical? Watch it edit your own footage first.
               </h2>
               <p className="text-[17px] sm:text-[19px] leading-[1.45] text-[#3a3554] mt-4 max-w-[28em]">
-                Send me one raw minute. I&apos;ll run it through the system and send it back edited, free.
+                Send me 60 seconds of raw video. I&apos;ll run it through the system and send back the finished cut—so you judge the quality with zero risk.
               </p>
               <div className="mt-7">
                 <SampleEditButton label="Send my raw clip" />
