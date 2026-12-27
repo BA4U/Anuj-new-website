@@ -10,10 +10,10 @@ type Step = {
 };
 
 const STEPS: Step[] = [
-  { id: 0, title: "Raw footage", caption: "Wide unedited clip" },
-  { id: 1, title: "My editing skill", caption: "Cuts what drags" },
-  { id: 2, title: "Claude edits it", caption: "Punch-in, titles, sound" },
-  { id: 3, title: "Finished video", caption: "Ready to review" },
+  { id: 0, title: "1. Raw footage in", caption: "Drop your unedited clip" },
+  { id: 1, title: "2. Claude Code + my rules", caption: "Cuts dead air & tangents" },
+  { id: 2, title: "3. Brand & pacing pass", caption: "Punch-ins, captions, sound" },
+  { id: 3, title: "4. Output + Anuj's support", caption: "Ready to post, 1-on-1 backed" },
 ];
 
 const STEP_DURATION_MS = 3600;

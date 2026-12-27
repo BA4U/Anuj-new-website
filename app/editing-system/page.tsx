@@ -133,13 +133,13 @@ export default function EditingSystemPage() {
         />
 
         <div className="relative z-10 max-w-[1160px] mx-auto text-center">
-          <span className="eyebrow mb-2">Built from 500+ real edits</span>
-          <h1 className="display text-[36px] sm:text-[54px] lg:text-[72px] text-on-surface max-w-[14ch] mx-auto">
+          <span className="eyebrow mb-2">Built from 500+ real client edits</span>
+          <h1 className="display text-[36px] sm:text-[54px] lg:text-[72px] text-on-surface max-w-[15ch] mx-auto">
             Your own video editor.{" "}
             <span className="gradient-text">Pay once.</span>
           </h1>
-          <p className="text-[17.5px] sm:text-[20px] leading-[1.45] text-on-surface-variant max-w-[33em] mx-auto mt-5">
-            Raw footage in, edited video out. It&apos;s my editing system, running in Claude on your Mac.
+          <p className="text-[17.5px] sm:text-[20px] leading-[1.45] text-on-surface-variant max-w-[34em] mx-auto mt-5">
+            Drop in raw footage, let Claude Code edit it using my 500-video playbook, and get a clean, branded cut—backed by my 1-on-1 human support.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-7">
@@ -147,7 +147,7 @@ export default function EditingSystemPage() {
               href="#free"
               className="btn btn-glow min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              Get a free sample edit
+              Get a free 1-minute test edit
             </a>
             <a
               href="#price"
@@ -158,7 +158,7 @@ export default function EditingSystemPage() {
           </div>
 
           <p className="text-[13.5px] font-medium text-on-surface-variant mt-4">
-            No monthly fee to me &middot; Apple Silicon Mac &middot; Free 1-minute test edit first
+            One-time setup &middot; Zero monthly retainers to me &middot; 14-day setup guarantee
           </p>
 
           <div className="max-w-[1040px] mx-auto mt-9 sm:mt-11">
@@ -244,7 +244,40 @@ export default function EditingSystemPage() {
         </div>
       </section>
 
-      {/* 4. The Offer (MOVED UP!) — ROI Calculator + Pricing together */}
+      {/* 4. About Anuj + Human Support (builds trust right before pricing) */}
+      <section className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10">
+        <div className="max-w-[1040px] mx-auto glass-card rounded-[28px] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-7 sm:gap-12 items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/editing-system/anuj.jpg"
+            alt="Anuj Mishra"
+            className="relative z-10 w-full max-w-[220px] md:max-w-none rounded-[20px] bg-primary-fixed object-cover shadow-md"
+          />
+          <div className="relative z-10">
+            <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-primary mb-2">
+              AI Speed + Real Human Support
+            </p>
+            <h2 className="display text-[28px] sm:text-[38px] text-on-surface">
+              I&apos;m Anuj. I&apos;ve edited 500+ videos—and I&apos;ll help you set this up.
+            </h2>
+            <p className="text-[17px] sm:text-[18.5px] leading-[1.5] text-on-surface-variant mt-3 max-w-[34em]">
+              Most AI tools leave you alone with messy templates. This is the exact Claude Code workflow I use for founders and creators—and on the setup tiers, I jump on a live call with you to dial in your brand style and edit your first video together.
+            </p>
+            <p className="text-[14.5px] text-on-surface-variant mt-4">
+              Want to test the output quality before buying?{" "}
+              <a
+                href="#free"
+                className="font-semibold text-primary hover:underline"
+              >
+                Request a free 1-minute edit
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. The Offer — ROI Calculator + Pricing together */}
       <section
         id="price"
         className="relative py-16 sm:py-22 px-5 sm:px-6 lg:px-10 scroll-mt-20 overflow-hidden"
@@ -268,7 +301,7 @@ export default function EditingSystemPage() {
           <PricingGrid />
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-on-surface-variant">
-            <span>Mac M1 or newer</span>
+            <span>Works on any 2020+ Mac (M1 or newer)</span>
             <span>&middot;</span>
             <span>No coding required</span>
             <span>&middot;</span>
@@ -277,7 +310,7 @@ export default function EditingSystemPage() {
         </div>
       </section>
 
-      {/* 5. Free sample edit — signature glossy purple gradient CTA card */}
+      {/* 6. Free sample edit — signature glossy purple gradient CTA card */}
       <section
         id="free"
         className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10 scroll-mt-20"
@@ -310,36 +343,6 @@ export default function EditingSystemPage() {
                 className="absolute right-0 bottom-0 w-[78%] rounded-[16px] border-4 sm:border-[5px] border-white shadow-[0_26px_54px_-18px_rgba(43,31,138,0.55)]"
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. About Anuj */}
-      <section className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10">
-        <div className="max-w-[1040px] mx-auto glass-card rounded-[28px] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-7 sm:gap-12 items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/editing-system/anuj.jpg"
-            alt="Anuj Mishra"
-            className="relative z-10 w-full max-w-[220px] md:max-w-none rounded-[20px] bg-primary-fixed object-cover shadow-md"
-          />
-          <div className="relative z-10">
-            <h2 className="display text-[28px] sm:text-[38px] text-on-surface">
-              I&apos;m Anuj. I edit videos for a living.
-            </h2>
-            <p className="text-[17px] sm:text-[18.5px] leading-[1.5] text-on-surface-variant mt-3 max-w-[32em]">
-              I&apos;ve edited 500+ videos for founders, creators and brands. This is the exact system I built from that work, set up to run on your Mac.
-            </p>
-            <p className="text-[14.5px] text-on-surface-variant mt-4">
-              Want to test it before buying?{" "}
-              <a
-                href="#free"
-                className="font-semibold text-primary hover:underline"
-              >
-                Request a free 1-minute edit
-              </a>
-              .
-            </p>
           </div>
         </div>
       </section>
