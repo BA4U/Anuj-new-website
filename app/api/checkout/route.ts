@@ -36,6 +36,35 @@ export async function POST(request: NextRequest) {
       process.env.NEXT_PUBLIC_SITE_URL ||
       "https://anuj4u.in";
 
+    // 0) Direct Payment Links (Lemon Squeezy, PayPal, Gumroad, Wise, etc.)
+    const directLinks: Record<string, string | undefined> = {
+      system: process.env.CHECKOUT_URL_SYSTEM,
+      setup: process.env.CHECKOUT_URL_SETUP,
+      month: process.env.CHECKOUT_URL_MONTH,
+    };
+    const directUrl = directLinks[plan.id];
+    if (directUrl) {
+      await logLead({
+        source: "editing-system-checkout",
+        planId: plan.id,
+        planName: plan.name,
+        price: plan.price,
+        name,
+        email,
+        status: "redirected-to-payment-link",
+      });
+      if (emailConfigured()) {
+        await notifyAdmin(
+          `Checkout Started: ${plan.name} (${plan.price})`,
+          `<p><b>Customer:</b> ${escapeHtml(name)} (${escapeHtml(email)})</p>
+           <p><b>Plan:</b> ${escapeHtml(plan.name)} — ${escapeHtml(plan.price)}</p>`
+        );
+      }
+      const sep = directUrl.includes("?") ? "&" : "?";
+      const checkoutUrl = `${directUrl}${sep}checkout[email]=${encodeURIComponent(email)}&checkout[name]=${encodeURIComponent(name)}`;
+      return NextResponse.json({ ok: true, mode: "link", checkoutUrl });
+    }
+
     // 1) Primary: Razorpay Payment Link (supports International Cards in USD + Apple Pay + UPI)
     const rzpKey = process.env.RAZORPAY_KEY_ID;
     const rzpSecret = process.env.RAZORPAY_KEY_SECRET;
