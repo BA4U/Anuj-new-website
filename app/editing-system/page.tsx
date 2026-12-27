@@ -282,33 +282,88 @@ export default function EditingSystemPage() {
 
       {/* 4. About Anuj + Human Support (builds trust right before pricing) */}
       <section className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10">
-        <div className="max-w-[1040px] mx-auto glass-card rounded-[28px] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-7 sm:gap-12 items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/editing-system/anuj.jpg"
-            alt="Anuj Mishra"
-            className="relative z-10 w-full max-w-[220px] md:max-w-none rounded-[20px] bg-primary-fixed object-cover shadow-md"
-          />
-          <div className="relative z-10">
+        <div className="max-w-[1160px] mx-auto">
+          <div className="text-center max-w-[36em] mx-auto mb-9 sm:mb-11">
             <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-primary mb-2">
-              Why you won&apos;t get stuck
+              Everything Included
             </p>
-            <h2 className="display text-[28px] sm:text-[38px] text-on-surface">
-              I&apos;m Anuj. I&apos;ve edited 500+ videos, and I stay in your corner.
+            <h2 className="display text-[30px] sm:text-[42px] lg:text-[48px] text-on-surface">
+              What you get the moment you join
             </h2>
-            <p className="text-[17px] sm:text-[18.5px] leading-[1.5] text-on-surface-variant mt-3 max-w-[34em]">
-              Most AI tools hand you a login and leave you alone. You get the exact system I built after helping 20+ creators scale, plus a live setup call where we match your brand style and edit your first video together.
+            <p className="text-[16.5px] sm:text-[18px] text-on-surface-variant mt-3">
+              No fluff or locked upsells. Every file, prompt, and brand template you need to go from raw clip to finished video.
             </p>
-            <p className="text-[14.5px] text-on-surface-variant mt-4">
-              Want to test the output quality before buying?{" "}
-              <a
-                href="#free"
-                className="font-semibold text-primary hover:underline"
-              >
-                Request a free 1-minute edit
-              </a>
-              .
-            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {[
+              {
+                num: "01",
+                title: "1-Click Setup Skill",
+                desc: "Checks your system and installs the free editing tools automatically so nothing breaks.",
+              },
+              {
+                num: "02",
+                title: "Your Custom Brand Skill",
+                desc: "Locks in your fonts, colors, logo, and caption style so every export looks like your channel.",
+              },
+              {
+                num: "03",
+                title: "Full Long-Form Editing Skill",
+                desc: "Cuts dead air, adds punch-ins, cleans audio, and drops in titles and pacing fixes.",
+              },
+              {
+                num: "04",
+                title: "Shorts & Reels Extractor",
+                desc: "Pulls the sharpest vertical moments from any long video with captions ready to post.",
+              },
+              {
+                num: "05",
+                title: "Copy-Paste Prompts & Practice Clip",
+                desc: "Ready prompts plus a sample clip so you can test and see your first result in minutes.",
+              },
+              {
+                num: "06",
+                title: "Direct Human Support",
+                desc: "Email help on every plan, plus live 1-on-1 setup calls and custom branding on setup tiers.",
+              },
+            ].map((item) => (
+              <div key={item.num} className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <span className="text-[11px] font-bold tracking-[0.12em] text-primary">
+                    {item.num}
+                  </span>
+                  <h3 className="text-[17px] font-bold text-on-surface mt-1.5 mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 glass-card rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/editing-system/anuj.jpg"
+                alt="Anuj Mishra"
+                width={44}
+                height={44}
+                className="w-11 h-11 rounded-full object-cover ring-2 ring-white shadow-sm shrink-0"
+              />
+              <p className="text-[14px] text-on-surface-variant">
+                <strong className="text-on-surface">Backed by Anuj Mishra:</strong> Need help installing or tuning your style? Pick a setup tier for a live call where we edit your first video together.
+              </p>
+            </div>
+            <a
+              href="#price"
+              className="btn btn-glow px-5 py-2.5 text-[13.5px] font-semibold shrink-0"
+            >
+              Choose your plan
+            </a>
           </div>
         </div>
       </section>
