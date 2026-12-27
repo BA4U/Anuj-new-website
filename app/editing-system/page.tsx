@@ -133,13 +133,13 @@ export default function EditingSystemPage() {
         />
 
         <div className="relative z-10 max-w-[1160px] mx-auto text-center">
-          <span className="eyebrow mb-2">Built across 500+ edits for 20+ founders &amp; creators</span>
-          <h1 className="display text-[36px] sm:text-[54px] lg:text-[72px] text-on-surface max-w-[15ch] mx-auto">
-            Your editing team, on your Mac.{" "}
+          <span className="eyebrow mb-2">Built from 500+ edits for 20+ creators</span>
+          <h1 className="display text-[36px] sm:text-[54px] lg:text-[72px] text-on-surface max-w-[14ch] mx-auto">
+            Your own video editor.{" "}
             <span className="gradient-text">One-time investment.</span>
           </h1>
-          <p className="text-[17.5px] sm:text-[20px] leading-[1.45] text-on-surface-variant max-w-[35em] mx-auto mt-5">
-            Stop waiting 5 days for revisions or paying $2,000/month retainers. Drop in raw footage, let Claude Code cut it with my 500-video playbook, and publish with my 1-on-1 support.
+          <p className="text-[17.5px] sm:text-[20px] leading-[1.45] text-on-surface-variant max-w-[33em] mx-auto mt-5">
+            Drop in raw footage and get a clean, branded cut in minutes. Built from my 500-video playbook and backed by my personal support.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-7">
@@ -147,18 +147,18 @@ export default function EditingSystemPage() {
               href="#free"
               className="btn btn-glow min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              Test it free on 1 minute of footage
+              Get a free 1-minute test edit
             </a>
             <a
               href="#price"
               className="btn btn-secondary min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              See one-time plans (from $199)
+              See plans (from $199)
             </a>
           </div>
 
           <p className="text-[13.5px] font-medium text-on-surface-variant mt-4">
-            Zero monthly retainers to me &middot; Own the system forever &middot; 14-day setup guarantee
+            No monthly retainer &middot; Own it for life &middot; Free test edit first
           </p>
 
           <div className="max-w-[1040px] mx-auto mt-9 sm:mt-11">
@@ -180,10 +180,10 @@ export default function EditingSystemPage() {
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center">
             <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface">
-              Raw recording to publish-ready cut—in minutes.
+              Raw clip in. Finished video out.
             </h2>
             <p className="text-[17px] sm:text-[19px] text-on-surface-variant mt-3 max-w-[34em] mx-auto">
-              Click any step to watch the exact same frame transform—from dead air to tight pacing, punch-ins, and clean sound.
+              Click any step to watch the exact same frame change from raw recording to clean, branded cut.
             </p>
           </div>
           <WorkflowVisual />
@@ -191,52 +191,52 @@ export default function EditingSystemPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-8">
             <div className="glass-card rounded-2xl p-5 sm:p-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
-                Save Days, Not Just Dollars
+                Save Time
               </p>
               <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
-                Stop chasing editors &amp; waiting 4 days
+                Ready right after you record
               </h3>
               <p className="text-[14px] text-on-surface-variant leading-relaxed">
-                No uploading huge raw files, writing long feedback docs, or waiting days for v1. Get your rough-to-branded cut right after you stop recording.
+                No uploading huge files or waiting days to see a first draft. Run it right when you finish filming.
               </p>
             </div>
             <div className="glass-card rounded-2xl p-5 sm:p-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
-                Run in Seconds or Schedule It
+                Automate It
               </p>
               <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
-                Automate your post-recording workflow
+                Trigger in seconds or schedule it
               </h3>
               <p className="text-[14px] text-on-surface-variant leading-relaxed">
-                Once your recording is done, run the system in a few seconds—or schedule it to process automatically on your publish days while you focus on filming.
+                Hit run in a few seconds, or schedule it to process automatically on your upload days.
               </p>
             </div>
             <div className="glass-card rounded-2xl p-5 sm:p-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
-                Your Choice on Final Polish
+                Easy Revisions
               </p>
               <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
-                Review it yourself—or give it to your editor
+                Review it or hand it to your editor
               </h3>
               <p className="text-[14px] text-on-surface-variant leading-relaxed">
-                Do quick text-based revisions yourself in minutes, or hand this skill to a junior editor/reviewer so they only spend time on the final 10% polish.
+                Ask for quick changes in plain English, or pass the skill to your editor so they only polish the final 10%.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Proof — 20+ creators & verified client quotes */}
+      {/* 3. Proof */}
       <section
         id="proof"
         className="relative py-14 sm:py-20 px-5 sm:px-6 lg:px-10 scroll-mt-20"
       >
         <div className="max-w-[1160px] mx-auto text-center">
           <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface max-w-[18ch] mx-auto">
-            I&apos;ve helped 20+ creators ship faster—here&apos;s what it looks like.
+            I&apos;ve helped 20+ creators ship faster.
           </h2>
           <p className="text-[17px] sm:text-[19px] text-on-surface-variant max-w-[34em] mx-auto mt-3">
-            Slide the raw-vs-edited reel to see the pacing jump, and browse final cuts shipped for real channels.
+            Slide the reel to compare raw and edited, and watch finished videos below.
           </p>
 
           <BeforeAfterGallery />
@@ -294,10 +294,10 @@ export default function EditingSystemPage() {
               Why you won&apos;t get stuck
             </p>
             <h2 className="display text-[28px] sm:text-[38px] text-on-surface">
-              I&apos;m Anuj. I&apos;ve edited 500+ videos—and I stay in your corner.
+              I&apos;m Anuj. I&apos;ve edited 500+ videos, and I stay in your corner.
             </h2>
             <p className="text-[17px] sm:text-[18.5px] leading-[1.5] text-on-surface-variant mt-3 max-w-[34em]">
-              Most AI tools hand you a login and disappear. You&apos;re getting the exact system I built after helping 20+ creators scale—and on the setup tiers, we get on a live call to dial in your brand style and edit your first video together.
+              Most AI tools hand you a login and leave you alone. You get the exact system I built after helping 20+ creators scale, plus a live setup call where we match your brand style and edit your first video together.
             </p>
             <p className="text-[14.5px] text-on-surface-variant mt-4">
               Want to test the output quality before buying?{" "}
@@ -358,7 +358,7 @@ export default function EditingSystemPage() {
                 Still skeptical? Watch it edit your own footage first.
               </h2>
               <p className="text-[17px] sm:text-[19px] leading-[1.45] text-[#3a3554] mt-4 max-w-[28em]">
-                Send me 60 seconds of raw video. I&apos;ll run it through the system and send back the finished cut—so you judge the quality with zero risk.
+                Send me 60 seconds of raw video. I&apos;ll run it through the system and send back the finished cut so you can judge the quality with zero risk.
               </p>
               <div className="mt-7">
                 <SampleEditButton label="Send my raw clip" />
