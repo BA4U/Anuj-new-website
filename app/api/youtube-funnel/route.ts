@@ -291,6 +291,13 @@ function planEmailHtml(
       <p style="margin:0 0 10px;font-size:11px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:0.8px;">Priority Action Plan</p>
       ${actionRows}
 
+      <div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:8px;padding:16px 18px;margin-top:20px;text-align:center;">
+        <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#4936e6;text-transform:uppercase;letter-spacing:0.6px;">Free Bonus Resource Pack</p>
+        <p style="margin:0 0 10px;font-size:13.5px;font-weight:700;color:#0f172a;">Download the YouTube Growth &amp; Packaging Playbook (PDF)</p>
+        <a href="https://anuj4u.in/resources/anuj-youtube-growth-playbook.pdf" style="display:inline-block;background:#4936e6;color:#ffffff;text-decoration:none;font-weight:600;font-size:12.5px;padding:9px 16px;border-radius:6px;margin-right:6px;">Download PDF Guide ↓</a>
+        <a href="https://anuj4u.in/resources" style="display:inline-block;background:#ffffff;color:#4936e6;border:1px solid #c7d2fe;text-decoration:none;font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:6px;">Open Resource Hub</a>
+      </div>
+
       <div style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:18px 20px;margin-top:20px;">
         <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#0f172a;">Want me to walk through ${escapeHtml(channel.name)} 1-on-1?</p>
         <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.55;">I work directly with creators to fix their #1 bottleneck (${escapeHtml(weakestFactorLabel)}), redesign thumbnails, and tighten retention editing. Grab a free 15-minute slot to review your next 3 videos together.</p>
@@ -431,6 +438,12 @@ function reviewEmailHtml(channel: YouTubeChannelData, channelUrl: string) {
       <p style="margin:0;font-size:13px;color:#374151;line-height:1.55;">On your next video, skip any channel greeting or setup preamble—open in the first 8 seconds by confirming the exact promise of your title/thumbnail, then introduce one curiosity loop before the 30-second mark.</p>
     </div>
     ${factorRows}
+    <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:18px;margin:18px 0;text-align:center;">
+      <p style="margin:0 0 6px;font-size:11px;font-weight:700;color:#4936e6;text-transform:uppercase;letter-spacing:0.8px;">Free Bonus Resource Pack</p>
+      <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#111827;">Download the YouTube Growth &amp; Packaging Playbook (PDF)</p>
+      <a href="https://anuj4u.in/resources/anuj-youtube-growth-playbook.pdf" style="display:inline-block;background:#4936e6;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 20px;border-radius:8px;margin-right:8px;">Download PDF Guide ↓</a>
+      <a href="https://anuj4u.in/resources" style="display:inline-block;background:#fff;color:#4936e6;border:1px solid #c7d2fe;text-decoration:none;font-weight:600;font-size:13px;padding:9px 18px;border-radius:8px;">Open Resource Hub</a>
+    </div>
     <div style="background:linear-gradient(135deg,#111827,#1f2937);border-radius:16px;padding:24px;margin-top:20px;text-align:center;color:#fff;">
       <p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a5b4fc;margin:0 0 6px;">Personalized Walkthrough</p>
       <h2 style="font-size:18px;font-weight:700;margin:0 0 8px;color:#fff;">Want a custom teardown of your titles, thumbnails &amp; intros?</h2>

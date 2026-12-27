@@ -862,6 +862,23 @@ export default function YouTubeFunnelPage() {
                   <p className="text-sm text-slate-600">
                     Your structured audit report is on its way to <strong>{email}</strong>.
                   </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    <Link
+                      href="/resources"
+                      className="inline-flex items-center gap-1.5 bg-primary text-white font-semibold px-4 py-2 rounded-xl text-xs hover:bg-primary/90 transition-all"
+                    >
+                      <span className="material-symbols-outlined text-sm">menu_book</span>
+                      Open Creator Resources
+                    </Link>
+                    <a
+                      href="/resources/anuj-youtube-growth-playbook.pdf"
+                      download="Anuj-Mishra-YouTube-Growth-Playbook.pdf"
+                      className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-800 font-semibold px-4 py-2 rounded-xl text-xs border border-slate-200 hover:bg-slate-200/70 transition-all"
+                    >
+                      <span className="material-symbols-outlined text-sm">download</span>
+                      Download PDF Guide
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
