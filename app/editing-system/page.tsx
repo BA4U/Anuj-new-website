@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import CompareSlider from "./CompareSlider";
-import WorkflowVisual from "./WorkflowVisual";
-import BeforeAfterGallery from "./BeforeAfterGallery";
 import SavingsCalculator from "./SavingsCalculator";
 import { PricingGrid, SampleEditButton } from "./LaunchToastButton";
 
@@ -16,29 +14,6 @@ export const metadata: Metadata = {
     follow: false,
   },
 };
-
-const PROOF_QUOTES = [
-  {
-    name: "Victor Chan",
-    role: "Founder, Launch Excel",
-    photo: "/testimonials/victor-chan.jpg",
-    quote:
-      "Anuj has been a game-changer for my video production, handling both long-form YouTube edits and sales-page VSLs with excellent results.",
-  },
-  {
-    name: "Dr. Maurice Maurer",
-    role: "Founder, Training Scientists",
-    photo: "/testimonials/maurice-maurer.jpg",
-    quote:
-      "He did an excellent job, always responds very quickly and produces great results.",
-  },
-  {
-    name: "Ross Zeiger",
-    role: "Founder, Descript Mastery",
-    photo: "/testimonials/ross-zeiger.jpg",
-    quote: "Anuj is great! Professional, fast, and easy to work with.",
-  },
-];
 
 const FAQ_ITEMS: { q: string; content: React.ReactNode }[] = [
   {
@@ -172,115 +147,7 @@ export default function EditingSystemPage() {
         </div>
       </section>
 
-      {/* 2. How it works — single transforming real video frame */}
-      <section
-        id="how"
-        className="relative py-14 sm:py-20 px-5 sm:px-6 lg:px-10 scroll-mt-20"
-      >
-        <div className="max-w-[1160px] mx-auto">
-          <div className="text-center">
-            <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface">
-              Raw clip in. Finished video out.
-            </h2>
-            <p className="text-[17px] sm:text-[19px] text-on-surface-variant mt-3 max-w-[34em] mx-auto">
-              Click any step to watch the exact same frame change from raw recording to clean, branded cut.
-            </p>
-          </div>
-          <WorkflowVisual />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-8">
-            <div className="glass-card rounded-2xl p-5 sm:p-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
-                Save Time
-              </p>
-              <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
-                Ready right after you record
-              </h3>
-              <p className="text-[14px] text-on-surface-variant leading-relaxed">
-                No uploading huge files or waiting days to see a first draft. Run it right when you finish filming.
-              </p>
-            </div>
-            <div className="glass-card rounded-2xl p-5 sm:p-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
-                Automate It
-              </p>
-              <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
-                Trigger in seconds or schedule it
-              </h3>
-              <p className="text-[14px] text-on-surface-variant leading-relaxed">
-                Hit run in a few seconds, or schedule it to process automatically on your upload days.
-              </p>
-            </div>
-            <div className="glass-card rounded-2xl p-5 sm:p-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
-                Easy Revisions
-              </p>
-              <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
-                Review it or hand it to your editor
-              </h3>
-              <p className="text-[14px] text-on-surface-variant leading-relaxed">
-                Ask for quick changes in plain English, or pass the skill to your editor so they only polish the final 10%.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Proof */}
-      <section
-        id="proof"
-        className="relative py-14 sm:py-20 px-5 sm:px-6 lg:px-10 scroll-mt-20"
-      >
-        <div className="max-w-[1160px] mx-auto text-center">
-          <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface max-w-[18ch] mx-auto">
-            I&apos;ve helped 20+ creators ship faster.
-          </h2>
-          <p className="text-[17px] sm:text-[19px] text-on-surface-variant max-w-[34em] mx-auto mt-3">
-            Slide the reel to compare raw and edited, and watch finished videos below.
-          </p>
-
-          <BeforeAfterGallery />
-
-          {/* Verified client proof strip (about Anuj's editing work) */}
-          <div className="mt-14 sm:mt-16 text-left">
-            <p className="text-center text-[13px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant mb-5">
-              What founders say after working with me
-            </p>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-              {PROOF_QUOTES.map((item) => (
-                <figure
-                  key={item.name}
-                  className="glass-card rounded-[22px] p-5 sm:p-6 m-0 flex flex-col justify-between"
-                >
-                  <blockquote className="relative z-10 text-[15px] leading-relaxed text-on-surface">
-                    &ldquo;{item.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="relative z-10 flex items-center gap-3 mt-5 pt-4 border-t border-primary/10">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.photo}
-                      alt={item.name}
-                      width={40}
-                      height={40}
-                      className="w-10 h-10 rounded-full object-cover shrink-0 bg-primary-fixed ring-2 ring-white shadow-sm"
-                    />
-                    <div className="min-w-0">
-                      <div className="text-[14px] font-bold text-on-surface">
-                        {item.name}
-                      </div>
-                      <div className="text-[12.5px] text-on-surface-variant">
-                        {item.role}
-                      </div>
-                    </div>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. About Anuj + Human Support (builds trust right before pricing) */}
+      {/* 2. What You Get Included */}
       <section className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10">
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center max-w-[36em] mx-auto mb-9 sm:mb-11">
