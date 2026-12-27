@@ -309,9 +309,6 @@ export default function ResourcesPage() {
                   >
                     {status === "sending" ? "Sending to your inbox…" : "Send Me the Playbook →"}
                   </button>
-                  <p className="text-[11px] text-slate-500 text-center">
-                    Instant email + PDF download. Zero spam.
-                  </p>
                 </form>
               </>
             )}

@@ -644,10 +644,12 @@ export async function POST(request: NextRequest) {
        <p><b>Plan Generated:</b> ${hasPlan ? "Yes (30 days sent)" : "Needs manual follow up"}</p>`
     );
 
-    // 5) Send customized email to the creator
+    // 5) Send customized email to the creator (BCC admin so you get an exact copy)
+    const adminEmail = process.env.ADMIN_EMAIL;
     try {
       await sendEmail({
         to: [email],
+        bcc: adminEmail ? [adminEmail] : undefined,
         subject: hasPlan
           ? `Your 30-Day YouTube Growth Plan for ${channel.name}`
           : `Auditing ${channel.name}: Your YouTube Plan is Coming`,

@@ -19,6 +19,7 @@ export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY);
 /** Send one email through Resend. Throws with a readable message on failure. */
 export async function sendEmail(opts: {
   to: string[];
+  bcc?: string[];
   subject: string;
   html: string;
   replyTo?: string;
@@ -27,12 +28,14 @@ export async function sendEmail(opts: {
   if (!key) throw new Error("EMAIL_NOT_CONFIGURED");
   const rawFrom = (process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev").trim();
   const from = rawFrom.includes("<") ? rawFrom : `Anuj Mishra <${rawFrom}>`;
+  const bccList = (opts.bcc || []).filter((addr) => addr && !opts.to.includes(addr));
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from,
       to: opts.to,
+      ...(bccList.length > 0 ? { bcc: bccList } : {}),
       reply_to: opts.replyTo || "contact@anuj4u.in",
       subject: opts.subject,
       html: opts.html,

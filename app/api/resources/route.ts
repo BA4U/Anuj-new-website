@@ -95,8 +95,10 @@ export async function POST(request: NextRequest) {
       <p style="margin-top:20px;font-size:13px;color:#6b7280;text-align:center;">Anuj Mishra · Solo Growth Partner · <a href="mailto:contact@anuj4u.in" style="color:#4936e6;">contact@anuj4u.in</a></p>
     </div></body></html>`;
 
+    const adminEmail = process.env.ADMIN_EMAIL;
     await sendEmail({
       to: [email],
+      bcc: adminEmail ? [adminEmail] : undefined,
       subject: resource.emailSubject,
       html,
     });

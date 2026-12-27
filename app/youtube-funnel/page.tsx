@@ -926,10 +926,6 @@ export default function YouTubeFunnelPage() {
                       {emailError}
                     </p>
                   )}
-                  <p className="text-[11px] text-slate-500 mt-2.5 flex items-center gap-1">
-                    <span className="material-symbols-outlined text-xs">lock</span>
-                    No spam. Only your audit report.
-                  </p>
                 </div>
               )}
             </div>
