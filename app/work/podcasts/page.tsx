@@ -4,7 +4,7 @@ import VideoTile from "@/components/VideoTile";
 import { LONG_FORM, CONTENT_TYPES } from "@/lib/work-data";
 
 export const metadata: Metadata = {
-  title: "Podcasts & Interviews | Anuj Mishra",
+  title: "Podcasts & Interviews",
   description: "Full studio podcast episodes, remote multi-cam interviews, and creator dialogues edited by Anuj Mishra.",
   alternates: { canonical: "/work/podcasts" },
   openGraph: {

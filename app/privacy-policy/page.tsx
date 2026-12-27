@@ -5,6 +5,14 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Anuj Mishra (anuj4u.in) collects, uses, and protects your data, including contact forms, the LinkedIn content funnel, email communications, and privacy-friendly analytics.",
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: "Privacy Policy | Anuj Mishra",
+    description:
+      "How Anuj Mishra (anuj4u.in) collects, uses, and protects your data.",
+    url: "https://anuj4u.in/privacy-policy",
+    type: "website",
+  },
 };
 
 function Section({

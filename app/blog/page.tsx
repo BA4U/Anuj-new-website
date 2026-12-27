@@ -5,7 +5,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import { POSTS } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
-  title: "Blog & Growth Notes: YouTube & LinkedIn Playbooks | Anuj Mishra",
+  title: "Blog & Growth Notes: YouTube & LinkedIn Playbooks",
   description:
     "Actionable, tested playbooks on YouTube channel growth, video retention, thumbnail packaging, and LinkedIn B2B inbound strategy by Anuj Mishra.",
   alternates: { canonical: "/blog" },

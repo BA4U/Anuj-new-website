@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "Free Growth Tools",
   description:
     "Free, AI-powered growth tools by Anuj Mishra, LinkedIn content calendar, YouTube retention audit, Reel hook swipe file, and an ad creative ROI calculator. Built to turn content into revenue.",
+  alternates: { canonical: "/funnels" },
+  openGraph: {
+    title: "Free Growth Tools | Anuj Mishra",
+    description:
+      "Free, AI-powered growth tools by Anuj Mishra: LinkedIn content calendar, YouTube retention audit, Reel hook swipe file, and an ad creative ROI calculator.",
+    url: "https://anuj4u.in/funnels",
+    type: "website",
+  },
 };
 
 type Tool = {

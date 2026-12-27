@@ -6,7 +6,7 @@ import VideoTile from "@/components/VideoTile";
 import { LONG_FORM, DEMO_LAUNCH_VIDEOS, SHORT_FORM, THUMBNAILS } from "@/lib/work-data";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Anuj Mishra",
+  title: "Portfolio",
   description: "Podcasts, long-form YouTube tutorials, SaaS product videos, short videos, and thumbnails by Anuj Mishra.",
   alternates: { canonical: "/work" },
   openGraph: {

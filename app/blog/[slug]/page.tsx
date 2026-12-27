@@ -12,7 +12,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = POSTS.find((p) => p.slug === params.slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Anuj Mishra`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -22,6 +22,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       type: "article",
       publishedTime: post.date,
       authors: ["Anuj Mishra"],
+      images: post.cover ? [{ url: post.cover, alt: post.title }] : undefined,
     },
   };
 }
@@ -51,11 +52,23 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
+    image: post.cover ? `https://anuj4u.in${post.cover}` : "https://anuj4u.in/api/og",
     datePublished: post.date,
     dateModified: post.date,
     author: { "@type": "Person", name: "Anuj Mishra", url: "https://anuj4u.in/about" },
-    publisher: { "@type": "Person", name: "Anuj Mishra" },
-    mainEntityOfPage: `https://anuj4u.in/blog/${post.slug}`,
+    publisher: {
+      "@type": "Organization",
+      name: "Anuj Mishra",
+      url: "https://anuj4u.in",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://anuj4u.in/anuj-logo.jpg",
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://anuj4u.in/blog/${post.slug}`,
+    },
   };
 
   return (
