@@ -187,6 +187,42 @@ export default function EditingSystemPage() {
             </p>
           </div>
           <WorkflowVisual />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-8">
+            <div className="glass-card rounded-2xl p-5 sm:p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
+                Save Days, Not Just Dollars
+              </p>
+              <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
+                Stop chasing editors &amp; waiting 4 days
+              </h3>
+              <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                No uploading huge raw files, writing long feedback docs, or waiting days for v1. Get your rough-to-branded cut right after you stop recording.
+              </p>
+            </div>
+            <div className="glass-card rounded-2xl p-5 sm:p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
+                Run in Seconds or Schedule It
+              </p>
+              <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
+                Automate your post-recording workflow
+              </h3>
+              <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                Once your recording is done, run the system in a few seconds—or schedule it to process automatically on your publish days while you focus on filming.
+              </p>
+            </div>
+            <div className="glass-card rounded-2xl p-5 sm:p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-primary mb-1.5">
+                Your Choice on Final Polish
+              </p>
+              <h3 className="text-[17px] font-bold text-on-surface mb-1.5">
+                Review it yourself—or give it to your editor
+              </h3>
+              <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                Do quick text-based revisions yourself in minutes, or hand this skill to a junior editor/reviewer so they only spend time on the final 10% polish.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

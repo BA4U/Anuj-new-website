@@ -14,6 +14,7 @@ export default function SavingsCalculator() {
   const claudePlan = videosPerMonth > 4 ? 100 : 20;
   const systemFirstYear = 499 + claudePlan * 12;
   const saved = Math.max(0, editorFirstYear - systemFirstYear);
+  const daysWaitingSaved = videosPerMonth * 4 * 12; // ~4 days turnaround + revision wait per video
   const maxVal = Math.max(editorFirstYear, systemFirstYear);
 
   return (
@@ -97,6 +98,42 @@ export default function SavingsCalculator() {
                 Save ~{formatUsd(saved)} in year 1
               </span>
             )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-primary/10">
+            <div className="rounded-xl bg-white/75 px-3.5 py-2.5 border border-primary/10">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                Waiting saved
+              </p>
+              <p className="text-[16px] font-bold text-on-surface tabular-nums mt-0.5">
+                ~{daysWaitingSaved} days/yr
+              </p>
+              <p className="text-[11.5px] text-on-surface-variant leading-snug mt-0.5">
+                No 3–5 day v1 &amp; revision delays
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/75 px-3.5 py-2.5 border border-primary/10">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                Effort to run
+              </p>
+              <p className="text-[16px] font-bold text-primary mt-0.5">
+                A few seconds
+              </p>
+              <p className="text-[11.5px] text-on-surface-variant leading-snug mt-0.5">
+                Trigger after recording or schedule it
+              </p>
+            </div>
+            <div className="rounded-xl bg-white/75 px-3.5 py-2.5 border border-primary/10">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                Revisions &amp; team
+              </p>
+              <p className="text-[16px] font-bold text-on-surface mt-0.5">
+                80% done for you
+              </p>
+              <p className="text-[11.5px] text-on-surface-variant leading-snug mt-0.5">
+                Review yourself or hand to an editor
+              </p>
+            </div>
           </div>
         </div>
       </div>
