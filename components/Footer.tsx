@@ -5,7 +5,7 @@ import BrandIcon from "@/components/BrandIcon";
 
 const socials: { name: string; href: string; icon: string }[] = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/byanuj4u/", icon: "person" },
-  { name: "WhatsApp", href: "https://wa.me/9123997677", icon: "chat" },
+  { name: "WhatsApp", href: "https://wa.me/919123997677", icon: "chat" },
   { name: "Telegram", href: "https://t.me/anujmishra4u", icon: "send" },
 ];
 

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import MotionProvider from "@/components/MotionProvider";
+
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-PJWYJKWX6T";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anuj4u.in"),
@@ -91,6 +95,7 @@ export default function RootLayout({
                   description:
                     "Social media manager and B2B content strategist helping businesses, founders, and creators grow on LinkedIn, YouTube, Instagram, and Podcasts.",
                   email: "contact@anuj4u.in",
+                  telephone: "+91-9123997677",
                   priceRange: "$$",
                   areaServed: "Worldwide",
                   serviceType: [
@@ -166,6 +171,16 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col justify-between bg-surface text-on-surface antialiased">
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
         <MotionProvider />
         <Navbar />
         <main className="flex-grow pt-[68px]">{children}</main>

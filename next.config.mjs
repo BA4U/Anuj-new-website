@@ -66,6 +66,7 @@ const nextConfig = {
       { source: "/portfolio/youtube-management-portfolio", destination: "/work/case-studies", permanent: true },
       { source: "/portfolio/testimonial-edits", destination: "/work/long-form#testimonial-edits", permanent: true },
       { source: "/portfolio/:path*", destination: "/work", permanent: true },
+      { source: "/funnels", destination: "/free-tools", permanent: true },
     ];
   },
 };
