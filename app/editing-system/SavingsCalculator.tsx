@@ -12,7 +12,7 @@ export default function SavingsCalculator() {
 
   const editorFirstYear = videosPerMonth * costPerVideo * 12;
   const claudePlan = videosPerMonth > 4 ? 100 : 20;
-  const systemFirstYear = 499 + claudePlan * 12;
+  const systemFirstYear = 279 + claudePlan * 12;
   const saved = Math.max(0, editorFirstYear - systemFirstYear);
   const daysWaitingSaved = videosPerMonth * 4 * 12; // ~4 days turnaround + revision wait per video
   const maxVal = Math.max(editorFirstYear, systemFirstYear);
@@ -91,7 +91,7 @@ export default function SavingsCalculator() {
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[14px]">
             <span className="text-on-surface-variant">
-              ${499} setup + ${claudePlan}/mo Claude plan.
+              ${279} setup + ${claudePlan}/mo Claude plan.
             </span>
             {saved > 0 && (
               <span className="font-bold text-primary tabular-nums">

@@ -1,63 +1,71 @@
 export interface EditingPlan {
-  id: "system" | "setup" | "month";
+  id: "system" | "setup" | "custom";
   name: string;
   price: string;
+  originalPrice?: string;
+  discountBadge?: string;
   amountCents: number;
   tagline: string;
   features: string[];
   cta: string;
   featured: boolean;
   includesCall: boolean;
+  isCustom?: boolean;
 }
 
 export const EDITING_PLANS: EditingPlan[] = [
   {
     id: "system",
     name: "The System",
-    price: "$199",
-    amountCents: 19900,
-    tagline: "Set it up yourself.",
+    price: "$27",
+    originalPrice: "$108",
+    discountBadge: "75% OFF",
+    amountCents: 2700,
+    tagline: "Set it up yourself in minutes.",
     features: [
-      "The full skill set",
-      "Step-by-step setup video",
+      "The full AI editing skill set",
+      "Step-by-step setup guide",
       "Email help with installing",
     ],
-    cta: "Get the system",
+    cta: "Get the system ($27)",
     featured: false,
     includesCall: false,
   },
   {
     id: "setup",
     name: "Set up with me",
-    price: "$499",
-    amountCents: 49900,
+    price: "$279",
+    originalPrice: "$399",
+    discountBadge: "30% OFF",
+    amountCents: 27900,
     tagline: "Working by the end of one call.",
     features: [
       "Everything in The System",
-      "90-minute private call",
+      "90-minute private setup call",
       "A custom skill in your branding",
       "Your first video edited together",
-      "7 days of help",
+      "7 days of direct support",
     ],
-    cta: "Book my setup",
+    cta: "Book my setup ($279)",
     featured: true,
     includesCall: true,
   },
   {
-    id: "month",
-    name: "Setup + 1 month",
-    price: "$1,000",
-    amountCents: 100000,
-    tagline: "I stay with you while you learn it.",
+    id: "custom",
+    name: "Custom Setup",
+    price: "Custom",
+    amountCents: 0,
+    tagline: "Tailored to your long-form, Shorts & team.",
     features: [
-      "Everything in Set up with me",
-      "A private call every week for 4 weeks",
-      "30 days of message support",
-      "A second custom style",
+      "Custom workflow for long-form & Shorts",
+      "Multi-style brand & caption rules",
+      "Team / editor onboarding & training",
+      "Pricing decided together on our call",
     ],
-    cta: "Get a month with me",
+    cta: "Book a call",
     featured: false,
     includesCall: true,
+    isCustom: true,
   },
 ];
 

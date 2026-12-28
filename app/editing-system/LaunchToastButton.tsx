@@ -13,6 +13,10 @@ export function PricingGrid() {
   const [manualMessage, setManualMessage] = useState("");
 
   const openModal = (plan: EditingPlan) => {
+    if (plan.isCustom) {
+      window.location.href = "/contact?service=editing-system-custom";
+      return;
+    }
     setSelectedPlan(plan);
     setError("");
     setManualMessage("");
@@ -81,15 +85,39 @@ export function PricingGrid() {
                 <h3 className="text-[20px] font-bold tracking-[-0.015em] leading-snug">
                   {plan.name}
                 </h3>
-                {plan.featured && (
-                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm border border-white/25 whitespace-nowrap">
-                    Most chosen
+                <div className="flex items-center gap-1.5">
+                  {plan.discountBadge && (
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-[0.06em] px-2.5 py-1 rounded-full whitespace-nowrap ${
+                        plan.featured
+                          ? "bg-emerald-400/20 text-emerald-100 border border-emerald-300/30"
+                          : "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20"
+                      }`}
+                    >
+                      {plan.discountBadge}
+                    </span>
+                  )}
+                  {plan.featured && (
+                    <span className="text-[11px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-sm border border-white/25 whitespace-nowrap">
+                      Most chosen
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-baseline gap-2.5 mt-3 mb-2">
+                <strong className="text-[44px] sm:text-[52px] xl:text-[56px] font-extrabold tracking-[-0.045em] leading-none tabular-nums">
+                  {plan.price}
+                </strong>
+                {plan.originalPrice && (
+                  <span
+                    className={`text-[20px] sm:text-[22px] font-semibold line-through tabular-nums ${
+                      plan.featured ? "text-white/60" : "text-on-surface-variant/60"
+                    }`}
+                  >
+                    {plan.originalPrice}
                   </span>
                 )}
               </div>
-              <strong className="text-[48px] sm:text-[56px] xl:text-[62px] font-extrabold tracking-[-0.045em] leading-none mt-3 mb-2 tabular-nums">
-                {plan.price}
-              </strong>
               <p
                 className={`text-[15.5px] ${
                   plan.featured ? "text-white/85" : "text-on-surface-variant"

@@ -121,7 +121,7 @@ export default function EditingSystemPage() {
               href="#price"
               className="btn btn-glow min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              See plans (from $199)
+              See plans (from $27)
             </a>
             <a
               href="#free"
