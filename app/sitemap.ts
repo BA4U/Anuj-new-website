@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/linkedin-funnel", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/linkedin-funnel-system", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/reel-hooks", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/ad-roi-calculator", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/testimonials", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/book", priority: 0.9, changeFrequency: "monthly" as const },

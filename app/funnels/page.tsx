@@ -7,12 +7,12 @@ import ScrollReveal from "@/components/ScrollReveal";
 export const metadata: Metadata = {
   title: "Free Growth Tools",
   description:
-    "Free, AI-powered growth tools by Anuj Mishra, LinkedIn content calendar, YouTube retention audit, Reel hook swipe file, and an ad creative ROI calculator. Built to turn content into revenue.",
+    "Free, AI-powered growth tools by Anuj Mishra: LinkedIn content calendar, YouTube retention audit, and Reel hook swipe file. Built to turn content into revenue.",
   alternates: { canonical: "/funnels" },
   openGraph: {
     title: "Free Growth Tools | Anuj Mishra",
     description:
-      "Free, AI-powered growth tools by Anuj Mishra: LinkedIn content calendar, YouTube retention audit, Reel hook swipe file, and an ad creative ROI calculator.",
+      "Free, AI-powered growth tools by Anuj Mishra: LinkedIn content calendar, YouTube retention audit, and Reel hook swipe file.",
     url: "https://anuj4u.in/funnels",
     type: "website",
   },
@@ -80,22 +80,6 @@ const tools: Tool[] = [
       "Copy-paste ready",
     ],
     cta: "Generate Hooks",
-  },
-  {
-    name: "Ad Creative ROI Calculator",
-    icon: "calculate",
-    tagline: "Know if your ads are profitable in 5 seconds",
-    description:
-      "Slide in your spend, CTR, and conversion rate. Instantly see your ROAS, CPA, and revenue, plus 3 tips to improve the numbers. No sign-up.",
-    href: "/ad-roi-calculator",
-    badge: "FREE",
-    accent: "#10B981",
-    features: [
-      "Instant ROAS + CPA + revenue",
-      "3 personalized tips",
-      "INR & USD support",
-    ],
-    cta: "Calculate ROAS",
   },
 ];
 

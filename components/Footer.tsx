@@ -11,6 +11,7 @@ const socials: { name: string; href: string; icon: string }[] = [
 
 const quickLinks = [
   { name: "Services", href: "/services" },
+  { name: "Editing System", href: "/editing-system" },
   { name: "Portfolio", href: "/work" },
   { name: "Case Studies", href: "/case-studies" },
   { name: "About", href: "/about" },
@@ -18,6 +19,7 @@ const quickLinks = [
 ];
 
   const tools = [
+    { name: "Resources", href: "/resources" },
     { name: "Free Channel Audit", href: "/youtube-funnel" },
     { name: "Free LinkedIn Plan", href: "/linkedin-funnel" },
     { name: "Reel Hooks Generator", href: "/reel-hooks" },

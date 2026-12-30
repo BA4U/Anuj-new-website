@@ -19,7 +19,7 @@ type Service = {
   deliverables: { icon: string; text: string }[];
   idealFor: string;
   price: string;
-  proofLink: { text: string; href: string };
+  proofLink?: { text: string; href: string };
   featured?: boolean;
 };
 
@@ -99,7 +99,6 @@ const SERVICES: Service[] = [
     ],
     idealFor: "Businesses ready to scale beyond organic reach and turn video views into booked calls.",
     price: "Monthly ad management + retainer",
-    proofLink: { text: "Calculate Your Paid Ad ROI", href: "/ad-roi-calculator" },
   },
   {
     id: "content-production-system",
@@ -299,13 +298,15 @@ export default function ServicesPage() {
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </Link>
 
-                  <Link
-                    href={service.proofLink.href}
-                    className="btn btn-secondary text-xs sm:text-sm px-5 py-2.5 rounded-full font-semibold"
-                  >
-                    {service.proofLink.text}
-                    <span className="material-symbols-outlined text-[15px]">open_in_new</span>
-                  </Link>
+                  {service.proofLink && (
+                    <Link
+                      href={service.proofLink.href}
+                      className="btn btn-secondary text-xs sm:text-sm px-5 py-2.5 rounded-full font-semibold"
+                    >
+                      {service.proofLink.text}
+                      <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
