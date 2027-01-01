@@ -1,18 +1,45 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import BeforeAfterGallery from "./BeforeAfterGallery";
+import PipelineShowcase from "./PipelineShowcase";
 import SavingsCalculator from "./SavingsCalculator";
 import { PricingGrid, SampleEditButton } from "./LaunchToastButton";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Editing System | Anuj Mishra",
+  title: "AI Editing System | Anuj Mishra",
   description:
-    "Your own video editor. One-time investment. Turn raw footage into long-form, Shorts, and branded edits with Claude.",
+    "Your own video editor, running in Claude on your Mac. Turn raw footage into long-form, Shorts, and branded first cuts — or book a call and I'll build your custom skill with you.",
+  alternates: { canonical: "/editing-system" },
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
+
+const PROOF_QUOTES = [
+  {
+    name: "Victor Chan",
+    role: "Founder, Launch Excel",
+    photo: "/testimonials/victor-chan.jpg",
+    quote:
+      "Anuj has been a game-changer for my video production, handling both long-form YouTube edits and sales-page VSLs with excellent results.",
+  },
+  {
+    name: "Dr. Maurice Maurer",
+    role: "Founder, Training Scientists",
+    photo: "/testimonials/maurice-maurer.jpg",
+    quote:
+      "He did an excellent job, always responds very quickly and produces great results.",
+  },
+  {
+    name: "Ross Zeiger",
+    role: "Founder, Descript Mastery",
+    photo: "/testimonials/ross-zeiger.jpg",
+    quote: "Anuj is great! Professional, fast, and easy to work with.",
+  },
+];
 
 const FAQ_ITEMS: { q: string; content: React.ReactNode }[] = [
   {
@@ -39,7 +66,7 @@ const FAQ_ITEMS: { q: string; content: React.ReactNode }[] = [
     q: "Do I need to know how to code or edit?",
     content: (
       <p>
-        No. You paste a prompt, watch the result and ask for changes in plain words. If installing software worries you, choose a setup call.
+        No. You paste a prompt, watch the result and ask for changes in plain words. If installing software worries you, choose a setup call and I&apos;ll build it with you live.
       </p>
     ),
   },
@@ -47,7 +74,7 @@ const FAQ_ITEMS: { q: string; content: React.ReactNode }[] = [
     q: "Is the first version perfect?",
     content: (
       <p>
-        Not always. Treat it like a first cut from an editor. You will usually ask for a few changes.
+        Not always. Treat it like a strong first cut from an editor — you&apos;ll usually ask for a few quick tweaks in plain English before exporting.
       </p>
     ),
   },
@@ -91,10 +118,10 @@ export default function EditingSystemPage() {
       className="relative text-on-surface overflow-x-clip"
       style={{
         background:
-          "linear-gradient(180deg, #f6f4ff 0%, #ffffff 22%, #f8f6ff 55%, #ffffff 80%, #f5f2ff 100%)",
+          "linear-gradient(180deg, #f6f4ff 0%, #ffffff 20%, #f8f6ff 52%, #ffffff 78%, #f5f2ff 100%)",
       }}
     >
-      {/* 1. Hero — crisp 2-line H1 + Claude sideways workflow diagram */}
+      {/* 1. Hero — crisp 2-line H1, Book a Call primary CTA, Claude workflow diagram */}
       <section className="relative pt-10 sm:pt-14 pb-12 sm:pb-16 px-5 sm:px-6 lg:px-10 overflow-hidden">
         <div
           aria-hidden="true"
@@ -106,143 +133,95 @@ export default function EditingSystemPage() {
         />
 
         <div className="relative z-10 max-w-[1160px] mx-auto text-center">
-          <span className="eyebrow mb-3">Built from 500+ edits</span>
+          <span className="eyebrow mb-3">Built from 540+ real client edits</span>
           <h1 className="display text-[36px] sm:text-[54px] lg:text-[70px] text-on-surface leading-[1.08] mx-auto">
             Your own video editor.
             <br />
             <span className="gradient-text">One-time investment.</span>
           </h1>
-          <p className="text-[17px] sm:text-[19.5px] leading-[1.45] text-on-surface-variant max-w-[33em] mx-auto mt-5">
-            Drop in raw footage. Claude runs my editing skill and outputs long-form, Shorts, and branded cuts in minutes.
+          <p className="text-[17px] sm:text-[19.5px] leading-[1.45] text-on-surface-variant max-w-[35em] mx-auto mt-5">
+            Drop in raw footage. Claude runs my editing skill and delivers a first cut — long-form, Shorts, and branded edits tailored to your style.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-7">
-            <a
-              href="#price"
+            <Link
+              href="/book"
               className="btn btn-glow min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              See plans (from $27)
-            </a>
+              Book a 15-min call
+            </Link>
             <a
-              href="#free"
+              href="#price"
               className="btn btn-secondary min-h-[52px] px-7 text-[15.5px] font-semibold"
             >
-              Get a free 1-minute test edit
+              See plans (from $97)
             </a>
           </div>
 
           <p className="text-[13.5px] font-medium text-on-surface-variant mt-4">
-            No monthly retainer &middot; Own it for life &middot; 14-day setup guarantee
+            Apple Silicon Mac (M1+) &middot; No monthly fee to me &middot; 14-day setup guarantee
           </p>
 
-          {/* Horizontal Claude + Dotted Arrow Workflow Visual */}
-          <div className="max-w-[1060px] mx-auto mt-10 sm:mt-12 glass-card rounded-[28px] p-6 sm:p-9 lg:p-10 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1.15fr_auto_1.15fr] gap-5 lg:gap-4 items-center">
-              {/* Step 1: Raw Footage */}
-              <div className="rounded-2xl bg-white/85 border border-primary/15 p-5 text-center shadow-sm">
-                <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
-                  <span className="material-symbols-outlined text-2xl">videocam</span>
-                </div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                  Input
-                </p>
-                <h2 className="text-[16px] font-bold text-on-surface mt-0.5">
-                  Raw Footage
-                </h2>
-                <p className="text-[13px] text-on-surface-variant mt-1">
-                  Talking head, podcast, or Loom recording
-                </p>
-              </div>
+          {/* Real-video dotted workflow pipeline */}
+          <PipelineShowcase />
+        </div>
+      </section>
 
-              {/* Dotted Arrow 1 */}
-              <div className="flex items-center justify-center py-1 lg:py-0" aria-hidden="true">
-                <div className="hidden lg:flex items-center w-14">
-                  <div className="w-full border-t-2 border-dotted border-primary/50" />
-                  <span className="material-symbols-outlined text-primary text-lg -ml-2">arrow_forward</span>
-                </div>
-                <span className="material-symbols-outlined text-primary text-xl lg:hidden">arrow_downward</span>
-              </div>
+      {/* 2. Real Output Proof & Verified Client Feedback */}
+      <section
+        id="proof"
+        className="relative py-12 sm:py-16 px-5 sm:px-6 lg:px-10 scroll-mt-20"
+      >
+        <div className="max-w-[1160px] mx-auto text-center">
+          <h2 className="display text-[30px] sm:text-[42px] lg:text-[52px] text-on-surface">
+            Real output across <span className="gradient-text">different brands</span>
+          </h2>
+          <p className="text-[16.5px] sm:text-[18.5px] text-on-surface-variant max-w-[34em] mx-auto mt-3">
+            This is the standard I build your custom editing skill around — founder videos, podcasts, and Shorts.
+          </p>
 
-              {/* Step 2: Big Claude Icon + My Editing Skill */}
-              <div
-                className="rounded-2xl p-6 text-center text-white shadow-[0_24px_50px_-20px_rgba(73,54,230,0.65)] border border-white/20"
-                style={{
-                  background: "linear-gradient(145deg, #4936e6 0%, #6545ec 55%, #8b5cf6 100%)",
-                }}
-              >
-                <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center mx-auto mb-3.5 shadow-inner">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/editing-system/claude.svg"
-                    alt="Claude"
-                    width={38}
-                    height={38}
-                    className="w-9 h-9"
-                  />
-                </div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-white/80">
-                  Engine
-                </p>
-                <h2 className="text-[18px] font-bold mt-0.5">
-                  Claude + My Editing Skill
-                </h2>
-                <p className="text-[13px] text-white/85 mt-1">
-                  Cuts dead air, adds punch-ins, sound &amp; brand style
-                </p>
-              </div>
+          <BeforeAfterGallery />
 
-              {/* Dotted Arrow 2 */}
-              <div className="flex items-center justify-center py-1 lg:py-0" aria-hidden="true">
-                <div className="hidden lg:flex items-center w-14">
-                  <div className="w-full border-t-2 border-dotted border-primary/50" />
-                  <span className="material-symbols-outlined text-primary text-lg -ml-2">arrow_forward</span>
-                </div>
-                <span className="material-symbols-outlined text-primary text-xl lg:hidden">arrow_downward</span>
-              </div>
-
-              {/* Step 3: Output Variants */}
-              <div className="space-y-2.5">
-                {[
-                  {
-                    icon: "smart_display",
-                    title: "Long-Form YouTube",
-                    desc: "Tight pacing, punch-ins, clean audio",
-                  },
-                  {
-                    icon: "smartphone",
-                    title: "Short-Form & Reels",
-                    desc: "Vertical 9:16 cuts with captions",
-                  },
-                  {
-                    icon: "palette",
-                    title: "Your Brand Variants",
-                    desc: "Custom fonts, colors, and logo baked in",
-                  },
-                ].map((out) => (
-                  <div
-                    key={out.title}
-                    className="rounded-xl bg-white/90 border border-primary/15 px-4 py-3 flex items-center gap-3 shadow-sm"
-                  >
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-lg">{out.icon}</span>
-                    </div>
+          {/* Verified client proof strip */}
+          <div className="mt-12 sm:mt-14 text-left">
+            <p className="text-center text-[12.5px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant mb-5">
+              Client feedback on my editing work
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              {PROOF_QUOTES.map((item) => (
+                <figure
+                  key={item.name}
+                  className="glass-card rounded-[22px] p-5 sm:p-6 m-0 flex flex-col justify-between"
+                >
+                  <blockquote className="relative z-10 text-[15px] leading-relaxed text-on-surface">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="relative z-10 flex items-center gap-3 mt-5 pt-4 border-t border-primary/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.photo}
+                      alt={item.name}
+                      width={40}
+                      height={40}
+                      className="w-10 h-10 rounded-full object-cover shrink-0 bg-primary-fixed ring-2 ring-white shadow-sm"
+                    />
                     <div className="min-w-0">
-                      <h3 className="text-[14px] font-bold text-on-surface leading-tight">
-                        {out.title}
-                      </h3>
-                      <p className="text-[12px] text-on-surface-variant leading-snug">
-                        {out.desc}
-                      </p>
+                      <div className="text-[14px] font-bold text-on-surface">
+                        {item.name}
+                      </div>
+                      <div className="text-[12.5px] text-on-surface-variant">
+                        {item.role}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Pricing + ROI Calculator (Front and Center, zero blockers) */}
+      {/* 3. Pricing + ROI Calculator */}
       <section
         id="price"
         className="relative py-12 sm:py-16 px-5 sm:px-6 lg:px-10 scroll-mt-20 overflow-hidden"
@@ -253,7 +232,7 @@ export default function EditingSystemPage() {
         />
         <div className="relative z-10 max-w-[1160px] mx-auto text-center">
           <h2 className="display text-[32px] sm:text-[44px] lg:text-[54px] text-on-surface">
-            A one-time investment. <span className="gradient-text">Yours for life.</span>
+            A one-time investment. <span className="gradient-text">Yours to keep.</span>
           </h2>
           <p className="text-[17px] sm:text-[19px] text-on-surface-variant max-w-[34em] mx-auto mt-3">
             Stop paying monthly editing retainers. Your only ongoing cost is your own Claude plan (from $20/mo).
@@ -266,46 +245,56 @@ export default function EditingSystemPage() {
           <PricingGrid />
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-on-surface-variant">
-            <span>Works on any 2020+ Mac (M1 or newer)</span>
+            <span>Apple Silicon Mac (M1+)</span>
             <span>&middot;</span>
             <span>No coding required</span>
             <span>&middot;</span>
             <span>14-day refund if setup fails</span>
           </div>
+
+          <p className="mt-4 text-[15px] text-on-surface-variant">
+            Not sure which option fits your Mac or brand?{" "}
+            <Link
+              href="/book"
+              className="font-semibold text-primary hover:underline"
+            >
+              Book a free 15-min call &rarr;
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* 3. Backed by Human Support + Compact Deliverables */}
+      {/* 4. Who builds it — Direct Human Credibility */}
       <section className="py-8 sm:py-12 px-5 sm:px-6 lg:px-10">
         <div className="max-w-[1060px] mx-auto glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/editing-system/anuj.jpg"
               alt="Anuj Mishra"
-              width={56}
-              height={56}
-              className="w-14 h-14 rounded-full object-cover ring-2 ring-white shadow-md shrink-0"
+              width={64}
+              height={64}
+              className="w-16 h-16 rounded-full object-cover ring-2 ring-white shadow-md shrink-0"
             />
             <div>
-              <h3 className="text-[17px] font-bold text-on-surface">
-                Every plan includes the full skill set + direct support
+              <h3 className="text-[18px] font-bold text-on-surface">
+                Built personally by Anuj Mishra (540+ videos edited)
               </h3>
-              <p className="text-[14px] text-on-surface-variant mt-1">
-                Setup skill, brand style skill, long-form + Shorts skills, ready prompts, and 1-on-1 setup help from Anuj Mishra on setup tiers.
+              <p className="text-[14.5px] text-on-surface-variant mt-1 max-w-[44em]">
+                On setup &amp; custom tiers, I hop on a call with you, configure your brand colors, fonts, and caption rules inside Claude, and edit your first video together.
               </p>
             </div>
           </div>
-          <a
-            href="#price"
-            className="btn btn-glow px-6 py-3 text-[14px] font-semibold shrink-0"
+          <Link
+            href="/book"
+            className="btn btn-glow px-6 py-3 text-[14.5px] font-semibold shrink-0"
           >
-            Choose a plan
-          </a>
+            Book a call
+          </Link>
         </div>
       </section>
 
-      {/* 4. Free 1-minute sample edit */}
+      {/* 5. Free 1-minute sample edit */}
       <section
         id="free"
         className="py-10 sm:py-14 px-5 sm:px-6 lg:px-10 scroll-mt-20"
@@ -345,7 +334,7 @@ export default function EditingSystemPage() {
         </div>
       </section>
 
-      {/* 5. FAQ */}
+      {/* 6. FAQ */}
       <section
         id="more"
         className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10"

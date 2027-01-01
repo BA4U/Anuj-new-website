@@ -537,7 +537,7 @@ export default function Home() {
             <div className="flex items-center gap-1.5 text-xs">
               <span className="text-amber-400 tracking-tight">★★★★★</span>
               <span className="font-bold text-on-surface">5.0</span>
-              <span className="text-on-surface-variant">Worked With 50+ Creators &amp; Brands</span>
+              <span className="text-on-surface-variant">Worked With 45+ Creators &amp; Brands</span>
             </div>
           </div>
 
@@ -658,7 +658,7 @@ export default function Home() {
         <div className="max-w-[1140px] mx-auto px-5 sm:px-6 lg:px-10 mb-7 text-center">
           <p className="eyebrow mb-2">My Work</p>
           <h2 className="text-[30px] md:text-[44px] display text-on-surface">
-            500+ Videos Edited for <span className="gradient-text">Creators &amp; Brands</span>
+            540+ Videos Edited for <span className="gradient-text">Creators &amp; Brands</span>
           </h2>
         </div>
 
